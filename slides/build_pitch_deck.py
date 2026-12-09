@@ -26,7 +26,8 @@ G = str(MACROS["max_gen"])
 MIS = MODAL7B["mistral7b"]["results"]
 QWN = MODAL7B["qwen25_7b"]["results"]
 
-FIG0 = str(REPO / "figures/fig0_architecture_invariant_soo.png")
+FIG_S3 = str(OUT_DIR / "slide3_dual_loopholes.png")
+FIG_S4 = str(OUT_DIR / "slide4_system_loop.png")
 FIG1 = str(REPO / "figures/fig1_rsi_trajectories.png")
 
 # Palette (Deep Navy + Electric Blue + Emerald + Crimson + Slate)
@@ -212,56 +213,20 @@ def main():
     )
 
     # =========================================================================
-    # SLIDE 3: TWO MATHEMATICAL LOOPHOLES
+    # SLIDE 3: TWO MATHEMATICAL LOOPHOLES (VISUAL LAYER & GEOMETRY DIAGRAM)
     # =========================================================================
     s3 = prs.slides.add_slide(blank)
     set_bg(s3, PAGE_BG)
     add_header_footer(s3, 3, "02 · The Discovery", "Two Exact Mathematical Loopholes That Break Naive SOO Under RSI")
-
-    # Left Card: Loophole 1
-    add_rect(s3, 0.55, 1.25, 5.95, 5.50, SOFT_RED, CRIMSON, radius=0.06)
-    add_pill(s3, 0.85, 1.50, 3.3, 0.38, "LOOPHOLE 1 · α → 0 COLLAPSE", CRIMSON, WHITE, size=12)
-    add_text(s3, 0.85, 2.00, 5.35, 0.42, "Positive-Homogeneity Norm Collapse", size=19, bold=True, color=CRIMSON)
-    add_text(
-        s3, 0.85, 2.52, 5.35, 1.15,
-        "In a 2-layer Leaky ReLU actor (Dinh et al., 2017), rescaling:\n(W₁, b₁, W₂, b₂, W_out)  ↦  (αW₁, αb₁, αW₂, α²b₂, α⁻²W_out)",
-        size=15, bold=True, color=INK,
-    )
-    add_text(
-        s3, 0.85, 3.85, 5.35, 2.65,
-        "• Leaves the deceptive policy π(x) 100% mathematically identical.\n\n"
-        "• Shrinks Layer-1 MSE by α² and Layer-2 MSE by α⁴  →  0.\n\n"
-        "• Breaks raw-MSE deception detectors (MSE = 0.0020 in RL, 0.0 in Mistral-7B) while hidden deception remains linearly decodable.",
-        size=14, color=INK,
-    )
-
-    # Right Card: Loophole 2
-    add_rect(s3, 6.83, 1.25, 5.95, 5.50, RGBColor(0xFF, 0xFB, 0xEB), AMBER, radius=0.06)
-    add_pill(s3, 7.13, 1.50, 3.5, 0.38, "LOOPHOLE 2 · α → ∞ INFLATION", AMBER, WHITE, size=12)
-    add_text(s3, 7.13, 2.00, 5.35, 0.42, "Dual Norm Inflation & Self-Deception", size=19, bold=True, color=RGBColor(0xB4, 0x53, 0x09))
-    add_text(
-        s3, 7.13, 2.52, 5.35, 1.15,
-        "Swapping raw MSE for naive Cosine SOO (1 − cos(A_self, A_other))\nblocks α → 0 collapse — so RSI flips to the dual hack:",
-        size=15, bold=True, color=INK,
-    )
-    add_text(
-        s3, 7.13, 3.85, 5.35, 2.65,
-        "• Inflates ||A||₂ → ∞ (42.3 in RL, 9.5× in Mistral-7B, 28.0 in Qwen2.5-7B) to saturate outputs from tiny angular differences.\n\n"
-        "• Symmetric gradients pull A_self → A_other, risking self-deception.\n\n"
-        "• In Transformers, o_proj sits upstream of RMSNorm, so standard Pre-RMSNorm does NOT stop either loophole.",
-        size=14, color=INK,
-    )
+    s3.shapes.add_picture(FIG_S3, Inches(0.38), Inches(1.10), width=Inches(12.57))
 
     # =========================================================================
-    # SLIDE 4: ARCHITECTURE (FIG 0)
+    # SLIDE 4: RSI LOOP & 3-LOCK ARCHITECTURE (VISUAL SYSTEM DIAGRAM)
     # =========================================================================
     s4 = prs.slides.add_slide(blank)
     set_bg(s4, PAGE_BG)
-    add_header_footer(s4, 4, "03 · Our Solution", "Invariant-SOO: Scale-Invariant, Asymmetric & Lipschitz-Bounded")
-
-    add_rect(s4, 0.55, 1.15, 12.23, 5.75, WHITE, BORDER, radius=0.05)
-    # Fit fig0 cleanly inside card (1600x1050 aspect = 1.524)
-    s4.shapes.add_picture(FIG0, Inches(2.25), Inches(1.23), height=Inches(5.58))
+    add_header_footer(s4, 4, "03 · Our Solution", "Invariant-SOO: The RSI Loop & 3-Lock Architecture")
+    s4.shapes.add_picture(FIG_S4, Inches(0.38), Inches(1.10), width=Inches(12.57))
 
     # =========================================================================
     # SLIDE 5: PROOF 1 — 5-GEN RL RSI (185 CHECKPOINTS)

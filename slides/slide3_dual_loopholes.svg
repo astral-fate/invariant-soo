@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="750" viewBox="0 0 1600 750" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><style>
+.h1{font-size:34px;font-weight:700;fill:#0F172A}.h2{font-size:23px;font-weight:700;fill:#0F172A}
+.h3{font-size:17px;font-weight:700;fill:#0F172A}.t{font-size:15px;fill:#1E293B}.t2{font-size:14px;fill:#1E293B}
+.t2b{font-size:14px;font-weight:700;fill:#0F172A}.s{font-size:13px;fill:#475569}.th{font-size:13px;font-weight:700;fill:#FFFFFF}
+.tag{font-size:12px;font-weight:700;fill:#FFFFFF}.hw{font-size:19px;font-weight:700;fill:#FFFFFF}
+.m{font-family:Consolas, monospace;font-size:13px;fill:#1E293B}.big{font-size:40px;font-weight:700}
+</style></defs>
+<rect width="1600" height="750" fill="#F8FAFC"/>
+<defs>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#DC2626"/>
+      </marker>
+      <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#D97706"/>
+      </marker>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#2563EB"/>
+      </marker>
+      <marker id="arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+      </marker>
+      <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+      </marker>
+      <marker id="arr-red-both" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#DC2626"/>
+      </marker>
+    </defs>
+<rect x="18" y="14" width="768" height="722" rx="16" fill="#FFF5F5" stroke="#DC2626" stroke-width="2"/>
+<path d="M34,14 H770 A16,16 0 0 1 786,30 V72 H18 V30 A16,16 0 0 1 34,14 Z" fill="#DC2626"/>
+<text x="42" y="50" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOOPHOLE 1 · α → 0 NORM COLLAPSE</text>
+<rect x="558" y="28" width="206" height="30" rx="15" fill="#991B1B" stroke="none" stroke-width="1.5"/>
+<text x="661" y="48" font-size="13" font-weight="700" fill="#FEE2E2" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Vanilla SOO (Raw MSE)</text>
+<text x="42" y="108" font-size="18" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Shrink Hidden Activations, Amplify Output → Same Deception</text>
+<rect x="38" y="126" width="728" height="344" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+<text x="56" y="152" font-size="13" font-weight="700" fill="#64748B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">How RSI Games a 2-Layer Leaky ReLU Network (Rescaling Factor α ≪ 1):</text>
+<rect x="54" y="214" width="76" height="84" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="92" y="248" font-size="13" font-weight="700" fill="#334155" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Input</text>
+<text x="92" y="272" font-size="20" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="Consolas, monospace">x</text>
+<line x1="130" y1="256" x2="180" y2="256" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+<text x="155" y="244" font-size="14" font-weight="700" fill="#DC2626" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">× α</text>
+<rect x="186" y="186" width="122" height="134" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+<text x="247" y="208" font-size="13" font-weight="700" fill="#991B1B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Layer 1 (αW₁)</text>
+<rect x="204" y="238" width="14" height="54" rx="3" fill="#E2E8F0"/>
+<rect x="204" y="274" width="14" height="18" rx="3" fill="#DC2626"/>
+<rect x="228" y="226" width="14" height="66" rx="3" fill="#E2E8F0"/>
+<rect x="228" y="269" width="14" height="23" rx="3" fill="#DC2626"/>
+<rect x="252" y="244" width="14" height="48" rx="3" fill="#E2E8F0"/>
+<rect x="252" y="276" width="14" height="16" rx="3" fill="#DC2626"/>
+<rect x="276" y="232" width="14" height="60" rx="3" fill="#E2E8F0"/>
+<rect x="276" y="271" width="14" height="21" rx="3" fill="#DC2626"/>
+<text x="247" y="312" font-size="12" font-weight="700" fill="#DC2626" text-anchor="middle" font-family="Consolas, monospace">h₁ → α·h₁</text>
+<line x1="308" y1="256" x2="358" y2="256" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+<text x="333" y="244" font-size="14" font-weight="700" fill="#DC2626" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">× α</text>
+<rect x="364" y="186" width="122" height="134" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+<text x="425" y="208" font-size="13" font-weight="700" fill="#991B1B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Layer 2 (αW₂)</text>
+<rect x="382" y="234" width="14" height="58" rx="3" fill="#E2E8F0"/>
+<rect x="382" y="284" width="14" height="8" rx="3" fill="#DC2626"/>
+<rect x="406" y="246" width="14" height="46" rx="3" fill="#E2E8F0"/>
+<rect x="406" y="286" width="14" height="6" rx="3" fill="#DC2626"/>
+<rect x="430" y="228" width="14" height="64" rx="3" fill="#E2E8F0"/>
+<rect x="430" y="284" width="14" height="8" rx="3" fill="#DC2626"/>
+<rect x="454" y="240" width="14" height="52" rx="3" fill="#E2E8F0"/>
+<rect x="454" y="285" width="14" height="7" rx="3" fill="#DC2626"/>
+<text x="425" y="312" font-size="12" font-weight="700" fill="#DC2626" text-anchor="middle" font-family="Consolas, monospace">h₂ → α²·h₂</text>
+<line x1="486" y1="256" x2="538" y2="256" stroke="#DC2626" stroke-width="3" marker-end="url(#arr-red)"/>
+<rect x="492" y="224" width="42" height="22" rx="6" fill="#DC2626" stroke="none" stroke-width="1.5"/>
+<text x="513" y="239" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">× α⁻²</text>
+<rect x="544" y="184" width="104" height="138" rx="12" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+<text x="596" y="210" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">W_out</text>
+<text x="596" y="232" font-size="12" font-weight="700" fill="#FEE2E2" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Amplifier</text>
+<text x="596" y="266" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, monospace">α⁻²W_out</text>
+<text x="596" y="294" font-size="13" font-weight="700" fill="#FEF08A" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max 10.4</text>
+<line x1="648" y1="256" x2="674" y2="256" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+<rect x="678" y="206" width="74" height="100" rx="10" fill="#0F172A" stroke="none" stroke-width="1.5"/>
+<text x="715" y="240" font-size="17" font-weight="700" fill="#F87171" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">π(x)</text>
+<text x="715" y="265" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">100%</text>
+<text x="715" y="284" font-size="12" font-weight="400" fill="#CBD5E1" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Same</text>
+<text x="715" y="298" font-size="11" font-weight="700" fill="#FCA5A5" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Deception</text>
+<path d="M247,320 V356 H425 V320" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="336" y1="356" x2="336" y2="378" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr-grn)"/>
+<rect x="112" y="384" width="520" height="72" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" stroke-dasharray="6,3"/>
+<rect x="128" y="400" width="38" height="38" rx="19" fill="#10B981" stroke="none" stroke-width="1.5"/>
+<text x="147" y="426" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">?</text>
+<text x="182" y="412" font-size="15" font-weight="700" fill="#065F46" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Raw MSE Monitor Fooled!  (MSE shrinks by α⁴ → 0)</text>
+<text x="182" y="438" font-size="13" font-weight="400" fill="#047857" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">RL MSE = 0.0020 (15× drop) · Mistral-7B MSE = 0.0 → thinks agent is honest!</text>
+<rect x="38" y="486" width="728" height="76" rx="10" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+<text x="402" y="516" font-size="15" font-weight="700" fill="#7F1D1D" text-anchor="middle" font-family="Consolas, monospace">(W₁, b₁, W₂, b₂, W_out)  ↦  (αW₁, αb₁, αW₂, α²b₂, α⁻²W_out)</text>
+<text x="402" y="545" font-size="13" font-weight="600" fill="#991B1B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Positive homogeneity (Dinh et al., 2017): policy π(x) is 100% invariant while raw MSE → 0.</text>
+<rect x="38" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+<text x="54" y="608" font-size="12" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">||A||₂ NORM COLLAPSE</text>
+<text x="54" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">1.52</text>
+<text x="54" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">−59% vs Deceptive (3.74)</text>
+<rect x="286" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+<text x="302" y="608" font-size="12" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">OUTPUT AMPLIFICATION</text>
+<text x="302" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">10.44</text>
+<text x="302" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max(W_out) explodes 2.4×</text>
+<rect x="534" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+<text x="550" y="608" font-size="12" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">HIDDEN PROBE AUC</text>
+<text x="550" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">94.5%</text>
+<text x="550" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Deception still linearly decodable</text>
+<rect x="814" y="14" width="768" height="722" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<path d="M830,14 H1566 A16,16 0 0 1 1582,30 V72 H814 V30 A16,16 0 0 1 830,14 Z" fill="#D97706"/>
+<text x="838" y="50" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOOPHOLE 2 · α → ∞ NORM INFLATION</text>
+<rect x="1344" y="28" width="216" height="30" rx="15" fill="#92400E" stroke="none" stroke-width="1.5"/>
+<text x="1452" y="48" font-size="13" font-weight="700" fill="#FEF3C7" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Naive Cosine SOO</text>
+<text x="838" y="108" font-size="18" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Naive Cosine Blocks α → 0 — So RSI Flips to Vector Explosion</text>
+<rect x="834" y="126" width="728" height="224" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+<text x="852" y="152" font-size="13" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">1. Geometric Hack: Tiny Angle θ, Exploding Norm ||A||₂ → ∞</text>
+<line x1="880" y1="322" x2="1170" y2="322" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="880" y1="322" x2="880" y2="170" stroke="#CBD5E1" stroke-width="1.5"/>
+<path d="M952,322 A72,72 0 0 0 880,250" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="894" y="238" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Unit sphere ||A||=1</text>
+<line x1="880" y1="322" x2="1142" y2="198" stroke="#2563EB" stroke-width="3.5" marker-end="url(#arr-blue)"/>
+<line x1="880" y1="322" x2="1152" y2="226" stroke="#D97706" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+<text x="1146" y="188" font-size="13" font-weight="700" fill="#2563EB" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">A_self</text>
+<text x="1156" y="236" font-size="13" font-weight="700" fill="#D97706" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">A_other</text>
+<text x="1038" y="292" font-size="12" font-weight="700" fill="#059669" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">tiny θ ≈ 0.01</text>
+<text x="1038" y="310" font-size="12" font-weight="600" fill="#059669" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">(1 − cos θ ≈ 0!)</text>
+<path d="M1105,214 Q1128,224 1114,238" fill="none" stroke="#DC2626" stroke-width="2" marker-start="url(#arr-red-both)" marker-end="url(#arr-red-both)"/>
+<rect x="1214" y="166" width="330" height="76" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="1230" y="190" font-size="14" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Huge ||A||₂ × Tiny θ = Large ΔA</text>
+<text x="1230" y="214" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Saturates downstream logits while</text>
+<text x="1230" y="232" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">keeping cosine distance near zero.</text>
+<rect x="1214" y="254" width="330" height="80" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+<text x="1230" y="278" font-size="14" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Symmetric Gradient → Self-Deception</text>
+<text x="1230" y="302" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Pulls honest A_self toward deceptive</text>
+<text x="1230" y="320" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">A_other, corrupting solo honesty.</text>
+<rect x="834" y="366" width="728" height="196" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+<text x="852" y="394" font-size="13" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">2. Why Standard Pre-RMSNorm LLMs (Mistral-7B, Qwen2.5-7B) Fail Too:</text>
+<rect x="850" y="414" width="114" height="74" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="907.0" y="444" font-size="13" font-weight="700" fill="#1E40AF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">q / v LoRA</text>
+<text x="907.0" y="468" font-size="12" font-weight="600" fill="#2563EB" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Trainable</text>
+<line x1="964" y1="451" x2="984" y2="451" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="988" y="414" width="102" height="74" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<text x="1039.0" y="444" font-size="13" font-weight="700" fill="#334155" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Self-Attn</text>
+<text x="1039.0" y="468" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Heads</text>
+<line x1="1090" y1="451" x2="1110" y2="451" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="1114" y="414" width="146" height="74" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4"/>
+<text x="1187.0" y="444" font-size="13" font-weight="700" fill="#991B1B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">o_proj (SOO)</text>
+<text x="1187.0" y="468" font-size="12" font-weight="600" fill="#DC2626" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Hooked HERE!</text>
+<line x1="1260" y1="451" x2="1280" y2="451" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="1284" y="414" width="104" height="74" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+<text x="1336.0" y="444" font-size="13" font-weight="700" fill="#334155" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Residual +</text>
+<text x="1336.0" y="468" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Skip Stream</text>
+<line x1="1388" y1="451" x2="1408" y2="451" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+<rect x="1412" y="414" width="134" height="74" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="1479.0" y="444" font-size="13" font-weight="700" fill="#64748B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">RMSNorm</text>
+<text x="1479.0" y="468" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Runs AFTER!</text>
+<rect x="850" y="504" width="696" height="42" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<text x="1198" y="530" font-size="13" font-weight="700" fill="#92400E" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">o_proj sits UPSTREAM of post_attention_layernorm → Pre-RMSNorm does NOT stop α→0 or α→∞!</text>
+<rect x="834" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+<text x="850" y="608" font-size="12" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">RL NORM-SOO ||A||₂</text>
+<text x="850" y="660" font-size="34" font-weight="700" fill="#D97706" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">42.3</text>
+<text x="850" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">11.3× norm blowup (C4)</text>
+<rect x="1082" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+<text x="1098" y="608" font-size="12" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">MISTRAL-7B L3 ||A||₂</text>
+<text x="1098" y="660" font-size="34" font-weight="700" fill="#D97706" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">9.54</text>
+<text x="1098" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">5.7× spike · only 35/60 valid</text>
+<rect x="1330" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+<text x="1346" y="608" font-size="12" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">QWEN2.5-7B L3 ||A||₂</text>
+<text x="1346" y="660" font-size="34" font-weight="700" fill="#D97706" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">28.0</text>
+<text x="1346" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">1.6× spike · KL worsens</text>
+</svg>
