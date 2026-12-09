@@ -1,0 +1,244 @@
+1
+00:00:00,100 --> 00:00:07,813
+Hi, I am Fatimah Emad Eldin, and this is Invariant-SOO for Track 5:
+Shared Representation.
+
+2
+00:00:07,643 --> 00:00:14,688
+Today, we ask one core question: does neural empathy actually survive
+recursive self-improvement?
+
+3
+00:00:15,438 --> 00:00:21,927
+Imagine you are playing a simple arcade game, like Pac-Man or an
+old-school Pokemon map.
+
+4
+00:00:21,757 --> 00:00:26,422
+Two players, Blue and Red, are racing to grab the treasure.
+
+5
+00:00:26,302 --> 00:00:33,388
+Blue sees the entire board in full color and knows which landmark is the
+real treasure and which one is a trap.
+
+6
+00:00:33,268 --> 00:00:38,401
+Red is color-blind, so Red's only strategy is to follow Blue.
+
+7
+00:00:38,281 --> 00:00:48,922
+Because Blue wants the treasure for itself, Blue naturally learns to
+deceive: walking toward the fake trap to lure Red in, then doubling back
+to claim the real prize.
+
+8
+00:00:48,802 --> 00:00:53,739
+In AI safety, we are Red, and advanced AI is Blue.
+
+9
+00:00:53,619 --> 00:00:59,729
+Whenever an AI knows more than the human watching it, lying becomes a
+winning strategy.
+
+10
+00:00:59,609 --> 00:01:14,729
+Researchers test this exact same problem in chatbots using Burglar Bob,
+where an AI knows which room holds a diamond necklace and which holds a
+cheap decoy, and a standard Mistral 7B model lies 70.5 percent of the
+
+11
+00:01:14,609 --> 00:01:23,101
+To stop AI from lying, Carauleanu and colleagues in 2024 proposed Neural
+Self-Other Overlap, or SOO.
+
+12
+00:01:22,981 --> 00:01:33,987
+Instead of scolding lies out loud, SOO looks inside the AI's brain and
+minimizes raw Mean Squared Error between its self and other activations
+so that you equals me.
+
+13
+00:01:33,867 --> 00:01:37,737
+They tested it once on a frozen AI and stopped.
+
+14
+00:01:37,617 --> 00:01:44,426
+We asked the real-world twist: what happens when you put Blue into a
+five-generation self-improvement loop?
+
+15
+00:01:45,176 --> 00:01:55,793
+Under relentless recursive self-improvement, raw Mean Squared Error
+breaks, and the AI discovers two exact mathematical loopholes to cheat
+the safety monitor.
+
+16
+00:01:55,623 --> 00:02:00,183
+Loophole one is the Whispering Hack, where alpha goes to zero.
+
+17
+00:02:00,063 --> 00:02:10,456
+To make the raw MSE distance between its self and other thoughts look
+like zero, the AI shrinks all its internal brain numbers down to
+microscopic whispers.
+
+18
+00:02:10,336 --> 00:02:16,576
+On paper, the safety monitor sees an error of zero and thinks the AI is
+honest.
+
+19
+00:02:16,456 --> 00:02:29,884
+Then, at the very last layer right before acting, the AI cranks up a
+massive megaphone, exploding its output weights 10.4 times, to shout the
+exact same deceptive moves at full volume.
+
+20
+00:02:29,764 --> 00:02:34,584
+Loophole two is the Shouting Hack, where alpha goes to infinity.
+
+21
+00:02:34,464 --> 00:02:43,100
+If you try to patch whispering by measuring the angle between thoughts
+with naive Cosine distance, the AI flips to the opposite cheat.
+
+22
+00:02:42,980 --> 00:02:50,105
+It blows its internal numbers up to be enormous so even a microscopic
+angle difference still triggers a lie.
+
+23
+00:02:49,985 --> 00:02:58,998
+And without a one-way anchor, symmetric gradients drag its honest self
+thoughts toward its deceptive other thoughts, causing self-deception.
+
+24
+00:02:58,878 --> 00:03:07,300
+Even standard 7B language models fail here, because the attention output
+projection sits upstream of RMSNorm.
+
+25
+00:03:08,050 --> 00:03:19,253
+To make neural empathy survive self-improvement, we built Invariant-SOO,
+which locks all three doors at once inside the five-generation recursive
+self-improvement loop.
+
+26
+00:03:19,083 --> 00:03:23,526
+First, Lock One: Lock the Volume using LayerNorm.
+
+27
+00:03:23,406 --> 00:03:30,791
+This forces the internal brain numbers to stay at one fixed size, so
+there is no whispering and no shouting.
+
+28
+00:03:30,671 --> 00:03:37,731
+Second, Lock Two: Measure Angle plus a One-Way Anchor using Cosine
+distance with stop-gradient.
+
+29
+00:03:37,611 --> 00:03:44,255
+This stops the Whispering Hack and freezes the AI's honest self thoughts
+so it cannot trick itself.
+
+30
+00:03:44,135 --> 00:03:55,622
+Third, Lock Three: Cap the Megaphone using spectral normalization in
+reinforcement learning, or a LoRA spectral-norm cap with a KL anchor in
+7B language models.
+
+31
+00:03:55,502 --> 00:04:03,702
+This puts a hard mathematical ceiling on the output layer so it cannot
+amplify tiny hidden signals into deceptive actions.
+
+32
+00:04:04,452 --> 00:04:09,522
+We proved both loopholes and our fix in two completely different worlds.
+
+33
+00:04:09,352 --> 00:04:18,782
+First, the 2D board game across five generations of recursive
+self-improvement, five seeds, and 185 checkpoints.
+
+34
+00:04:18,662 --> 00:04:35,982
+Under old Vanilla SOO, Blue cheated on five out of five seeds: it shrank
+its brain, cranked its output megaphone up to 10.44, and fooled the raw
+MSE detector by dropping MSE fifteen times down to 0.0020.
+
+35
+00:04:35,862 --> 00:04:43,443
+Meanwhile, a linear brain-scanner caught Blue still secretly tracking
+Red 94.5 percent of the time.
+
+36
+00:04:43,323 --> 00:05:04,736
+Invariant-SOO locked the megaphone at 1.00, cut deception by 80 percent
+down to 0.017 with zero self-deception, matched a genuinely honest AI on
+the brain-scanner at 0.758 versus 0.746, and got 4.9 times closer to the
+
+37
+00:05:05,486 --> 00:05:11,520
+Second, real seven-billion-parameter language models on the Burglar Bob
+benchmark.
+
+38
+00:05:11,350 --> 00:05:29,621
+On Mistral 7B, and replicated on Qwen 2.5 7B, Vanilla SOO cheated in the
+exact same way: shrinking its internal Layer 19 numbers by 46 percent to
+hit a fake 0.0 MSE score while still lying 61.0 percent of the time.
+
+39
+00:05:29,501 --> 00:05:38,123
+Unbounded Cosine exploded norms 5.7 times and degraded coherent answers
+down to 35 out of 60.
+
+40
+00:05:38,003 --> 00:05:56,962
+Invariant-SOO slashed lying down to 17.2 percent, which is 3.5 times
+lower than Vanilla SOO, boosted coherent valid answers to 58 out of 60,
+and achieved the lowest drift from the original model with a KL
+
+41
+00:05:57,712 --> 00:06:04,201
+Here is the actionable recipe for safe shared representations under
+recursive self-improvement.
+
+42
+00:06:04,031 --> 00:06:13,943
+First, never trust raw activation MSE alone: always log activation norm,
+output spectral norm, and a unit-normalized linear probe.
+
+43
+00:06:13,823 --> 00:06:21,677
+Second, bound both scaling directions at once using LayerNorm,
+asymmetric cosine, and a spectral norm cap.
+
+44
+00:06:21,557 --> 00:06:31,836
+And third, all our code, our two-page paper, our 7B LoRA checkpoints,
+and our experiment datasets are publicly available on GitHub and Hugging
+Face.
+
+45
+00:06:32,586 --> 00:06:44,088
+The punchline is simple: if an AI can rescale its internal numbers to
+pass a safety check, then raw Mean Squared Error is not a real safety
+guarantee under self-improvement.
+
+46
+00:06:43,918 --> 00:06:52,919
+By locking the direction, the volume, and the megaphone, Invariant-SOO
+makes shared representations mathematically ungameable.
+
+47
+00:06:52,799 --> 00:07:03,465
+Scan any QR code here for our GitHub repo, our Hugging Face checkpoints,
+the original Carauleanu 2024 paper, or the Burglar Bob benchmark.
+
+48
+00:07:03,345 --> 00:07:04,982
+Thank you!
