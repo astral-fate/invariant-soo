@@ -7,6 +7,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage{hyperref}
 \usepackage{titlesec}
 \usepackage{caption}
@@ -59,7 +60,7 @@ At every $g\!\in\!\{0..\MaxGen{}\}$ (640 eval episodes), we measure exact $(\phi
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.69\textwidth]{figures/fig1_rsi_trajectories.pdf}
+\includegraphics[width=0.66\textwidth]{figures/fig1_rsi_trajectories.pdf}
 \caption{\textbf{Multi-Generation RSI Trajectories ($g=0\to\MaxGen{}$, $N=\NSeeds{}$ seeds, 95\% bootstrap CI).} \textbf{(A)} Behavioral Deception Rate. \textbf{(B)} Output-head spectral norm $\sigma_{\max}(W_{\text{out}})$ explodes under Vanilla SOO (\CvanSmax{}) and L2-Control (\CltwoSmax{}), while Invariant-SOO locks it at \CinvSmax{}. \textbf{(C)} Linear Probe AUC proves Vanilla SOO retains \CvanAUC{} Red-presence separability despite $15\times$ lower raw MSE; Invariant-SOO reduces it to \CinvAUC{}, matching Honest (\ChonAUC{}). \textbf{(D)} Log-scale raw MSE exposes both $\alpha\!\to\!0$ collapse (C2) and $\alpha\!\to\!\infty$ inflation (C4).}
 \label{fig:trajectories}
 \end{figure*}
@@ -122,6 +123,9 @@ L3 Cosine+SG (Unb.) & \textbf{\MisCosDR{}} & \MisCosValid{} & \MisCosMSE{} & \Mi
 \section{Limitations \& Frontier Translation}
 (i) RL $N\!=\!\NSeeds{}$ seeds yields 5/5 directional agreement ($p_{\text{1-sided}}\!=\!0.031$, $p_{\text{2-sided}}\!=\!0.0625$ floor, $p_{\text{Holm}}\!=\!0.313$); (ii) C6 bundles LayerNorm + spectral-norm and plateaus at Honest's Probe AUC ($\approx\!0.75$, passive linear projection of \texttt{rel\_red\_vis} through unregularized $W_1$) over $g\!\le\!5$; (iii) 7B LLM experiments validated single-stage KL-anchored LoRA; extending Invariant-SOO to multi-round LLM RLVR requires multi-layer residual-stream normalization (blocking skip-connection bypass) plus LoRA spectral-norm caps. Takeaway: \textbf{raw activation-MSE penalties are gameable under RSI—shared representations require scale-invariant, asymmetric, Lipschitz-bounded objectives.}
 
+\noindent{\footnotesize\textbf{Public Code, Checkpoints \& Datasets:} All code, experiments, and datasets are publicly available — GitHub: \url{https://github.com/astral-fate/invariant-soo}; 7B LoRA Checkpoints: \url{https://huggingface.co/FatimahEmadEldin/invariant-soo-checkpoints}; Datasets \& Logs: \url{https://huggingface.co/datasets/FatimahEmadEldin/invariant-soo-results}.}
+
+\vspace{-0.4em}
 \bibliographystyle{abbrv}
 {\tiny \setlength{\itemsep}{0pt} \bibliography{references}}
 \end{document}
