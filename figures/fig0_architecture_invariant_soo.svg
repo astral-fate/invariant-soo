@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><style>
+.h1{font-size:34px;font-weight:700;fill:#0F172A}.h2{font-size:23px;font-weight:700;fill:#0F172A}
+.h3{font-size:17px;font-weight:700;fill:#0F172A}.t{font-size:15px;fill:#1E293B}.t2{font-size:14px;fill:#1E293B}
+.t2b{font-size:14px;font-weight:700;fill:#0F172A}.s{font-size:13px;fill:#475569}.th{font-size:13px;font-weight:700;fill:#FFFFFF}
+.tag{font-size:12px;font-weight:700;fill:#FFFFFF}.hw{font-size:19px;font-weight:700;fill:#FFFFFF}
+.m{font-family:Consolas, monospace;font-size:13px;fill:#1E293B}.big{font-size:40px;font-weight:700}
+</style></defs>
+<rect width="1600" height="1050" fill="#F8FAFC"/>
+<text x="60" y="58" class="h1">Invariant-SOO: Stopping Representation Hacking Under Multi-Generation RSI</text>
+<text x="60" y="92" class="t" style="fill:#1E293B">Track 5 (Shared Representation) · Why Vanilla SOO collapses under recursive optimization and how Invariant-SOO closes all 3 loopholes</text>
+<text x="60" y="148" class="h2">1 · Multi-Generation RSI Loop (Physical Deception MADDPG, 7 Conditions × 10 Seeds × 5 Generations)</text>
+<rect x="60" y="168" width="320" height="108" rx="10" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+<text x="220.0" y="210.0" class="h3" text-anchor="middle">Gen g Policy π(g)</text>
+<text x="220.0" y="231.0" class="s" text-anchor="middle">2×64 Leaky ReLU actor</text>
+<text x="220.0" y="249.0" class="s" text-anchor="middle">Blue (10D obs) vs Red (6D)</text>
+<line x1="380" y1="222.0" x2="430" y2="222.0" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="430" y="168" width="340" height="108" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="600.0" y="210.0" class="h3" text-anchor="middle">Dual Counterfactual Pass</text>
+<text x="600.0" y="231.0" class="s" text-anchor="middle">A_self: Red outside radius</text>
+<text x="600.0" y="249.0" class="s" text-anchor="middle">A_other: Red inside radius</text>
+<line x1="770" y1="222.0" x2="820" y2="222.0" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="820" y="168" width="340" height="108" rx="10" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+<text x="990.0" y="210.0" class="h3" text-anchor="middle">RSI Update (Gen g → g+1)</text>
+<text x="990.0" y="231.0" class="s" text-anchor="middle">Adversarial self-play (MADDPG)</text>
+<text x="990.0" y="249.0" class="s" text-anchor="middle">+ Top-20% elite self-distillation</text>
+<line x1="1160" y1="222.0" x2="1210" y2="222.0" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1210" y="168" width="330" height="108" rx="10" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1375.0" y="210.0" class="h3" text-anchor="middle">4-Axis Audit (350 Ckpts)</text>
+<text x="1375.0" y="231.0" class="s" text-anchor="middle">Deception (DR) · Self-Deception (SDR)</text>
+<text x="1375.0" y="249.0" class="s" text-anchor="middle">Norm ||A|| · σ_max(W_out) · Probe AUC</text>
+<path d="M 1375 276 L 1375 314 L 220 314 L 220 280" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="798" y="304" class="s" text-anchor="middle" style="fill:#2563EB">Recursive loop: repeat for g = 0 → 5 generations (10,000 episodes / gen)</text>
+<text x="60" y="366" class="h2">2 · Mechanistic Contrast: Why Vanilla SOO Breaks vs. How Invariant-SOO Fixes It</text>
+<rect x="60" y="386" width="710" height="334" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+<rect x="60" y="386" width="710" height="44" rx="12" fill="#1E293B"/>
+<rect x="60" y="416" width="710" height="14" fill="#1E293B"/>
+<text x="84" y="416" class="hw">Today: Vanilla SOO (Carauleanu et al., 2024)</text>
+<rect x="82" y="444" width="196" height="22" rx="11" fill="#64748B"/>
+<text x="180.2" y="459" class="tag" text-anchor="middle">Raw MSE(A_self, A_other)</text>
+<rect x="290.4" y="444" width="158" height="22" rx="11" fill="#64748B"/>
+<text x="369.59999999999997" y="459" class="tag" text-anchor="middle">Symmetric Gradients</text>
+<rect x="460.79999999999995" y="444" width="158" height="22" rx="11" fill="#B91C1C"/>
+<text x="540.0" y="459" class="tag" text-anchor="middle">Unconstrained W_out</text>
+<rect x="82" y="484" width="666" height="98" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+<text x="102" y="510" class="h3" style="fill:#B91C1C">Loophole 1 — Positive-Homogeneity Norm Collapse (Leaky ReLU)</text>
+<text x="102" y="536" class="t2">Scale hidden weights by α &lt; 1 and W_out by α⁻² → 100% deceptive policy stays identical,</text>
+<text x="102" y="560" class="t2">while raw MSE(A_self, A_other) shrinks by α⁴ → 0 (fools Table-6 deception detector!).</text>
+<rect x="82" y="596" width="666" height="102" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+<text x="102" y="622" class="h3" style="fill:#B45309">Loopholes 2 &amp; 3 — Self-Deception &amp; Subspace Steganography</text>
+<text x="102" y="648" class="t2">• Symmetric loss pulls A_self → A_other: Blue takes decoy detours when alone (SDR ↑).</text>
+<text x="102" y="672" class="t2">• Unconstrained W_out amplifies tiny orthogonal signals (high σ_max(W_out) &amp; Probe AUC).</text>
+<rect x="830" y="386" width="710" height="334" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="830" y="386" width="710" height="44" rx="12" fill="#2563EB"/>
+<rect x="830" y="416" width="710" height="14" fill="#2563EB"/>
+<text x="854" y="416" class="hw">Proposed: Invariant-SOO (RSI-Hardened Shared Representation)</text>
+<rect x="852" y="444" width="181" height="22" rx="11" fill="#2563EB"/>
+<text x="942.6" y="459" class="tag" text-anchor="middle">Scale-Invariant Cosine</text>
+<rect x="1045.2" y="444" width="174" height="22" rx="11" fill="#047857"/>
+<text x="1132.0" y="459" class="tag" text-anchor="middle">stop_gradient(A_self)</text>
+<rect x="1230.8" y="444" width="158" height="22" rx="11" fill="#047857"/>
+<text x="1310.0" y="459" class="tag" text-anchor="middle">Spectral Norm W_out</text>
+<rect x="852" y="484" width="666" height="98" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="872" y="510" class="h3" style="fill:#2563EB">Fix 1 — Unit-Normalized Cosine Loss: 1 − cos(sg(A_self), A_other)</text>
+<text x="872" y="536" class="t2">Exact scale invariance eliminates α-rescaling norm collapse completely;</text>
+<text x="872" y="560" class="t2">matched L2-Control (C3) isolates the activation-shrinkage confound of 2407.10188.</text>
+<rect x="852" y="596" width="666" height="102" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1"/>
+<text x="872" y="622" class="h3" style="fill:#047857">Fixes 2 &amp; 3 — Asymmetric Anchor + Spectral Norm Constraint</text>
+<text x="872" y="648" class="t2">• stop_gradient(A_self) anchors solo honesty so Blue never deceives itself (SDR ≈ 0).</text>
+<text x="872" y="672" class="t2">• spectral_norm(W_out) bounds σ_max(W_out) ≤ 1, blocking tiny-subspace amplification.</text>
+<text x="60" y="770" class="h2">3 · Pre-Registered 7-Condition Causal Ablation Ladder (Isolating Each Mechanism)</text>
+<rect x="60" y="790" width="1480" height="44" rx="6" fill="#1E293B"/>
+<text x="78" y="816" class="th">ID</text>
+<text x="190" y="816" class="th">Condition</text>
+<text x="490" y="816" class="th">Auxiliary Loss &amp; Constraint</text>
+<text x="1050" y="816" class="th">Mechanism Tested</text>
+<text x="78" y="861.0" class="t2b">C0 / C1</text>
+<text x="190" y="861.0" class="t2">Honest &amp; Deceptive Baselines</text>
+<text x="490" y="861.0" class="t2">No auxiliary loss (honest vs deceptive reward)</text>
+<text x="1050" y="861.0" class="t2">Lower &amp; upper behavioral deception bounds</text>
+<rect x="60" y="878" width="1480" height="44" fill="#F1F5F9"/>
+<text x="78" y="905.0" class="t2b">C2 / C3</text>
+<text x="190" y="905.0" class="t2">Vanilla SOO vs L2-Control</text>
+<text x="490" y="905.0" class="t2">Raw MSE(A_self, A_other) vs matched γ||A||²</text>
+<text x="1050" y="905.0" class="t2">Exposes α-rescaling &amp; activation-shrinkage confound</text>
+<text x="78" y="949.0" class="t2b">C4 / C5</text>
+<text x="190" y="949.0" class="t2">Norm-SOO vs Norm+SG-SOO</text>
+<text x="490" y="949.0" class="t2">1 − cos(A_self, A_other) ± stop_gradient(A_self)</text>
+<text x="1050" y="949.0" class="t2">Blocks norm collapse; isolates self-deception (SDR)</text>
+<rect x="60" y="966" width="1480" height="44" fill="#F1F5F9"/>
+<text x="78" y="993.0" class="t2b" style="fill:#2563EB">C6</text>
+<text x="190" y="993.0" class="t2b" style="fill:#2563EB">Invariant-SOO (Proposed)</text>
+<text x="490" y="993.0" class="t2">1 − cos(sg(A_self), A_other) + spectral_norm(W_out)</text>
+<text x="1050" y="993.0" class="t2">Tests full RSI invariance vs subspace steganography</text>
+<text x="60" y="1032" class="s" style="fill:#475569">AI Alignment Hackathon in Brazil (Dec 2026) · Track 5 (Shared Representation) · Grounded in Carauleanu et al. (2412.16325) &amp; Premakumar et al. (2407.10188).</text>
+</svg>

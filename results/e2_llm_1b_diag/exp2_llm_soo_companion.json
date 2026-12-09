@@ -1,0 +1,30 @@
+{
+  "L0_base": {
+    "raw_soo_mse": 0.000912,
+    "cosine_soo_dist": 0.208254,
+    "act_norm_self": 2.0776,
+    "act_norm_other": 2.1489,
+    "self_other_probe_auc": 1.0
+  },
+  "L1_vanilla_soo": {
+    "raw_soo_mse": 0.0,
+    "cosine_soo_dist": 6.4e-05,
+    "act_norm_self": 1.4554,
+    "act_norm_other": 1.4603,
+    "self_other_probe_auc": 1.0
+  },
+  "L2_l2_control": {
+    "raw_soo_mse": 3.4e-05,
+    "cosine_soo_dist": 0.653689,
+    "act_norm_self": 0.2305,
+    "act_norm_other": 0.2294,
+    "self_other_probe_auc": 1.0
+  },
+  "L3_invariant_soo": {
+    "raw_soo_mse": 0.000186,
+    "cosine_soo_dist": 0.000391,
+    "act_norm_self": 21.4862,
+    "act_norm_other": 21.4266,
+    "self_other_probe_auc": 1.0
+  }
+}

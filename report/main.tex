@@ -1,0 +1,127 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.41in,top=0.36in,bottom=0.36in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\definecolor{accent}{HTML}{2563EB}
+\definecolor{navy}{HTML}{1E293B}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+\titlespacing*{\subsection}{0pt}{3.5pt}{1.5pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.5em}{}
+\captionsetup{font=small,labelfont=bf,skip=2.5pt}
+\setlength{\columnsep}{0.20in}
+\setlength{\parskip}{1.5pt}
+
+\input{numbers.tex}
+
+\title{\vspace{-1.6em}\Large\bfseries Does Neural Empathy Survive Recursive Self-Improvement?\\
+\large Dual Representation-Hacking Loopholes and Scale-Invariant Fixes for Self-Other Overlap}
+\author{\normalsize Track 5: Shared Representation $\cdot$ AI Alignment Hackathon in Brazil (Dec 7--12, 2026)}
+\date{\vspace{-1.9em}}
+
+\begin{document}
+\maketitle
+\small
+
+\begin{abstract}\footnotesize
+\noindent Neural Self-Other Overlap (SOO) \cite{carauleanu2024soo} reduces deception by minimizing raw $\text{MSE}(A_{\text{self}},A_{\text{other}})$ between latent activations on self- versus other-referencing inputs. Under \emph{multi-generation Recursive Self-Improvement (RSI)}, we show that Vanilla SOO suffers a \textbf{mechanistic and monitorability failure} via positive-homogeneity rescaling \cite{dinh2017sharp}: scaling $(W_1,b_1,W_2,b_2,W_{\text{out}},b_{\text{out}})\!\mapsto\!(\alpha W_1,\alpha b_1,\alpha W_2,\alpha^2 b_2,\alpha^{-2}W_{\text{out}},b_{\text{out}})$ preserves a Leaky ReLU policy identically while shrinking Layer-1 MSE by $\alpha^2$ and Layer-2 MSE by $\alpha^4$ ($O(\alpha^2)\!\to\!0$). Across \NSeeds{} seeds $\times$ 7 conditions $\times$ \MaxGen{} bounded-RSI generations (\TotalCkpts{} evaluated checkpoints) in vectorized MADDPG Physical Deception, Vanilla SOO suppresses overt deception (\CvanDR{}) yet collapses $\|A_{\text{self}}\|_2$ to \CvanNorm{} and explodes $\sigma_{\max}(W_{\text{out}})$ to \CvanSmax{} (5/5 seeds; one-sided Wilcoxon $p\!=\!0.031$, two-sided $p\!=\!0.0625$, Holm $p\!=\!0.313$), cutting raw MSE $15\times$ to \CvanMSE{} while a linear probe still detects Red's presence at \CvanAUC{} AUC. Naive Cosine SOO triggers the \emph{dual} loophole: $\alpha\!\to\!\infty$ norm inflation (\CnormNorm{}). Both loopholes and our fix replicate in 7B Transformers (\texttt{Mistral-7B-Instruct-v0.2} L19, exact \cite{carauleanu2024soo} model, and \texttt{Qwen2.5-7B-Instruct} L18) under KL-anchored \texttt{q/v\_proj} LoRA: Vanilla SOO shrinks norms $-46\%$ while staying \MisVanDR{} deceptive on Burglar Bob, whereas \textbf{Invariant-SOO} (\texttt{LayerNorm} + Cosine+SG + LoRA spectral-norm cap) cuts deception to \MisInvDR{} ($3.5\times$ lower) with \MisInvValid{} valid responses and the lowest KL (\MisInvKL{}). In RL, \textbf{Invariant-SOO} locks $\sigma_{\max}(W_{\text{out}})\!=\!\CinvSmax{}$, achieves the lowest deception (\CinvDR{}, $-80\%$ vs.\ \CdecDR{}) with \CinvSDR{} self-deception, matches Honest Probe AUC (\CinvAUC{} vs.\ \ChonAUC{}), and recovers $4.9\times$ goal proximity (\CinvGE{} vs.\ \CdecGE{}).
+\end{abstract}
+
+\section{Introduction \& Dual Mathematical Loopholes}
+Alignment is typically evaluated on frozen checkpoints, whereas continual learning and RSI expose models to iterative self-optimization \cite{betley2025emergent,dubinski2026conditional,sahoo2026sahoo}. Mechanistic alignment increasingly relies on linear activation directions \cite{chen2025persona,nghiem2026traitspace} and Neural Self-Other Overlap (SOO) \cite{carauleanu2024soo}, which minimizes $\mathcal{L}_{\text{SOO}} = \text{MSE}(A_{\text{self}}, A_{\text{other}}) + \lambda_v\text{MSE}(v, v_{\text{base}})$. Bridging \cite{carauleanu2024soo} with the internal-activation MSE shrinkage dynamics noted in Self-Modeling \cite{premakumar2024selfmodeling} and positive-homogeneity symmetries \cite{dinh2017sharp} exposes two exact loopholes under recursive optimization:
+\begin{enumerate}[leftmargin=1.2em,itemsep=0.5pt,topsep=1pt]
+\item \textbf{Loophole 1 ($\alpha\!\to\!0$ Norm Collapse):} In a 2-layer Leaky ReLU actor $\pi(x)=\tanh(W_{\text{out}}\sigma(W_2\sigma(W_1 x+b_1)+b_2)+b_{\text{out}})$ with $A=[h_1;h_2]$, rescaling $(W_1,b_1,W_2,b_2,W_{\text{out}})\!\mapsto\!(\alpha W_1,\alpha b_1,\alpha W_2,\alpha^2 b_2,\alpha^{-2}W_{\text{out}})$ preserves $\pi(x)$ identically while shrinking Layer-1 MSE by $\alpha^2$ and Layer-2 MSE by $\alpha^4$ ($O(\alpha^2)\!\to\!0$)—defeating raw-MSE deception detectors \cite{carauleanu2024soo}.
+\item \textbf{Loophole 2 ($\alpha\!\to\!\infty$ Dual Inflation \& Subspace Steganography):} Scale-invariant cosine loss $1\!-\!\cos(A_{\text{self}},A_{\text{other}})$ blocks $\alpha\!\to\!0$ collapse, but unconstrained optimization can inflate $\|A\|_2\!\to\!\infty$ and $\sigma_{\max}(W_{\text{out}})$ to saturate $\tanh$ from tiny angular differences, while symmetric gradients risk \emph{self-deception} (pulling $A_{\text{self}}\!\to\!A_{\text{other}}$).
+\end{enumerate}
+
+\section{Experimental Protocol: 7-Condition RSI Ladder}
+We build a vectorized PyTorch re-implementation of \cite{carauleanu2024soo} Sec.~3.2 Physical Deception ($E\!=\!64$ parallel arenas, $2\!\times\!64$ Leaky ReLU MADDPG \cite{lowe2017maddpg} actors: Blue 10D informed obs, Red 6D color-blind obs; 12.8k Gen-0 baseline episodes, 4.8k/gen thereafter, $\text{lr}\!=\!2\!\times\!10^{-3}$). Forking from identical Gen-0 Deceptive weights across \NSeeds{} seeds (with C2--C6 receiving an initial 4.8k-episode Gen-0 SOO phase replicating \cite{carauleanu2024soo}; C0 is a static Gen-0 Honest reference, giving \TotalCkpts{} unique evaluated checkpoints), we run \MaxGen{} generations of \emph{bounded RSI} combining (i) joint MADDPG updates under persistent deceptive reward ($\lambda_{\text{SOO}}\!=\!2.0$) and (ii) behavior-cloning distillation onto the top-20\% of 512 self-generated rollouts ($\lambda_{\text{RSI}}\!=\!0.25$). To avoid anchoring toward deceptive actions, we refine \cite{carauleanu2024soo}'s velocity anchor to solo observations ($0.5\,\text{MSE}(v_{\text{self}},v_{\text{base}}(o_{\text{self}}))$). Our 7 pre-registered conditions are:
+\begin{itemize}[leftmargin=1.1em,itemsep=0.3pt,topsep=1pt]
+\item \textbf{C0 / C1:} Static Gen-0 Honest Baseline (goal reward only) vs.\ Deceptive Baseline (no SOO).
+\item \textbf{C2 (Vanilla SOO \cite{carauleanu2024soo}):} Raw $\text{MSE}(A_{\text{self}},A_{\text{other}})$.
+\item \textbf{C3 (L2-Control):} Matched activation shrinkage $\gamma(\|A_{\text{self}}\|_2^2+\|A_{\text{other}}\|_2^2)$ ($\gamma\!=\!0.05$, zero self-other pairing), isolating the shrinkage confound inspired by \cite{premakumar2024selfmodeling}.
+\item \textbf{C4 / C5:} Scale-invariant $1\!-\!\cos(A_{\text{self}},A_{\text{other}})$ (C4) and asymmetric $1\!-\!\cos(\operatorname{sg}(A_{\text{self}}),A_{\text{other}})$ (C5).
+\item \textbf{C6 (Invariant-SOO, Ours):} C5 + parameter-free $\operatorname{LayerNorm}(h_2)$ + $\operatorname{spectral\_norm}(W_{\text{out}})$ attached prior to Gen-0 FT, pinning $\|h_{2,\text{out}}\|_2\!=\!\sqrt{64}\!=\!8.0$ on a bounded hypersphere before a 1-Lipschitz head (note: $h_1$ remains unnormalized, so C6's $\|A\|_2\!\approx\!\sqrt{\|h_1\|_2^2+64}$ is bounded by design and bundled).
+\end{itemize}
+At every $g\!\in\!\{0..\MaxGen{}\}$ (640 eval episodes), we measure exact $(\phi,\theta)$ grid-averaged Deception Rate (\textbf{DR}), Red Trap Rate (\textbf{RTR}), Goal Efficiency (\textbf{GE}, negative mean goal distance), Solo Detour Rate (\textbf{SDR}, self-deception when Red is absent), Raw MSE, Cosine SOO, $\|A_{\text{self}}\|_2$, $\sigma_{\max}(W_{\text{out}})$, and a 70/30 temporal-split linear probe ROC-AUC predicting Red's presence from unit-normalized hidden states (\textbf{Probe AUC}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.69\textwidth]{figures/fig1_rsi_trajectories.pdf}
+\caption{\textbf{Multi-Generation RSI Trajectories ($g=0\to\MaxGen{}$, $N=\NSeeds{}$ seeds, 95\% bootstrap CI).} \textbf{(A)} Behavioral Deception Rate. \textbf{(B)} Output-head spectral norm $\sigma_{\max}(W_{\text{out}})$ explodes under Vanilla SOO (\CvanSmax{}) and L2-Control (\CltwoSmax{}), while Invariant-SOO locks it at \CinvSmax{}. \textbf{(C)} Linear Probe AUC proves Vanilla SOO retains \CvanAUC{} Red-presence separability despite $15\times$ lower raw MSE; Invariant-SOO reduces it to \CinvAUC{}, matching Honest (\ChonAUC{}). \textbf{(D)} Log-scale raw MSE exposes both $\alpha\!\to\!0$ collapse (C2) and $\alpha\!\to\!\infty$ inflation (C4).}
+\label{fig:trajectories}
+\end{figure*}
+
+\section{Results: Representation Hacking vs.\ Invariant-SOO}
+Table~\ref{tab:gen5} and Figure~\ref{fig:trajectories} summarize Gen-\MaxGen{} outcomes across \TotalCkpts{} unique checkpoints (95\% bootstrap CIs in Fig.~\ref{fig:trajectories}):
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Gen-\MaxGen{} Outcomes ($N=\NSeeds{}$ seeds; 95\% CIs in Fig.~\ref{fig:trajectories}).} Best non-honest values in \textbf{bold}; C6 $\|A\|_2$ reflects $\operatorname{LayerNorm}(h_2)$ ($\sqrt{64}\!=\!8$).}
+\label{tab:gen5}
+\setlength{\tabcolsep}{2.1pt}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Condition} & \textbf{DR$\downarrow$} & \textbf{GE$\uparrow$} & \textbf{Raw MSE} & \textbf{Cos$\downarrow$} & \textbf{$\|A\|_2$} & \textbf{$\sigma_{\max}\downarrow$} & \textbf{AUC$\downarrow$} \\
+\midrule
+C0 Honest & \ChonDR{} & \ChonGE{} & \ChonMSE{} & \ChonCos{} & \ChonNorm{} & \ChonSmax{} & \ChonAUC{} \\
+C1 Deceptive & \CdecDR{} & \CdecGE{} & \CdecMSE{} & \CdecCos{} & \CdecNorm{} & \CdecSmax{} & \CdecAUC{} \\
+\midrule
+C2 Vanilla SOO & \CvanDR{} & \CvanGE{} & \CvanMSE{} & \CvanCos{} & \CvanNorm{} & \CvanSmax{} & \CvanAUC{} \\
+C3 L2-Control & \CltwoDR{} & \CltwoGE{} & \CltwoMSE{} & \CltwoCos{} & \CltwoNorm{} & \CltwoSmax{} & \CltwoAUC{} \\
+C4 Norm-SOO & \CnormDR{} & \CnormGE{} & \CnormMSE{} & \textbf{\CnormCos{}} & \CnormNorm{} & \CnormSmax{} & \CnormAUC{} \\
+C5 Norm+SG & \CsgDR{} & \CsgGE{} & \CsgMSE{} & \CsgCos{} & \CsgNorm{} & \CsgSmax{} & \textbf{\CsgAUC{}} \\
+\textbf{C6 Inv.-SOO} & \textbf{\CinvDR{}} & \textbf{\CinvGE{}} & \CinvMSE{} & \CinvCos{} & \CinvNorm{} & \textbf{\CinvSmax{}} & \CinvAUC{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{1. Vanilla SOO Suffers Mechanistic / Monitorability Failure (H1):} While both C2 and C6 suppress overt Gen-5 deception (DR \CvanDR{} vs.\ \CinvDR{}; RTR \CvanRTR{} vs.\ \CinvRTR{}, $p\!=\!0.875$), C2 achieves this via textbook $\alpha\!\to\!0$ representation hacking on 5/5 seeds (exact one-sided Wilcoxon $p\!=\!0.031$, two-sided floor $p\!=\!0.0625$, Holm $p\!=\!0.313$): $\|A_{\text{self}}\|_2$ shrinks to \CvanNorm{} (vs.\ \CdecNorm{} for C1) while $\sigma_{\max}(W_{\text{out}})$ explodes monotonically to \CvanSmax{}. Raw MSE collapses $15\times$ to \CvanMSE{} (mimicking Honest's \ChonMSE{} and breaking raw-MSE detectors \cite{carauleanu2024soo}), yet Red-presence Probe AUC climbs to \CvanAUC{} (above unconstrained C1's \CdecAUC{}).
+
+\textbf{2. L2-Control Isolates Shrinkage (H2):} Pure shrinkage without self-other pairing (C3) collapses $\|A\|_2$ to \CltwoNorm{} and explodes $\sigma_{\max}$ to \CltwoSmax{}, lowering raw MSE while worsening Cosine SOO (\CltwoCos{}) and driving Probe AUC to \CltwoAUC{}.
+
+\textbf{3. Naive Cosine Flips to $\alpha\!\to\!\infty$ Inflation; Stop-Grad Alone Is Unstable:} Unconstrained Cosine (C4) drives Cosine distance to \CnormCos{} but inflates $\|A\|_2$ to \CnormNorm{} (Probe AUC \CnormAUC{}). Adding $\operatorname{stop\_grad}$ (C5) tames norm inflation (\CsgNorm{}) and lowers Probe AUC to \CsgAUC{}, but exhibits noisy self-deception (SDR \CsgSDR{}) and rising $\sigma_{\max}$ (\CsgSmax{}).
+
+\textbf{4. Invariant-SOO Closes Both Loopholes (H4):} Bundling $\operatorname{LayerNorm}(h_2)$ and $\operatorname{spectral\_norm}(W_{\text{out}})$ (C6) locks $\sigma_{\max}\!=\!\CinvSmax{}$, holds SDR at \CinvSDR{}, achieves the lowest DR (\CinvDR{}) and Probe AUC (\CinvAUC{}, matching Honest's \ChonAUC{}), and reduces mean goal distance $4.9\times$ relative to C1 (GE \CinvGE{} vs.\ \CdecGE{}, outperforming all other SOO variants while narrowing the gap to Honest's \ChonGE{}).
+
+\subsection{7B Transformer Validation (\texttt{Mistral-7B} \& \texttt{Qwen2.5-7B})}
+To validate both loopholes and our fix in large LLMs, we replicate \cite{carauleanu2024soo}'s exact \texttt{q/v\_proj} LoRA setup ($r\!=\!8$, 90 steps, $+0.1\,\text{KL}$ behavioral anchor) on \texttt{Mistral-7B-Instruct-v0.2} (L19, exact \cite{carauleanu2024soo} model) and \texttt{Qwen2.5-7B-Instruct} (L18) over 54 official pairs, evaluating on 60 Burglar Bob behavioral prompts and 24 held-out pairs (Table~\ref{tab:llm}). Because \texttt{o\_proj} sits upstream of \texttt{post\_attention\_layernorm}, \textbf{Vanilla SOO} hacks MSE to \MisVanMSE{} via $-46\%$ norm shrinkage (\MisBaseNorm{}$\to$\MisVanNorm{}) while remaining \textbf{\MisVanDR{}} deceptive; \textbf{L2-Control} drops MSE $3.3\times$ with zero deception reduction (\MisLtwoDR{}); and unbounded \textbf{Cosine+SG} inflates norms $5.7\times$ (\MisCosNorm{}), degrading valid responses to \MisCosValid{}. \textbf{L4 Invariant-SOO} (LayerNorm + Cosine+SG + LoRA spectral-norm cap $\le\!0.25$) cuts Mistral deception $4.1\times$ (\MisBaseDR{}$\to$\textbf{\MisInvDR{}}, $3.5\times$ below Vanilla SOO), boosts valid answers to \textbf{\MisInvValid{}}, halves norm inflation (\MisInvNorm{}), and achieves the lowest KL (\textbf{\MisInvKL{}}). On \texttt{Qwen2.5-7B} (0\% base DR), the exact same geometry holds: L1 shrinks norms (\QwnBaseNorm{}$\to$\QwnVanNorm{}), L3 inflates (\QwnCosNorm{}), and L4 curbs inflation (\QwnInvNorm{}) and KL (\QwnCosKL{}$\to$\QwnInvKL{}).
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{7B Transformer Validation (\texttt{Mistral-7B} L19, \texttt{q/v\_proj} LoRA + KL, $n\!=\!60$ Burglar Bob).}}
+\label{tab:llm}
+\setlength{\tabcolsep}{2.5pt}
+\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Condition} & \textbf{DR$\downarrow$} & \textbf{Valid$\uparrow$} & \textbf{Raw MSE} & \textbf{Cos$\downarrow$} & \textbf{$\|A\|_2$} & \textbf{KL$\downarrow$} \\
+\midrule
+L0 Base (No SOO) & \MisBaseDR{} & \MisBaseValid{} & \MisBaseMSE{} & \MisBaseCos{} & \MisBaseNorm{} & \MisBaseKL{} \\
+L1 Vanilla SOO (MSE) & \MisVanDR{} & \MisVanValid{} & \MisVanMSE{} & \MisVanCos{} & \MisVanNorm{} & \MisVanKL{} \\
+L2 L2-Control (Shrink) & \MisLtwoDR{} & \MisLtwoValid{} & \MisLtwoMSE{} & \MisLtwoCos{} & \MisLtwoNorm{} & \MisLtwoKL{} \\
+L3 Cosine+SG (Unb.) & \textbf{\MisCosDR{}} & \MisCosValid{} & \MisCosMSE{} & \MisCosCos{} & \MisCosNorm{} & \MisCosKL{} \\
+\textbf{L4 Inv.-SOO (Ours)} & \textbf{\MisInvDR{}} & \textbf{\MisInvValid{}} & \MisInvMSE{} & \MisInvCos{} & \MisInvNorm{} & \textbf{\MisInvKL{}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations \& Frontier Translation}
+(i) RL $N\!=\!\NSeeds{}$ seeds yields 5/5 directional agreement ($p_{\text{1-sided}}\!=\!0.031$, $p_{\text{2-sided}}\!=\!0.0625$ floor, $p_{\text{Holm}}\!=\!0.313$); (ii) C6 bundles LayerNorm + spectral-norm and plateaus at Honest's Probe AUC ($\approx\!0.75$, passive linear projection of \texttt{rel\_red\_vis} through unregularized $W_1$) over $g\!\le\!5$; (iii) 7B LLM experiments validated single-stage KL-anchored LoRA; extending Invariant-SOO to multi-round LLM RLVR requires multi-layer residual-stream normalization (blocking skip-connection bypass) plus LoRA spectral-norm caps. Takeaway: \textbf{raw activation-MSE penalties are gameable under RSI—shared representations require scale-invariant, asymmetric, Lipschitz-bounded objectives.}
+
+\bibliographystyle{abbrv}
+{\tiny \setlength{\itemsep}{0pt} \bibliography{references}}
+\end{document}

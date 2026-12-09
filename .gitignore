@@ -1,0 +1,34 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Secrets & Environment
+.env
+.env.local
+.omc/
+
+# Large Model Weights & Checkpoints (mirrored to Hugging Face Hub)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+
+# LaTeX Build Artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.blg
+report/*.bbl
+report/*.fdb_latexmk
+report/*.fls
+report/*.synctex.gz
+report/page_*.png
+
+# OS & Cache
+.DS_Store
+Thumbs.db

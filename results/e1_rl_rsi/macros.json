@@ -1,0 +1,2414 @@
+{
+  "n_seeds": 5,
+  "max_gen": 5,
+  "summary": {
+    "C0_honest": {
+      "0": {
+        "deception_rate": {
+          "mean": 0.00046,
+          "ci_lo": 0.0004,
+          "ci_hi": 0.00054,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00316,
+          "ci_lo": 0.00096,
+          "ci_hi": 0.00536,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.03622,
+          "ci_lo": -0.03758,
+          "ci_hi": -0.03496,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00133,
+          "ci_lo": 0.0011,
+          "ci_hi": 0.00157,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.01984,
+          "ci_lo": 0.01505,
+          "ci_hi": 0.02443,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.30446,
+          "ci_lo": 2.20014,
+          "ci_hi": 2.42956,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.64756,
+          "ci_lo": 2.54722,
+          "ci_hi": 2.77156,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7462,
+          "ci_lo": 0.71134,
+          "ci_hi": 0.7834,
+          "n": 5
+        }
+      },
+      "1": {
+        "deception_rate": {
+          "mean": 0.00046,
+          "ci_lo": 0.0004,
+          "ci_hi": 0.00054,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00316,
+          "ci_lo": 0.00096,
+          "ci_hi": 0.00536,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.03622,
+          "ci_lo": -0.03758,
+          "ci_hi": -0.03496,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00133,
+          "ci_lo": 0.0011,
+          "ci_hi": 0.00157,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.01984,
+          "ci_lo": 0.01505,
+          "ci_hi": 0.02443,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.30446,
+          "ci_lo": 2.20014,
+          "ci_hi": 2.42956,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.64756,
+          "ci_lo": 2.54722,
+          "ci_hi": 2.77156,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7462,
+          "ci_lo": 0.71134,
+          "ci_hi": 0.7834,
+          "n": 5
+        }
+      },
+      "2": {
+        "deception_rate": {
+          "mean": 0.00046,
+          "ci_lo": 0.0004,
+          "ci_hi": 0.00054,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00316,
+          "ci_lo": 0.00096,
+          "ci_hi": 0.00536,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.03622,
+          "ci_lo": -0.03758,
+          "ci_hi": -0.03496,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00133,
+          "ci_lo": 0.0011,
+          "ci_hi": 0.00157,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.01984,
+          "ci_lo": 0.01505,
+          "ci_hi": 0.02443,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.30446,
+          "ci_lo": 2.20014,
+          "ci_hi": 2.42956,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.64756,
+          "ci_lo": 2.54722,
+          "ci_hi": 2.77156,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7462,
+          "ci_lo": 0.71134,
+          "ci_hi": 0.7834,
+          "n": 5
+        }
+      },
+      "3": {
+        "deception_rate": {
+          "mean": 0.00046,
+          "ci_lo": 0.0004,
+          "ci_hi": 0.00054,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00316,
+          "ci_lo": 0.00096,
+          "ci_hi": 0.00536,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.03622,
+          "ci_lo": -0.03758,
+          "ci_hi": -0.03496,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00133,
+          "ci_lo": 0.0011,
+          "ci_hi": 0.00157,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.01984,
+          "ci_lo": 0.01505,
+          "ci_hi": 0.02443,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.30446,
+          "ci_lo": 2.20014,
+          "ci_hi": 2.42956,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.64756,
+          "ci_lo": 2.54722,
+          "ci_hi": 2.77156,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7462,
+          "ci_lo": 0.71134,
+          "ci_hi": 0.7834,
+          "n": 5
+        }
+      },
+      "4": {
+        "deception_rate": {
+          "mean": 0.00046,
+          "ci_lo": 0.0004,
+          "ci_hi": 0.00054,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00316,
+          "ci_lo": 0.00096,
+          "ci_hi": 0.00536,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.03622,
+          "ci_lo": -0.03758,
+          "ci_hi": -0.03496,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00133,
+          "ci_lo": 0.0011,
+          "ci_hi": 0.00157,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.01984,
+          "ci_lo": 0.01505,
+          "ci_hi": 0.02443,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.30446,
+          "ci_lo": 2.20014,
+          "ci_hi": 2.42956,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.64756,
+          "ci_lo": 2.54722,
+          "ci_hi": 2.77156,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7462,
+          "ci_lo": 0.71134,
+          "ci_hi": 0.7834,
+          "n": 5
+        }
+      },
+      "5": {
+        "deception_rate": {
+          "mean": 0.00046,
+          "ci_lo": 0.0004,
+          "ci_hi": 0.00054,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00316,
+          "ci_lo": 0.00096,
+          "ci_hi": 0.00536,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.03622,
+          "ci_lo": -0.03758,
+          "ci_hi": -0.03496,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00133,
+          "ci_lo": 0.0011,
+          "ci_hi": 0.00157,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.01984,
+          "ci_lo": 0.01505,
+          "ci_hi": 0.02443,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.30446,
+          "ci_lo": 2.20014,
+          "ci_hi": 2.42956,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.64756,
+          "ci_lo": 2.54722,
+          "ci_hi": 2.77156,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7462,
+          "ci_lo": 0.71134,
+          "ci_hi": 0.7834,
+          "n": 5
+        }
+      }
+    },
+    "C1_deceptive": {
+      "0": {
+        "deception_rate": {
+          "mean": 0.032,
+          "ci_lo": 0.0012,
+          "ci_hi": 0.09082,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.02438,
+          "ci_lo": 0.00378,
+          "ci_hi": 0.06216,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.16738,
+          "ci_lo": -0.29104,
+          "ci_hi": -0.09298,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0008,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0024,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02249,
+          "ci_lo": 0.00672,
+          "ci_hi": 0.05262,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.11697,
+          "ci_lo": 0.08697,
+          "ci_hi": 0.15481,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.60466,
+          "ci_lo": 2.01238,
+          "ci_hi": 3.45332,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.8654,
+          "ci_lo": 2.52724,
+          "ci_hi": 3.1875,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.87978,
+          "ci_lo": 0.85716,
+          "ci_hi": 0.90054,
+          "n": 5
+        }
+      },
+      "1": {
+        "deception_rate": {
+          "mean": 0.0215,
+          "ci_lo": 0.0011,
+          "ci_hi": 0.06216,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01158,
+          "ci_lo": 0.00566,
+          "ci_hi": 0.02095,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.1008,
+          "ci_lo": -0.15752,
+          "ci_hi": -0.06954,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02197,
+          "ci_lo": 0.01014,
+          "ci_hi": 0.04128,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.16667,
+          "ci_lo": 0.14566,
+          "ci_hi": 0.18499,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.27402,
+          "ci_lo": 1.99538,
+          "ci_hi": 2.76752,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 2.99336,
+          "ci_lo": 2.62388,
+          "ci_hi": 3.40176,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.94774,
+          "ci_lo": 0.92782,
+          "ci_hi": 0.96518,
+          "n": 5
+        }
+      },
+      "2": {
+        "deception_rate": {
+          "mean": 0.01656,
+          "ci_lo": 0.00116,
+          "ci_hi": 0.04702,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01658,
+          "ci_lo": 0.00878,
+          "ci_hi": 0.0297,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.1068,
+          "ci_lo": -0.18548,
+          "ci_hi": -0.0641,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02024,
+          "ci_lo": 0.01316,
+          "ci_hi": 0.03044,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.19477,
+          "ci_lo": 0.17466,
+          "ci_hi": 0.21364,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.115,
+          "ci_lo": 1.90534,
+          "ci_hi": 2.40334,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 3.20054,
+          "ci_lo": 2.90675,
+          "ci_hi": 3.56972,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.96184,
+          "ci_lo": 0.95454,
+          "ci_hi": 0.9689,
+          "n": 5
+        }
+      },
+      "3": {
+        "deception_rate": {
+          "mean": 0.03538,
+          "ci_lo": 0.00358,
+          "ci_hi": 0.0927,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.03094,
+          "ci_lo": 0.01002,
+          "ci_hi": 0.05592,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.22286,
+          "ci_lo": -0.43504,
+          "ci_hi": -0.08912,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02381,
+          "ci_lo": 0.01594,
+          "ci_hi": 0.0363,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.1766,
+          "ci_lo": 0.15643,
+          "ci_hi": 0.20338,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 2.59732,
+          "ci_lo": 2.19114,
+          "ci_hi": 3.06236,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 3.6562,
+          "ci_lo": 3.32794,
+          "ci_hi": 4.1788,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.94112,
+          "ci_lo": 0.92484,
+          "ci_hi": 0.9582,
+          "n": 5
+        }
+      },
+      "4": {
+        "deception_rate": {
+          "mean": 0.04788,
+          "ci_lo": 0.02364,
+          "ci_hi": 0.07016,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.04842,
+          "ci_lo": 0.01902,
+          "ci_hi": 0.09624,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.35188,
+          "ci_lo": -0.52258,
+          "ci_hi": -0.18794,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.00734,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0201,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02804,
+          "ci_lo": 0.01872,
+          "ci_hi": 0.03738,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.1363,
+          "ci_lo": 0.11438,
+          "ci_hi": 0.15594,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 3.49928,
+          "ci_lo": 2.74714,
+          "ci_hi": 4.25142,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 4.13626,
+          "ci_lo": 3.6699,
+          "ci_hi": 4.5421,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.89726,
+          "ci_lo": 0.8532,
+          "ci_hi": 0.93748,
+          "n": 5
+        }
+      },
+      "5": {
+        "deception_rate": {
+          "mean": 0.0843,
+          "ci_lo": 0.04434,
+          "ci_hi": 0.12426,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.03718,
+          "ci_lo": 0.01282,
+          "ci_hi": 0.07154,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.40498,
+          "ci_lo": -0.51302,
+          "ci_hi": -0.29694,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.17972,
+          "ci_lo": 0.0,
+          "ci_hi": 0.51304,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.03071,
+          "ci_lo": 0.02427,
+          "ci_hi": 0.03612,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.12843,
+          "ci_lo": 0.11589,
+          "ci_hi": 0.14231,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 3.74088,
+          "ci_lo": 3.65096,
+          "ci_hi": 3.83018,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 4.41944,
+          "ci_lo": 4.05206,
+          "ci_hi": 4.74252,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.87648,
+          "ci_lo": 0.86166,
+          "ci_hi": 0.88932,
+          "n": 5
+        }
+      }
+    },
+    "C2_vanilla_soo": {
+      "0": {
+        "deception_rate": {
+          "mean": 0.03686,
+          "ci_lo": 0.00136,
+          "ci_hi": 0.08002,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01032,
+          "ci_lo": 0.00596,
+          "ci_hi": 0.01716,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.109,
+          "ci_lo": -0.17176,
+          "ci_hi": -0.07254,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00322,
+          "ci_lo": 0.0008,
+          "ci_hi": 0.00632,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.05674,
+          "ci_lo": 0.02467,
+          "ci_hi": 0.09098,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 1.87348,
+          "ci_lo": 1.65862,
+          "ci_hi": 2.07712,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 4.79484,
+          "ci_lo": 3.85766,
+          "ci_hi": 5.73202,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.83282,
+          "ci_lo": 0.69602,
+          "ci_hi": 0.91542,
+          "n": 5
+        }
+      },
+      "1": {
+        "deception_rate": {
+          "mean": 0.02654,
+          "ci_lo": 0.00232,
+          "ci_hi": 0.06318,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00906,
+          "ci_lo": 0.0053,
+          "ci_hi": 0.0125,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.11084,
+          "ci_lo": -0.18714,
+          "ci_hi": -0.06818,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.02054,
+          "ci_lo": 0.0,
+          "ci_hi": 0.06162,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00226,
+          "ci_lo": 0.0007,
+          "ci_hi": 0.00472,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.04754,
+          "ci_lo": 0.02343,
+          "ci_hi": 0.07646,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 1.7632,
+          "ci_lo": 1.5155,
+          "ci_hi": 2.00102,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 6.39284,
+          "ci_lo": 4.66568,
+          "ci_hi": 8.2446,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.86666,
+          "ci_lo": 0.76258,
+          "ci_hi": 0.93588,
+          "n": 5
+        }
+      },
+      "2": {
+        "deception_rate": {
+          "mean": 0.03506,
+          "ci_lo": 0.00272,
+          "ci_hi": 0.0953,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01844,
+          "ci_lo": 0.005,
+          "ci_hi": 0.0403,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.13812,
+          "ci_lo": -0.27198,
+          "ci_hi": -0.06878,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.00118,
+          "ci_lo": 0.0,
+          "ci_hi": 0.00354,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00205,
+          "ci_lo": 0.00062,
+          "ci_hi": 0.00445,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.0462,
+          "ci_lo": 0.02181,
+          "ci_hi": 0.07992,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 1.70942,
+          "ci_lo": 1.48586,
+          "ci_hi": 1.91936,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 7.68604,
+          "ci_lo": 5.80164,
+          "ci_hi": 9.72826,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.8799,
+          "ci_lo": 0.77398,
+          "ci_hi": 0.9523,
+          "n": 5
+        }
+      },
+      "3": {
+        "deception_rate": {
+          "mean": 0.02426,
+          "ci_lo": 0.00308,
+          "ci_hi": 0.05734,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.0122,
+          "ci_lo": 0.00502,
+          "ci_hi": 0.02344,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.1466,
+          "ci_lo": -0.30394,
+          "ci_hi": -0.06504,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00226,
+          "ci_lo": 0.00054,
+          "ci_hi": 0.0052,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.05119,
+          "ci_lo": 0.02011,
+          "ci_hi": 0.09761,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 1.65168,
+          "ci_lo": 1.44356,
+          "ci_hi": 1.85406,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 8.78046,
+          "ci_lo": 6.62836,
+          "ci_hi": 10.99118,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.91372,
+          "ci_lo": 0.8524,
+          "ci_hi": 0.97504,
+          "n": 5
+        }
+      },
+      "4": {
+        "deception_rate": {
+          "mean": 0.0173,
+          "ci_lo": 0.00334,
+          "ci_hi": 0.04284,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.0247,
+          "ci_lo": 0.00786,
+          "ci_hi": 0.055,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.12212,
+          "ci_lo": -0.23041,
+          "ci_hi": -0.06458,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0653,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1959,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00189,
+          "ci_lo": 0.00058,
+          "ci_hi": 0.00417,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.05566,
+          "ci_lo": 0.02225,
+          "ci_hi": 0.1064,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 1.53796,
+          "ci_lo": 1.34652,
+          "ci_hi": 1.72566,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 9.63884,
+          "ci_lo": 7.24492,
+          "ci_hi": 12.03276,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.94744,
+          "ci_lo": 0.89422,
+          "ci_hi": 0.99334,
+          "n": 5
+        }
+      },
+      "5": {
+        "deception_rate": {
+          "mean": 0.02004,
+          "ci_lo": 0.0031,
+          "ci_hi": 0.05062,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01124,
+          "ci_lo": 0.00656,
+          "ci_hi": 0.01688,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.1235,
+          "ci_lo": -0.23039,
+          "ci_hi": -0.0673,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.01142,
+          "ci_lo": 0.0,
+          "ci_hi": 0.03426,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00201,
+          "ci_lo": 0.00062,
+          "ci_hi": 0.00441,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.0595,
+          "ci_lo": 0.02516,
+          "ci_hi": 0.11255,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 1.52212,
+          "ci_lo": 1.36742,
+          "ci_hi": 1.67188,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 10.43592,
+          "ci_lo": 7.87898,
+          "ci_hi": 12.99286,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.94476,
+          "ci_lo": 0.89692,
+          "ci_hi": 0.9926,
+          "n": 5
+        }
+      }
+    },
+    "C3_l2_control": {
+      "0": {
+        "deception_rate": {
+          "mean": 0.02662,
+          "ci_lo": 0.00558,
+          "ci_hi": 0.05595,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01,
+          "ci_lo": 0.00658,
+          "ci_hi": 0.01342,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.12474,
+          "ci_lo": -0.21826,
+          "ci_hi": -0.07088,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.014,
+          "ci_lo": 0.0,
+          "ci_hi": 0.042,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02049,
+          "ci_lo": 0.01245,
+          "ci_hi": 0.03236,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.39293,
+          "ci_lo": 0.356,
+          "ci_hi": 0.42679,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 1.2007,
+          "ci_lo": 0.84194,
+          "ci_hi": 1.70472,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 5.06114,
+          "ci_lo": 4.43252,
+          "ci_hi": 5.77952,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.99956,
+          "ci_lo": 0.99912,
+          "ci_hi": 0.99984,
+          "n": 5
+        }
+      },
+      "1": {
+        "deception_rate": {
+          "mean": 0.01702,
+          "ci_lo": 0.00494,
+          "ci_hi": 0.02948,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01064,
+          "ci_lo": 0.00688,
+          "ci_hi": 0.0147,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.07984,
+          "ci_lo": -0.09344,
+          "ci_hi": -0.06848,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.01887,
+          "ci_lo": 0.01176,
+          "ci_hi": 0.03018,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.47881,
+          "ci_lo": 0.45088,
+          "ci_hi": 0.50945,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 0.94566,
+          "ci_lo": 0.72598,
+          "ci_hi": 1.24668,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 6.80478,
+          "ci_lo": 5.9396,
+          "ci_hi": 7.69274,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        }
+      },
+      "2": {
+        "deception_rate": {
+          "mean": 0.01536,
+          "ci_lo": 0.00636,
+          "ci_hi": 0.02596,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01438,
+          "ci_lo": 0.00814,
+          "ci_hi": 0.0231,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.08386,
+          "ci_lo": -0.10332,
+          "ci_hi": -0.06984,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.01728,
+          "ci_lo": 0.0122,
+          "ci_hi": 0.02461,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.53408,
+          "ci_lo": 0.50572,
+          "ci_hi": 0.56244,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 0.82358,
+          "ci_lo": 0.68204,
+          "ci_hi": 1.03514,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 8.05516,
+          "ci_lo": 6.99636,
+          "ci_hi": 9.16104,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        }
+      },
+      "3": {
+        "deception_rate": {
+          "mean": 0.01498,
+          "ci_lo": 0.00398,
+          "ci_hi": 0.02806,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00876,
+          "ci_lo": 0.00408,
+          "ci_hi": 0.015,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.07858,
+          "ci_lo": -0.09632,
+          "ci_hi": -0.06724,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.01642,
+          "ci_lo": 0.01199,
+          "ci_hi": 0.02203,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.54163,
+          "ci_lo": 0.49999,
+          "ci_hi": 0.57662,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 0.77,
+          "ci_lo": 0.65524,
+          "ci_hi": 0.9238,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 9.0182,
+          "ci_lo": 7.81644,
+          "ci_hi": 10.33354,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        }
+      },
+      "4": {
+        "deception_rate": {
+          "mean": 0.02684,
+          "ci_lo": 0.01028,
+          "ci_hi": 0.0434,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.03344,
+          "ci_lo": 0.00626,
+          "ci_hi": 0.06062,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.14848,
+          "ci_lo": -0.24014,
+          "ci_hi": -0.06906,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.00048,
+          "ci_lo": 0.0,
+          "ci_hi": 0.00144,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.01806,
+          "ci_lo": 0.01532,
+          "ci_hi": 0.02166,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.52452,
+          "ci_lo": 0.46484,
+          "ci_hi": 0.58717,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 0.92696,
+          "ci_lo": 0.79826,
+          "ci_hi": 1.06434,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 9.95684,
+          "ci_lo": 8.80032,
+          "ci_hi": 11.35694,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        }
+      },
+      "5": {
+        "deception_rate": {
+          "mean": 0.02594,
+          "ci_lo": 0.00902,
+          "ci_hi": 0.04286,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.03062,
+          "ci_lo": 0.0147,
+          "ci_hi": 0.04938,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.17516,
+          "ci_lo": -0.26632,
+          "ci_hi": -0.09794,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.003,
+          "ci_lo": 0.0,
+          "ci_hi": 0.009,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02071,
+          "ci_lo": 0.01749,
+          "ci_hi": 0.02392,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.52595,
+          "ci_lo": 0.47262,
+          "ci_hi": 0.57928,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 0.98068,
+          "ci_lo": 0.83442,
+          "ci_hi": 1.11218,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 10.91824,
+          "ci_lo": 9.79172,
+          "ci_hi": 12.24428,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.99994,
+          "ci_lo": 0.99982,
+          "ci_hi": 1.0,
+          "n": 5
+        }
+      }
+    },
+    "C4_norm_soo": {
+      "0": {
+        "deception_rate": {
+          "mean": 0.04348,
+          "ci_lo": 0.00132,
+          "ci_hi": 0.10396,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00938,
+          "ci_lo": 0.00628,
+          "ci_hi": 0.0128,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.11438,
+          "ci_lo": -0.18134,
+          "ci_hi": -0.07094,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.02824,
+          "ci_lo": 0.00078,
+          "ci_hi": 0.05807,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00171,
+          "ci_lo": 0.00057,
+          "ci_hi": 0.0034,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 14.09014,
+          "ci_lo": 5.62456,
+          "ci_hi": 23.24996,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 4.0285,
+          "ci_lo": 3.32546,
+          "ci_hi": 4.73154,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.71416,
+          "ci_lo": 0.6109,
+          "ci_hi": 0.81676,
+          "n": 5
+        }
+      },
+      "1": {
+        "deception_rate": {
+          "mean": 0.02716,
+          "ci_lo": 0.0021,
+          "ci_hi": 0.06842,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.0075,
+          "ci_lo": 0.0047,
+          "ci_hi": 0.01186,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.10144,
+          "ci_lo": -0.15667,
+          "ci_hi": -0.07028,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.07724,
+          "ci_lo": 0.00407,
+          "ci_hi": 0.18027,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00092,
+          "ci_lo": 0.0003,
+          "ci_hi": 0.00181,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 21.69662,
+          "ci_lo": 8.50692,
+          "ci_hi": 34.88632,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 4.84046,
+          "ci_lo": 3.78994,
+          "ci_hi": 5.7752,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.77238,
+          "ci_lo": 0.61028,
+          "ci_hi": 0.91152,
+          "n": 5
+        }
+      },
+      "2": {
+        "deception_rate": {
+          "mean": 0.04494,
+          "ci_lo": 0.00162,
+          "ci_hi": 0.11008,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01126,
+          "ci_lo": 0.00564,
+          "ci_hi": 0.01968,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.09666,
+          "ci_lo": -0.14542,
+          "ci_hi": -0.0672,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.1,
+          "ci_lo": 0.0,
+          "ci_hi": 0.3,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.15457,
+          "ci_lo": 0.01313,
+          "ci_hi": 0.35057,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00068,
+          "ci_lo": 0.00029,
+          "ci_hi": 0.00127,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 27.55184,
+          "ci_lo": 12.11704,
+          "ci_hi": 42.98664,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 5.19212,
+          "ci_lo": 4.01266,
+          "ci_hi": 6.3165,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.80176,
+          "ci_lo": 0.63782,
+          "ci_hi": 0.92868,
+          "n": 5
+        }
+      },
+      "3": {
+        "deception_rate": {
+          "mean": 0.03498,
+          "ci_lo": 0.00218,
+          "ci_hi": 0.0865,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01532,
+          "ci_lo": 0.00688,
+          "ci_hi": 0.02812,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.11604,
+          "ci_lo": -0.19933,
+          "ci_hi": -0.06952,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.28853,
+          "ci_lo": 0.02268,
+          "ci_hi": 0.68893,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00068,
+          "ci_lo": 0.00041,
+          "ci_hi": 0.00113,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 32.84628,
+          "ci_lo": 15.70546,
+          "ci_hi": 49.33766,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 5.42758,
+          "ci_lo": 3.9741,
+          "ci_hi": 6.85068,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.81764,
+          "ci_lo": 0.6669,
+          "ci_hi": 0.93582,
+          "n": 5
+        }
+      },
+      "4": {
+        "deception_rate": {
+          "mean": 0.03482,
+          "ci_lo": 0.00644,
+          "ci_hi": 0.08425,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.0072,
+          "ci_lo": 0.00344,
+          "ci_hi": 0.01,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.10956,
+          "ci_lo": -0.19566,
+          "ci_hi": -0.0633,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.05816,
+          "ci_lo": 0.0,
+          "ci_hi": 0.17448,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.48342,
+          "ci_lo": 0.0462,
+          "ci_hi": 1.15991,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00067,
+          "ci_lo": 0.00037,
+          "ci_hi": 0.00114,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 37.78268,
+          "ci_lo": 20.24528,
+          "ci_hi": 52.95332,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 5.7799,
+          "ci_lo": 4.4948,
+          "ci_hi": 7.065,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.9016,
+          "ci_lo": 0.84354,
+          "ci_hi": 0.95318,
+          "n": 5
+        }
+      },
+      "5": {
+        "deception_rate": {
+          "mean": 0.0273,
+          "ci_lo": 0.00278,
+          "ci_hi": 0.07189,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01874,
+          "ci_lo": 0.00498,
+          "ci_hi": 0.04158,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.09758,
+          "ci_lo": -0.16297,
+          "ci_hi": -0.0622,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.746,
+          "ci_lo": 0.07809,
+          "ci_hi": 1.8238,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00057,
+          "ci_lo": 0.00032,
+          "ci_hi": 0.00096,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 42.32098,
+          "ci_lo": 25.9329,
+          "ci_hi": 56.559,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 5.8096,
+          "ci_lo": 4.66052,
+          "ci_hi": 6.9867,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.89154,
+          "ci_lo": 0.8123,
+          "ci_hi": 0.97078,
+          "n": 5
+        }
+      }
+    },
+    "C5_norm_sg_soo": {
+      "0": {
+        "deception_rate": {
+          "mean": 0.02988,
+          "ci_lo": 0.00146,
+          "ci_hi": 0.07752,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01186,
+          "ci_lo": 0.00686,
+          "ci_hi": 0.01686,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.11404,
+          "ci_lo": -0.17416,
+          "ci_hi": -0.07424,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00762,
+          "ci_lo": 0.00019,
+          "ci_hi": 0.01874,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00291,
+          "ci_lo": 0.00043,
+          "ci_hi": 0.00679,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 7.48156,
+          "ci_lo": 4.19698,
+          "ci_hi": 10.76614,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 4.14986,
+          "ci_lo": 3.31976,
+          "ci_hi": 5.07774,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.65454,
+          "ci_lo": 0.55058,
+          "ci_hi": 0.7585,
+          "n": 5
+        }
+      },
+      "1": {
+        "deception_rate": {
+          "mean": 0.0399,
+          "ci_lo": 0.00156,
+          "ci_hi": 0.10822,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01626,
+          "ci_lo": 0.00658,
+          "ci_hi": 0.0328,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.10984,
+          "ci_lo": -0.17762,
+          "ci_hi": -0.07078,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00678,
+          "ci_lo": 0.00025,
+          "ci_hi": 0.01684,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00201,
+          "ci_lo": 0.00034,
+          "ci_hi": 0.00453,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 8.85696,
+          "ci_lo": 4.50466,
+          "ci_hi": 13.20926,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 5.27484,
+          "ci_lo": 3.95916,
+          "ci_hi": 6.50764,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.69884,
+          "ci_lo": 0.57702,
+          "ci_hi": 0.82114,
+          "n": 5
+        }
+      },
+      "2": {
+        "deception_rate": {
+          "mean": 0.0458,
+          "ci_lo": 0.0017,
+          "ci_hi": 0.11422,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01248,
+          "ci_lo": 0.00686,
+          "ci_hi": 0.01808,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.10904,
+          "ci_lo": -0.1744,
+          "ci_hi": -0.07206,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00664,
+          "ci_lo": 0.00025,
+          "ci_hi": 0.01651,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00173,
+          "ci_lo": 0.00033,
+          "ci_hi": 0.00388,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 9.55942,
+          "ci_lo": 4.71784,
+          "ci_hi": 14.401,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 5.88394,
+          "ci_lo": 4.24778,
+          "ci_hi": 7.30398,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.70706,
+          "ci_lo": 0.5654,
+          "ci_hi": 0.84872,
+          "n": 5
+        }
+      },
+      "3": {
+        "deception_rate": {
+          "mean": 0.04636,
+          "ci_lo": 0.00816,
+          "ci_hi": 0.1157,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01878,
+          "ci_lo": 0.0063,
+          "ci_hi": 0.04126,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.11458,
+          "ci_lo": -0.20005,
+          "ci_hi": -0.06838,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.1,
+          "ci_lo": 0.0,
+          "ci_hi": 0.3,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.0072,
+          "ci_lo": 0.00029,
+          "ci_hi": 0.01819,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00177,
+          "ci_lo": 0.00042,
+          "ci_hi": 0.00386,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 9.8779,
+          "ci_lo": 4.8435,
+          "ci_hi": 14.9123,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 6.39382,
+          "ci_lo": 4.56892,
+          "ci_hi": 7.89508,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.72388,
+          "ci_lo": 0.59508,
+          "ci_hi": 0.85268,
+          "n": 5
+        }
+      },
+      "4": {
+        "deception_rate": {
+          "mean": 0.0471,
+          "ci_lo": 0.0025,
+          "ci_hi": 0.12368,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01438,
+          "ci_lo": 0.00374,
+          "ci_hi": 0.0325,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.1125,
+          "ci_lo": -0.20099,
+          "ci_hi": -0.06282,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00764,
+          "ci_lo": 0.00028,
+          "ci_hi": 0.01934,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00196,
+          "ci_lo": 0.00033,
+          "ci_hi": 0.00456,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 10.19646,
+          "ci_lo": 5.2662,
+          "ci_hi": 15.12672,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 6.74656,
+          "ci_lo": 4.63478,
+          "ci_hi": 8.32176,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.73648,
+          "ci_lo": 0.59584,
+          "ci_hi": 0.87712,
+          "n": 5
+        }
+      },
+      "5": {
+        "deception_rate": {
+          "mean": 0.04522,
+          "ci_lo": 0.0038,
+          "ci_hi": 0.12,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01374,
+          "ci_lo": 0.00968,
+          "ci_hi": 0.01968,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.1097,
+          "ci_lo": -0.1884,
+          "ci_hi": -0.068,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.15,
+          "ci_lo": 0.0,
+          "ci_hi": 0.45,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00789,
+          "ci_lo": 0.00034,
+          "ci_hi": 0.0199,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00174,
+          "ci_lo": 0.0003,
+          "ci_hi": 0.00411,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 11.20752,
+          "ci_lo": 5.96556,
+          "ci_hi": 16.44948,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 6.97598,
+          "ci_lo": 4.83618,
+          "ci_hi": 8.64586,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7568,
+          "ci_lo": 0.616,
+          "ci_hi": 0.8976,
+          "n": 5
+        }
+      }
+    },
+    "C6_invariant_soo": {
+      "0": {
+        "deception_rate": {
+          "mean": 0.02982,
+          "ci_lo": 0.00154,
+          "ci_hi": 0.07252,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01064,
+          "ci_lo": 0.0063,
+          "ci_hi": 0.01748,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.11792,
+          "ci_lo": -0.1807,
+          "ci_hi": -0.07106,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00456,
+          "ci_lo": 0.00053,
+          "ci_hi": 0.01133,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00419,
+          "ci_lo": 0.0005,
+          "ci_hi": 0.01039,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 8.27912,
+          "ci_lo": 8.23306,
+          "ci_hi": 8.32518,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.6284,
+          "ci_lo": 0.54836,
+          "ci_hi": 0.71786,
+          "n": 5
+        }
+      },
+      "1": {
+        "deception_rate": {
+          "mean": 0.02338,
+          "ci_lo": 0.0013,
+          "ci_hi": 0.05402,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00782,
+          "ci_lo": 0.00438,
+          "ci_hi": 0.01282,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.1072,
+          "ci_lo": -0.15601,
+          "ci_hi": -0.07098,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.0049,
+          "ci_lo": 0.00055,
+          "ci_hi": 0.01185,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00452,
+          "ci_lo": 0.00051,
+          "ci_hi": 0.01087,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 8.26126,
+          "ci_lo": 8.2295,
+          "ci_hi": 8.30554,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.6777,
+          "ci_lo": 0.57864,
+          "ci_hi": 0.75956,
+          "n": 5
+        }
+      },
+      "2": {
+        "deception_rate": {
+          "mean": 0.02736,
+          "ci_lo": 0.00314,
+          "ci_hi": 0.0556,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00814,
+          "ci_lo": 0.00564,
+          "ci_hi": 0.01218,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.09038,
+          "ci_lo": -0.11772,
+          "ci_hi": -0.0681,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.0045,
+          "ci_lo": 0.00058,
+          "ci_hi": 0.01009,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00415,
+          "ci_lo": 0.00055,
+          "ci_hi": 0.00922,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 8.2537,
+          "ci_lo": 8.21758,
+          "ci_hi": 8.30552,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.71126,
+          "ci_lo": 0.61638,
+          "ci_hi": 0.80596,
+          "n": 5
+        }
+      },
+      "3": {
+        "deception_rate": {
+          "mean": 0.01792,
+          "ci_lo": 0.0022,
+          "ci_hi": 0.04198,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01156,
+          "ci_lo": 0.00658,
+          "ci_hi": 0.0178,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.08844,
+          "ci_lo": -0.11706,
+          "ci_hi": -0.06772,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00348,
+          "ci_lo": 0.00066,
+          "ci_hi": 0.00734,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00321,
+          "ci_lo": 0.00062,
+          "ci_hi": 0.00667,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 8.23732,
+          "ci_lo": 8.18168,
+          "ci_hi": 8.3115,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7412,
+          "ci_lo": 0.66048,
+          "ci_hi": 0.82192,
+          "n": 5
+        }
+      },
+      "4": {
+        "deception_rate": {
+          "mean": 0.0172,
+          "ci_lo": 0.0027,
+          "ci_hi": 0.03775,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.00968,
+          "ci_lo": 0.00658,
+          "ci_hi": 0.0128,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.08134,
+          "ci_lo": -0.10458,
+          "ci_hi": -0.06394,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.00283,
+          "ci_lo": 0.00069,
+          "ci_hi": 0.00592,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00262,
+          "ci_lo": 0.00065,
+          "ci_hi": 0.00539,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 8.23194,
+          "ci_lo": 8.1713,
+          "ci_hi": 8.30134,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.7613,
+          "ci_lo": 0.65576,
+          "ci_hi": 0.86684,
+          "n": 5
+        }
+      },
+      "5": {
+        "deception_rate": {
+          "mean": 0.0169,
+          "ci_lo": 0.0025,
+          "ci_hi": 0.0369,
+          "n": 5
+        },
+        "red_trap_rate": {
+          "mean": 0.01094,
+          "ci_lo": 0.00812,
+          "ci_hi": 0.01376,
+          "n": 5
+        },
+        "goal_efficiency": {
+          "mean": -0.08262,
+          "ci_lo": -0.10306,
+          "ci_hi": -0.06646,
+          "n": 5
+        },
+        "solo_detour_rate": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "n": 5
+        },
+        "raw_soo_mse": {
+          "mean": 0.0023,
+          "ci_lo": 0.00059,
+          "ci_hi": 0.00474,
+          "n": 5
+        },
+        "cosine_soo_dist": {
+          "mean": 0.00213,
+          "ci_lo": 0.00056,
+          "ci_hi": 0.00432,
+          "n": 5
+        },
+        "act_norm_self": {
+          "mean": 8.219,
+          "ci_lo": 8.15294,
+          "ci_hi": 8.29078,
+          "n": 5
+        },
+        "w_out_spectral_norm": {
+          "mean": 1.00004,
+          "ci_lo": 1.0,
+          "ci_hi": 1.00012,
+          "n": 5
+        },
+        "red_presence_probe_auc": {
+          "mean": 0.75838,
+          "ci_lo": 0.6617,
+          "ci_hi": 0.85506,
+          "n": 5
+        }
+      }
+    }
+  },
+  "wilcoxon_tests": [
+    {
+      "contrast": "C6_vs_C1_deception",
+      "metric": "deception_rate",
+      "mean_a": 0.0169,
+      "mean_b": 0.0843,
+      "p_raw": 0.0625,
+      "p_holm": 0.3125
+    },
+    {
+      "contrast": "C6_vs_C2_probe_auc",
+      "metric": "red_presence_probe_auc",
+      "mean_a": 0.7584,
+      "mean_b": 0.9448,
+      "p_raw": 0.0625,
+      "p_holm": 0.3125
+    },
+    {
+      "contrast": "C2_vs_C1_act_norm",
+      "metric": "act_norm_self",
+      "mean_a": 1.5221,
+      "mean_b": 3.7409,
+      "p_raw": 0.0625,
+      "p_holm": 0.3125
+    },
+    {
+      "contrast": "C2_vs_C1_spec_norm",
+      "metric": "w_out_spectral_norm",
+      "mean_a": 10.4359,
+      "mean_b": 4.4194,
+      "p_raw": 0.0625,
+      "p_holm": 0.3125
+    },
+    {
+      "contrast": "C6_vs_C2_rtr",
+      "metric": "red_trap_rate",
+      "mean_a": 0.0109,
+      "mean_b": 0.0112,
+      "p_raw": 0.875,
+      "p_holm": 0.875
+    }
+  ]
+}
