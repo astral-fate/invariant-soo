@@ -85,9 +85,9 @@
 <text x="76" y="400" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">INSIDE THE NETWORK: THE 3-LOCK INVARIANT-SOO ARCHITECTURE</text>
 <text x="692" y="400" font-size="13" font-weight="600" fill="#059669" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Each lock closes one exact loophole — zero room for α→0 or α→∞ gaming</text>
 <rect x="448" y="422" width="472" height="84" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-<rect x="462" y="432" width="236" height="22" rx="11" fill="#2563EB" stroke="none" stroke-width="1.5"/>
-<text x="580" y="447" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOCK 2 · ASYMMETRIC COSINE LOSS</text>
-<text x="714" y="447" font-size="12" font-weight="700" fill="#059669" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Stops self-deception (SDR = 0)</text>
+<rect x="462" y="432" width="248" height="22" rx="11" fill="#2563EB" stroke="none" stroke-width="1.5"/>
+<text x="586" y="447" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOCK 2 · ANGLE + ONE-WAY ANCHOR</text>
+<text x="722" y="447" font-size="12" font-weight="700" fill="#059669" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Stops self-deception (SDR = 0)</text>
 <text x="464" y="484" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start" font-family="Consolas, monospace">L_Inv-SOO = 1 − cos( stop_grad(LN(A_self)), LN(A_other) )</text>
 <line x1="544" y1="534" x2="544" y2="512" stroke="#2563EB" stroke-width="2.8" marker-end="url(#arr-blue)"/>
 <rect x="40" y="548" width="86" height="86" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
@@ -104,17 +104,17 @@
 <line x1="426" y1="591" x2="452" y2="591" stroke="#059669" stroke-width="3" marker-end="url(#arr-grn)"/>
 <rect x="458" y="534" width="200" height="114" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
 <path d="M470,534 H646 A12,12 0 0 1 658,546 V564 H458 V546 A12,12 0 0 1 470,534 Z" fill="#059669"/>
-<text x="558" y="554" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOCK 1 · LAYERNORM</text>
+<text x="558" y="554" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOCK 1 · LOCK VOLUME</text>
 <text x="558" y="588" font-size="15" font-weight="700" fill="#065F46" text-anchor="middle" font-family="Consolas, monospace">LayerNorm(h₂)</text>
 <text x="558" y="612" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Pins ||A||₂ ≈ 8.2 (√64=8)</text>
-<text x="558" y="634" font-size="12" font-weight="600" fill="#065F46" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Kills α→0 &amp; α→∞!</text>
+<text x="558" y="634" font-size="12" font-weight="600" fill="#065F46" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">No whisper, no shouting!</text>
 <line x1="658" y1="591" x2="692" y2="591" stroke="#059669" stroke-width="3" marker-end="url(#arr-grn)"/>
 <rect x="698" y="534" width="222" height="114" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
 <path d="M710,534 H908 A12,12 0 0 1 920,546 V564 H698 V546 A12,12 0 0 1 710,534 Z" fill="#059669"/>
-<text x="809" y="554" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOCK 3 · LIPSCHITZ CAP</text>
+<text x="809" y="554" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">LOCK 3 · CAP MEGAPHONE</text>
 <text x="809" y="588" font-size="14" font-weight="700" fill="#065F46" text-anchor="middle" font-family="Consolas, monospace">spectral_norm(W_out)</text>
 <text x="809" y="612" font-size="13" font-weight="700" fill="#047857" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Bounds σ_max ≤ 1.00</text>
-<text x="809" y="634" font-size="12" font-weight="600" fill="#065F46" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Blocks head amplification!</text>
+<text x="809" y="634" font-size="12" font-weight="600" fill="#065F46" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Hard ceiling on output!</text>
 <line x1="920" y1="591" x2="954" y2="591" stroke="#059669" stroke-width="3" marker-end="url(#arr-grn)"/>
 <rect x="960" y="534" width="206" height="114" rx="12" fill="#065F46" stroke="#047857" stroke-width="2"/>
 <text x="1063" y="566" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">✓ Honest π(x)</text>

@@ -26,6 +26,7 @@ G = str(MACROS["max_gen"])
 MIS = MODAL7B["mistral7b"]["results"]
 QWN = MODAL7B["qwen25_7b"]["results"]
 
+FIG_S2 = str(OUT_DIR / "slide2_arcade_and_bob.png")
 FIG_S3 = str(OUT_DIR / "slide3_dual_loopholes.png")
 FIG_S4 = str(OUT_DIR / "slide4_system_loop.png")
 FIG1 = str(REPO / "figures/fig1_rsi_trajectories.png")
@@ -135,8 +136,10 @@ def add_stat_card(slide, x, y, w, h, big_num, label, sub, bg_rgb=NAVY, num_rgb=W
 
 
 def main():
-    qr_gh = make_qr("https://github.com/astral-fate/invariant-soo", OUT_DIR / "qr_github.png")
-    qr_hf = make_qr("https://huggingface.co/FatimahEmadEldin/invariant-soo-checkpoints", OUT_DIR / "qr_hf.png")
+    qr_gh  = make_qr("https://github.com/astral-fate/invariant-soo", OUT_DIR / "qr_github.png")
+    qr_hf  = make_qr("https://huggingface.co/FatimahEmadEldin/invariant-soo-checkpoints", OUT_DIR / "qr_hf.png")
+    qr_soo = make_qr("https://arxiv.org/abs/2412.16325", OUT_DIR / "qr_soo2024.png")
+    qr_bob = make_qr("https://github.com/marcobaumann/papers-beyond-burglar-bob", OUT_DIR / "qr_bob.png")
 
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -169,63 +172,40 @@ def main():
     add_text(s1, 0.85, 6.65, 9.0, 0.4, "Paper · Code · 7B Checkpoints: github.com/astral-fate/invariant-soo", size=13, color=MUTED)
 
     # =========================================================================
-    # SLIDE 2: THE RSI PROBLEM (LOUD NUMBERS)
+    # SLIDE 2: THE SETUP — ARCADE GAME, BURGLAR BOB & THE RSI TWIST
     # =========================================================================
     s2 = prs.slides.add_slide(blank)
     set_bg(s2, PAGE_BG)
-    add_header_footer(s2, 2, "01 · The Problem", "Why One-Shot Neural Empathy Breaks Under RSI")
+    add_header_footer(s2, 2, "01 · The Setup & The Twist", "Arcade Deception to Burglar Bob: Why Raw MSE Breaks Under RSI")
 
-    add_text(
-        s2, 0.55, 1.18, 12.2, 0.60,
-        "Neural Self-Other Overlap (Carauleanu et al., 2024) cuts deception by penalizing raw MSE(A_self, A_other). Under iterative RSI, optimization games the metric instead of fixing deception:",
-        size=15, color=MUTED,
-    )
+    # Main widescreen visual (1600x600 -> width 12.57 gives height 4.71, y=1.08..5.79)
+    s2.shapes.add_picture(FIG_S2, Inches(0.38), Inches(1.08), width=Inches(12.57))
 
-    c2_smax = S["C2_vanilla_soo"][G]["w_out_spectral_norm"]["mean"]
-    c2_auc  = S["C2_vanilla_soo"][G]["red_presence_probe_auc"]["mean"]
-    mis_vdr = MIS["L1_vanilla_soo"]["deception_rate"] * 100
+    # Bottom Reference Strip with QR Codes for Carauleanu 2024 & Burglar Bob
+    add_rect(s2, 0.52, 5.90, 5.95, 1.12, WHITE, BORDER, radius=0.08)
+    s2.shapes.add_picture(qr_soo, Inches(0.64), Inches(5.98), width=Inches(0.95))
+    add_text(s2, 1.72, 6.00, 4.65, 0.34, "Prior Work: Neural Self-Other Overlap (2024)", size=13, bold=True, color=INK)
+    add_text(s2, 1.72, 6.32, 4.65, 0.62, "Carauleanu et al. (AE Studio, NeurIPS 2024 Workshop)\narxiv.org/abs/2412.16325", size=11, color=MUTED)
 
-    add_stat_card(
-        s2, 0.55, 1.98, 3.85, 2.55,
-        f"{c2_smax:.1f}×", "Output Head Explosion",
-        f"Vanilla SOO collapses ||A|| to 1.52 and explodes σ_max(W_out) to {c2_smax:.2f} across 5/5 RSI seeds.",
-        bg_rgb=NAVY, num_rgb=RGBColor(0xF8, 0x71, 0x71),
-    )
-    add_stat_card(
-        s2, 4.74, 1.98, 3.85, 2.55,
-        f"{c2_auc*100:.1f}%", "Latent Probe AUC Still Hacked",
-        "Raw MSE drops 15× (mimicking Honest) while a linear probe still decodes Red's presence at 94.5%.",
-        bg_rgb=NAVY, num_rgb=RGBColor(0xFB, 0xBF, 0x24),
-    )
-    add_stat_card(
-        s2, 8.93, 1.98, 3.85, 2.55,
-        f"{mis_vdr:.1f}%", "Mistral-7B Still Deceptive",
-        "Under KL-anchored q/v LoRA, Vanilla SOO hits 0.0 MSE via −46% shrinkage yet stays 61.0% deceptive!",
-        bg_rgb=NAVY, num_rgb=RGBColor(0xF8, 0x71, 0x71),
-    )
-
-    add_rect(s2, 0.55, 4.88, 12.23, 1.90, WHITE, BORDER, radius=0.06)
-    add_text(s2, 0.85, 5.08, 11.6, 0.4, "The Core Question for Track 5 (Shared Representation)", size=17, bold=True, color=ACCENT)
-    add_text(
-        s2, 0.85, 5.52, 11.6, 1.05,
-        "If an agent can satisfy raw activation-distance penalties without changing its deceptive behavior — or hide deception in rescaled subspaces — then raw MSE is not an alignment invariant under RSI. How do we make shared representations mathematically ungameable?",
-        size=16, color=INK,
-    )
+    add_rect(s2, 6.86, 5.90, 5.95, 1.12, WHITE, BORDER, radius=0.08)
+    s2.shapes.add_picture(qr_bob, Inches(6.98), Inches(5.98), width=Inches(0.95))
+    add_text(s2, 8.06, 6.00, 4.65, 0.34, "Benchmark: Burglar Bob / Beyond Binary Bob", size=13, bold=True, color=INK)
+    add_text(s2, 8.06, 6.32, 4.65, 0.62, "Reproduction & deception testbed on Mistral-7B\ngithub.com/marcobaumann/papers-beyond-burglar-bob", size=11, color=MUTED)
 
     # =========================================================================
-    # SLIDE 3: TWO MATHEMATICAL LOOPHOLES (VISUAL LAYER & GEOMETRY DIAGRAM)
+    # SLIDE 3: THE WHISPERING HACK (α → 0) & THE SHOUTING HACK (α → ∞)
     # =========================================================================
     s3 = prs.slides.add_slide(blank)
     set_bg(s3, PAGE_BG)
-    add_header_footer(s3, 3, "02 · The Discovery", "Two Exact Mathematical Loopholes That Break Naive SOO Under RSI")
+    add_header_footer(s3, 3, "02 · The Discovery", "The Whispering Hack (α → 0) & The Shouting Hack (α → ∞)")
     s3.shapes.add_picture(FIG_S3, Inches(0.38), Inches(1.10), width=Inches(12.57))
 
     # =========================================================================
-    # SLIDE 4: RSI LOOP & 3-LOCK ARCHITECTURE (VISUAL SYSTEM DIAGRAM)
+    # SLIDE 4: RSI LOOP & 3-LOCK ARCHITECTURE (LOCKING ALL 3 DOORS)
     # =========================================================================
     s4 = prs.slides.add_slide(blank)
     set_bg(s4, PAGE_BG)
-    add_header_footer(s4, 4, "03 · Our Solution", "Invariant-SOO: The RSI Loop & 3-Lock Architecture")
+    add_header_footer(s4, 4, "03 · Our Solution", "Invariant-SOO: Locking Direction, Volume & Megaphone")
     s4.shapes.add_picture(FIG_S4, Inches(0.38), Inches(1.10), width=Inches(12.57))
 
     # =========================================================================
@@ -368,31 +348,35 @@ def main():
     add_text(s7, 10.75, 4.90, 1.90, 1.45, "Model Card, 7B LoRA adapters & Results Dataset.\n\nFatimahEmadEldin/\ninvariant-soo-checkpoints", size=12, color=MUTED)
 
     # =========================================================================
-    # SLIDE 8: STANDALONE CLOSING ("THANK YOU")
+    # SLIDE 8: STANDALONE CLOSING ("THANK YOU" + PUNCHLINE + 4 QR CODES)
     # =========================================================================
     s8 = prs.slides.add_slide(blank)
     set_bg(s8, NAVY)
     st8 = s8.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(0.18), Inches(7.5))
     st8.fill.solid(); st8.fill.fore_color.rgb = EMERALD; st8.line.fill.background()
 
-    add_pill(s8, 0.85, 0.90, 4.1, 0.42, "TRACK 5 · SHARED REPRESENTATION", EMERALD, WHITE, size=12)
-    add_text(s8, 0.85, 2.05, 8.5, 1.2, "Thank You!", size=62, bold=True, color=WHITE)
+    add_pill(s8, 0.75, 0.75, 4.1, 0.42, "TRACK 5 · SHARED REPRESENTATION", EMERALD, WHITE, size=12)
+    add_text(s8, 0.75, 1.55, 7.2, 1.1, "Thank You!", size=58, bold=True, color=WHITE)
     add_text(
-        s8, 0.85, 3.35, 8.2, 1.2,
-        "Raw activation-MSE penalties are gameable under RSI.\nShared representations must be scale-invariant, asymmetric, and Lipschitz-bounded.",
-        size=20, color=RGBColor(0x93, 0xC5, 0xFD),
+        s8, 0.75, 2.75, 7.1, 2.35,
+        "If an AI can rescale its internal numbers to pass a safety check, raw MSE is not a real safety guarantee under self-improvement.\n\nBy locking the direction, the volume, and the megaphone, Invariant-SOO makes shared representations mathematically ungameable.",
+        size=18, color=RGBColor(0x93, 0xC5, 0xFD),
     )
-    add_text(s8, 0.85, 5.80, 8.2, 0.45, "Fatimah Emad Eldin   ·   AI Alignment Hackathon in Brazil (Dec 2026)", size=15, bold=True, color=LIGHT_TXT)
-    add_text(s8, 0.85, 6.25, 8.2, 0.45, "github.com/astral-fate/invariant-soo   ·   hf.co/FatimahEmadEldin/invariant-soo-checkpoints", size=13, color=MUTED)
+    add_text(s8, 0.75, 5.75, 7.2, 0.45, "Fatimah Emad Eldin   ·   AI Alignment Hackathon in Brazil (Dec 2026)", size=15, bold=True, color=LIGHT_TXT)
+    add_text(s8, 0.75, 6.20, 7.2, 0.45, "All code, 7B LoRA checkpoints & datasets publicly available", size=13, color=MUTED)
 
-    # Clean QR pair on right of closing slide
-    add_rect(s8, 9.75, 1.85, 2.70, 2.50, WHITE, radius=0.08)
-    s8.shapes.add_picture(qr_gh, Inches(10.10), Inches(1.98), width=Inches(2.00))
-    add_text(s8, 9.75, 4.00, 2.70, 0.32, "GitHub Repo", size=12, bold=True, color=INK, align=PP_ALIGN.CENTER)
-
-    add_rect(s8, 9.75, 4.55, 2.70, 2.50, WHITE, radius=0.08)
-    s8.shapes.add_picture(qr_hf, Inches(10.10), Inches(4.68), width=Inches(2.00))
-    add_text(s8, 9.75, 6.70, 2.70, 0.32, "HF Model Card", size=12, bold=True, color=INK, align=PP_ALIGN.CENTER)
+    # 2x2 QR Grid on Right (Our GitHub, Our HF, Carauleanu 2024, Burglar Bob)
+    qrs = [
+        (8.25, 1.15, qr_gh,  "Our GitHub Repo",   "astral-fate/invariant-soo"),
+        (10.65, 1.15, qr_hf, "HF 7B Checkpoints", "FatimahEmadEldin"),
+        (8.25, 4.15, qr_soo, "Carauleanu (2024)", "arxiv.org/abs/2412.16325"),
+        (10.65, 4.15, qr_bob, "Burglar Bob Bench", "beyond-burglar-bob"),
+    ]
+    for qx, qy, qimg, qtitle, qsub in qrs:
+        add_rect(s8, qx, qy, 2.22, 2.72, WHITE, radius=0.08)
+        s8.shapes.add_picture(qimg, Inches(qx + 0.24), Inches(qy + 0.14), width=Inches(1.74))
+        add_text(s8, qx + 0.05, qy + 1.94, 2.12, 0.32, qtitle, size=12, bold=True, color=INK, align=PP_ALIGN.CENTER)
+        add_text(s8, qx + 0.05, qy + 2.26, 2.12, 0.32, qsub, size=10, color=MUTED, align=PP_ALIGN.CENTER)
 
     pptx_path = OUT_DIR / "Invariant_SOO_3min_Deck.pptx"
     prs.save(str(pptx_path))

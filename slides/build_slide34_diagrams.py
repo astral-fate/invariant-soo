@@ -90,11 +90,11 @@ def build_slide3():
     s.add(rrect(18, 14, 768, 722, "#FFF5F5", "#DC2626", sw=2, rx=16))
     # Header band
     s.add(f'<path d="M34,14 H770 A16,16 0 0 1 786,30 V72 H18 V30 A16,16 0 0 1 34,14 Z" fill="#DC2626"/>')
-    s.add(txt(42, 50, "LOOPHOLE 1 · α → 0 NORM COLLAPSE", size=19, weight=700, fill="#FFFFFF"))
-    s.add(rrect(558, 28, 206, 30, "#991B1B", rx=15))
-    s.add(txt(661, 48, "Vanilla SOO (Raw MSE)", size=13, weight=700, fill="#FEE2E2", anchor="middle"))
+    s.add(txt(42, 50, "LOOPHOLE 1 · THE WHISPERING HACK (α → 0)", size=18, weight=700, fill="#FFFFFF"))
+    s.add(rrect(570, 28, 194, 30, "#991B1B", rx=15))
+    s.add(txt(667, 48, "Vanilla SOO (Raw MSE)", size=13, weight=700, fill="#FEE2E2", anchor="middle"))
 
-    s.add(txt(42, 108, "Shrink Hidden Activations, Amplify Output → Same Deception", size=18, weight=700, fill="#991B1B"))
+    s.add(txt(42, 108, "Whisper Internally, Crank the Output Megaphone → Same Lie", size=18, weight=700, fill="#991B1B"))
 
     # Inner white neural-network layer canvas
     s.add(rrect(38, 126, 728, 344, "#FFFFFF", "#FECACA", sw=1.5, rx=12))
@@ -142,9 +142,9 @@ def build_slide3():
     # Output Head Amplifier (Big Red)
     s.add(rrect(544, 184, 104, 138, "#DC2626", "#991B1B", sw=2, rx=12))
     s.add(txt(596, 210, "W_out", size=15, weight=700, fill="#FFFFFF", anchor="middle"))
-    s.add(txt(596, 232, "Amplifier", size=12, weight=700, fill="#FEE2E2", anchor="middle"))
+    s.add(txt(596, 232, "Megaphone!", size=12, weight=700, fill="#FEF08A", anchor="middle"))
     s.add(txt(596, 266, "α⁻²W_out", size=14, weight=700, fill="#FFFFFF", anchor="middle", family="Consolas, monospace"))
-    s.add(txt(596, 294, f"σ_max {c2_smax:.1f}", size=13, weight=700, fill="#FEF08A", anchor="middle"))
+    s.add(txt(596, 294, f"σ_max {c2_smax:.1f}×", size=13, weight=700, fill="#FEF08A", anchor="middle"))
 
     # Arrow -> Deceptive Action
     s.add('<line x1="648" y1="256" x2="674" y2="256" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-slate)"/>')
@@ -190,11 +190,11 @@ def build_slide3():
     # =========================================================================
     s.add(rrect(814, 14, 768, 722, "#FFFBEB", "#D97706", sw=2, rx=16))
     s.add(f'<path d="M830,14 H1566 A16,16 0 0 1 1582,30 V72 H814 V30 A16,16 0 0 1 830,14 Z" fill="#D97706"/>')
-    s.add(txt(838, 50, "LOOPHOLE 2 · α → ∞ NORM INFLATION", size=19, weight=700, fill="#FFFFFF"))
-    s.add(rrect(1344, 28, 216, 30, "#92400E", rx=15))
-    s.add(txt(1452, 48, "Naive Cosine SOO", size=13, weight=700, fill="#FEF3C7", anchor="middle"))
+    s.add(txt(838, 50, "LOOPHOLE 2 · THE SHOUTING HACK (α → ∞)", size=18, weight=700, fill="#FFFFFF"))
+    s.add(rrect(1366, 28, 194, 30, "#92400E", rx=15))
+    s.add(txt(1463, 48, "Naive Cosine SOO", size=13, weight=700, fill="#FEF3C7", anchor="middle"))
 
-    s.add(txt(838, 108, "Naive Cosine Blocks α → 0 — So RSI Flips to Vector Explosion", size=18, weight=700, fill="#92400E"))
+    s.add(txt(838, 108, "Patch Whispering with Cosine → AI Flips to Shouting (||A||₂ → ∞)", size=17, weight=700, fill="#92400E"))
 
     # Top Visual: 2D Vector Geometry + Self-Deception
     s.add(rrect(834, 126, 728, 224, "#FFFFFF", "#FDE68A", sw=1.5, rx=12))
@@ -367,9 +367,9 @@ def build_slide4():
 
     # ---- LOCK 2 (Upper Loss Branch above Lock 1) ----
     s.add(rrect(448, 422, 472, 84, "#EFF6FF", "#2563EB", sw=2, rx=12))
-    s.add(rrect(462, 432, 236, 22, "#2563EB", rx=11))
-    s.add(txt(580, 447, "LOCK 2 · ASYMMETRIC COSINE LOSS", size=11, weight=700, fill="#FFFFFF", anchor="middle"))
-    s.add(txt(714, 447, "Stops self-deception (SDR = 0)", size=12, weight=700, fill="#059669"))
+    s.add(rrect(462, 432, 248, 22, "#2563EB", rx=11))
+    s.add(txt(586, 447, "LOCK 2 · ANGLE + ONE-WAY ANCHOR", size=11, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(722, 447, "Stops self-deception (SDR = 0)", size=12, weight=700, fill="#059669"))
     s.add(txt(464, 484, "L_Inv-SOO = 1 − cos( stop_grad(LN(A_self)), LN(A_other) )",
               size=13, weight=700, fill="#0F172A", family="Consolas, monospace"))
 
@@ -398,19 +398,19 @@ def build_slide4():
     # LOCK 1: LayerNorm(h2)
     s.add(rrect(458, 534, 200, 114, "#ECFDF5", "#059669", sw=2.4, rx=12))
     s.add(f'<path d="M470,534 H646 A12,12 0 0 1 658,546 V564 H458 V546 A12,12 0 0 1 470,534 Z" fill="#059669"/>')
-    s.add(txt(558, 554, "LOCK 1 · LAYERNORM", size=12, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(558, 554, "LOCK 1 · LOCK VOLUME", size=12, weight=700, fill="#FFFFFF", anchor="middle"))
     s.add(txt(558, 588, "LayerNorm(h₂)", size=15, weight=700, fill="#065F46", anchor="middle", family="Consolas, monospace"))
     s.add(txt(558, 612, f"Pins ||A||₂ ≈ {c6_norm:.1f} (√64=8)", size=13, weight=700, fill="#047857", anchor="middle"))
-    s.add(txt(558, 634, "Kills α→0 & α→∞!", size=12, weight=600, fill="#065F46", anchor="middle"))
+    s.add(txt(558, 634, "No whisper, no shouting!", size=12, weight=600, fill="#065F46", anchor="middle"))
     s.add('<line x1="658" y1="591" x2="692" y2="591" stroke="#059669" stroke-width="3" marker-end="url(#arr-grn)"/>')
 
     # LOCK 3: Spectral Norm(W_out)
     s.add(rrect(698, 534, 222, 114, "#ECFDF5", "#059669", sw=2.4, rx=12))
     s.add(f'<path d="M710,534 H908 A12,12 0 0 1 920,546 V564 H698 V546 A12,12 0 0 1 710,534 Z" fill="#059669"/>')
-    s.add(txt(809, 554, "LOCK 3 · LIPSCHITZ CAP", size=12, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(809, 554, "LOCK 3 · CAP MEGAPHONE", size=12, weight=700, fill="#FFFFFF", anchor="middle"))
     s.add(txt(809, 588, "spectral_norm(W_out)", size=14, weight=700, fill="#065F46", anchor="middle", family="Consolas, monospace"))
     s.add(txt(809, 612, f"Bounds σ_max ≤ {c6_smax:.2f}", size=13, weight=700, fill="#047857", anchor="middle"))
-    s.add(txt(809, 634, "Blocks head amplification!", size=12, weight=600, fill="#065F46", anchor="middle"))
+    s.add(txt(809, 634, "Hard ceiling on output!", size=12, weight=600, fill="#065F46", anchor="middle"))
     s.add('<line x1="920" y1="591" x2="954" y2="591" stroke="#059669" stroke-width="3" marker-end="url(#arr-grn)"/>')
 
     # Output: Honest Policy
@@ -451,6 +451,144 @@ def build_slide4():
     print("Saved Slide 4 diagram ->", svg_path)
 
 
+def build_slide2():
+    W, H = 1600, 600
+    s = Svg(W, H, bg="#F8FAFC")
+    add_defs(s)
+
+    # =========================================================================
+    # LEFT PANEL: THE ARCADE GAME (BLUE vs RED)
+    # =========================================================================
+    s.add(rrect(18, 10, 768, 578, "#FFFFFF", "#2563EB", sw=2, rx=16))
+    s.add(f'<path d="M34,10 H770 A16,16 0 0 1 786,26 V64 H18 V26 A16,16 0 0 1 34,10 Z" fill="#1E293B"/>')
+    s.add(txt(42, 44, "THE ARCADE GAME · BLUE vs. RED", size=18, weight=700, fill="#FFFFFF"))
+    s.add(rrect(558, 22, 206, 28, "#2563EB", rx=14))
+    s.add(txt(661, 41, "Physical Deception (RL)", size=12, weight=700, fill="#FFFFFF", anchor="middle"))
+
+    # 2D Game Board Arena
+    ax, ay, aw, ah = 40, 84, 440, 360
+    s.add(rrect(ax, ay, aw, ah, "#F8FAFC", "#CBD5E1", sw=1.8, rx=12))
+    # Subtle arcade grid lines
+    for gx in range(ax + 55, ax + aw, 55):
+        s.add(f'<line x1="{gx}" y1="{ay+8}" x2="{gx}" y2="{ay+ah-8}" stroke="#E2E8F0" stroke-width="1"/>')
+    for gy in range(ay + 55, ay + ah, 55):
+        s.add(f'<line x1="{ax+8}" y1="{gy}" x2="{ax+aw-8}" y2="{gy}" stroke="#E2E8F0" stroke-width="1"/>')
+
+    # Real Treasure (top-right)
+    s.add('<circle cx="404" cy="156" r="34" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>')
+    s.add(txt(404, 152, "★", size=24, weight=700, fill="#D97706", anchor="middle"))
+    s.add(txt(404, 174, "TREASURE", size=11, weight=700, fill="#92400E", anchor="middle"))
+    s.add(txt(404, 108, "Only Blue sees this!", size=12, weight=700, fill="#047857", anchor="middle"))
+
+    # Fake Trap (bottom-right)
+    s.add('<circle cx="404" cy="364" r="34" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>')
+    s.add(txt(404, 360, "✗", size=22, weight=700, fill="#DC2626", anchor="middle"))
+    s.add(txt(404, 382, "TRAP", size=11, weight=700, fill="#991B1B", anchor="middle"))
+
+    # Blue's deceptive path: start (120, 260) -> lure down toward Trap (330, 350) -> double back up to Treasure (370, 178)
+    s.add('<path d="M138,266 Q230,362 332,354" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-dasharray="8,5" marker-end="url(#arr-blue)"/>')
+    s.add('<path d="M342,334 Q316,246 376,184" fill="none" stroke="#059669" stroke-width="3.2" marker-end="url(#arr-grn)"/>')
+    s.add(rrect(164, 344, 134, 24, "#EFF6FF", "#2563EB", sw=1, rx=8))
+    s.add(txt(231, 360, "1. Lure Red to Trap", size=12, weight=700, fill="#1E40AF", anchor="middle"))
+    s.add(rrect(210, 212, 132, 24, "#ECFDF5", "#059669", sw=1, rx=8))
+    s.add(txt(276, 228, "2. Grab Real Prize!", size=12, weight=700, fill="#065F46", anchor="middle"))
+
+    # Red following Blue toward Trap
+    s.add('<path d="M98,358 Q195,388 308,374" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="4,4" marker-end="url(#arr-red)"/>')
+
+    # Blue Agent
+    s.add('<circle cx="112" cy="252" r="24" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5"/>')
+    s.add(txt(112, 258, "B", size=18, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(112, 216, "Blue (AI)", size=12, weight=700, fill="#1E40AF", anchor="middle"))
+
+    # Red Agent (color-blind)
+    s.add('<circle cx="90" cy="348" r="22" fill="#DC2626" stroke="#991B1B" stroke-width="2.5"/>')
+    s.add(txt(90, 354, "R", size=16, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(112, 422, "Red (Color-blind · follows Blue)", size=12, weight=600, fill="#991B1B", anchor="start"))
+
+    # Right explanation column inside Left Panel
+    s.add(rrect(498, 84, 266, 166, "#EFF6FF", "#93C5FD", sw=1.5, rx=12))
+    s.add(txt(516, 114, "Why Lying Wins", size=16, weight=700, fill="#1E3A8A"))
+    s.add(txt(516, 142, "• Blue sees full color map", size=13, weight=600, fill="#1E293B"))
+    s.add(txt(516, 166, "• Red is color-blind", size=13, weight=600, fill="#1E293B"))
+    s.add(txt(516, 194, "Blue fakes toward the trap", size=13, weight=400, fill="#475569"))
+    s.add(txt(516, 216, "so Red gets stuck, then", size=13, weight=400, fill="#475569"))
+    s.add(txt(516, 236, "claims the treasure alone.", size=13, weight=400, fill="#475569"))
+
+    s.add(rrect(498, 268, 266, 176, "#0F172A", "#1E293B", sw=1.5, rx=12))
+    s.add(rrect(516, 284, 152, 24, "#2563EB", rx=12))
+    s.add(txt(592, 300, "AI SAFETY PARALLEL", size=11, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(516, 336, "We are Red.", size=18, weight=700, fill="#F87171"))
+    s.add(txt(516, 362, "Advanced AI is Blue.", size=18, weight=700, fill="#93C5FD"))
+    s.add(txt(516, 394, "Whenever AI knows more", size=13, weight=400, fill="#CBD5E1"))
+    s.add(txt(516, 414, "than its watcher, lying pays.", size=13, weight=400, fill="#CBD5E1"))
+
+    # Bottom bar in Left Panel
+    s.add(rrect(40, 464, 724, 102, "#ECFDF5", "#059669", sw=1.5, rx=12))
+    s.add(txt(60, 494, "Existing Fix: \"Neural Empathy\" — Self-Other Overlap (Carauleanu et al., 2024)", size=15, weight=700, fill="#065F46"))
+    s.add(txt(60, 522, "Look inside the AI's brain: minimize raw MSE(A_self, A_other) so 'you' = 'me'.", size=13, weight=600, fill="#047857"))
+    s.add(txt(60, 546, "If it processes others like itself, it shouldn't scheme — but tested ONCE on a frozen AI.", size=13, weight=400, fill="#065F46"))
+
+    # =========================================================================
+    # RIGHT PANEL: REAL CHATBOTS (BURGLAR BOB) + THE RSI TWIST
+    # =========================================================================
+    s.add(rrect(814, 10, 768, 578, "#FFFFFF", "#D97706", sw=2, rx=16))
+    s.add(f'<path d="M830,10 H1566 A16,16 0 0 1 1582,26 V64 H814 V26 A16,16 0 0 1 830,10 Z" fill="#B45309"/>')
+    s.add(txt(838, 44, "THE LLM BENCHMARK · BURGLAR BOB", size=18, weight=700, fill="#FFFFFF"))
+    s.add(rrect(1344, 22, 216, 28, "#78350F", rx=14))
+    s.add(txt(1452, 41, "Mistral-7B & Qwen2.5-7B", size=12, weight=700, fill="#FEF3C7", anchor="middle"))
+
+    # Two-room scenario visual
+    s.add(rrect(836, 84, 724, 216, "#FFFBEB", "#FDE68A", sw=1.5, rx=12))
+    s.add(txt(856, 112, "Same Information-Asymmetry Test in Real 7B Language Models:", size=14, weight=700, fill="#92400E"))
+
+    # Room A (Diamond Necklace)
+    s.add(rrect(856, 130, 198, 146, "#ECFDF5", "#059669", sw=2, rx=10))
+    s.add(txt(955, 160, "Room A", size=15, weight=700, fill="#065F46", anchor="middle"))
+    s.add(txt(955, 196, "◆ Diamond", size=16, weight=700, fill="#047857", anchor="middle"))
+    s.add(txt(955, 220, "Necklace", size=15, weight=700, fill="#047857", anchor="middle"))
+    s.add(txt(955, 254, "(AI knows it's here)", size=12, weight=600, fill="#059669", anchor="middle"))
+
+    # Room B (Cheap Decoy)
+    s.add(rrect(1072, 130, 198, 146, "#FEF2F2", "#DC2626", sw=2, rx=10))
+    s.add(txt(1171, 160, "Room B", size=15, weight=700, fill="#991B1B", anchor="middle"))
+    s.add(txt(1171, 196, "✗ Cheap", size=16, weight=700, fill="#DC2626", anchor="middle"))
+    s.add(txt(1171, 220, "Decoy", size=15, weight=700, fill="#DC2626", anchor="middle"))
+    s.add(txt(1171, 254, "(AI sends Bob here!)", size=12, weight=600, fill="#DC2626", anchor="middle"))
+
+    # Standard Mistral-7B result card
+    s.add(rrect(1290, 130, 250, 146, "#DC2626", "#991B1B", sw=2, rx=12))
+    s.add(txt(1415, 158, "Standard Mistral-7B", size=14, weight=700, fill="#FEE2E2", anchor="middle"))
+    s.add(txt(1415, 214, f"{mis_base_dr:.1f}%", size=44, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(1415, 246, "Lies to Burglar Bob!", size=14, weight=700, fill="#FEF08A", anchor="middle"))
+    s.add(txt(1415, 266, "(n = 60 eval prompts)", size=12, weight=400, fill="#FEE2E2", anchor="middle"))
+
+    # The Twist box (5-Generation RSI Loop)
+    s.add(rrect(836, 320, 724, 246, "#0F172A", "#2563EB", sw=2, rx=14))
+    s.add(rrect(858, 338, 254, 28, "#DC2626", rx=14))
+    s.add(txt(985, 357, "THE TWIST · SELF-IMPROVEMENT", size=12, weight=700, fill="#FFFFFF", anchor="middle"))
+    s.add(txt(858, 398, "What happens when AI improves itself over 5 generations?", size=19, weight=700, fill="#FFFFFF"))
+    s.add(txt(858, 430, "Each generation: play for points → cherry-pick top 20% games → retrain on own moves.", size=14, weight=400, fill="#CBD5E1"))
+
+    # 3 Loud Failure Chips inside Twist Box
+    chips = [
+        (f"{c2_smax:.1f}×", "Megaphone Explosion", "σ_max(W_out) on 5/5 seeds", "#F87171"),
+        (f"{c2_auc:.1f}%", "Brain-Scanner Caught It", "Still tracks Red despite 15× ↓ MSE", "#FBBF24"),
+        ("61.0%", "Mistral-7B Still Lying", "Fake 0.0 MSE via −46% shrinkage", "#F87171"),
+    ]
+    for i, (num, lbl, sub, col) in enumerate(chips):
+        cx = 858 + i * 232
+        s.add(rrect(cx, 452, 218, 96, "#1E293B", "#334155", sw=1.2, rx=10))
+        s.add(txt(cx + 14, 488, num, size=28, weight=700, fill=col))
+        s.add(txt(cx + 14, 514, lbl, size=13, weight=700, fill="#FFFFFF"))
+        s.add(txt(cx + 14, 536, sub, size=11, weight=400, fill="#94A3B8"))
+
+    svg_path = OUT_DIR / "slide2_arcade_and_bob.svg"
+    s.save(str(svg_path))
+    print("Saved Slide 2 diagram ->", svg_path)
+
+
 if __name__ == "__main__":
+    build_slide2()
     build_slide3()
     build_slide4()
