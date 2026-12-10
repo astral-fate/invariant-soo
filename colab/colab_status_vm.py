@@ -15,7 +15,7 @@ def sh(c):
 
 
 files = {}
-for sub in ("e9_rl_full", "e10_mistral_seeds"):
+for sub in ("e9_rl_full", "e10_mistral_seeds", "e11_mistral_iterated"):
     for f in glob.glob(f"{OUT}/{sub}/*.json") + glob.glob(f"{OUT}/{sub}/*.md"):
         st = os.stat(f)
         files[f"{sub}/{os.path.basename(f)}"] = [st.st_size, int(st.st_mtime)]
@@ -31,7 +31,7 @@ except Exception:
 print(json.dumps({
     "time": time.strftime("%H:%M:%S"), "files": files, "status": status, "log_errors": errors,
     "procs": len(sh("pgrep -f 'invariant_soo_rl.py|mistral_seeds_core.py|run_all.py'").split()),
-    "runner": bool(sh("pgrep -f run_all.py")),
+    "runner": bool(sh("pgrep -f 'run_all.py|run_e11.sh'")),
     "gpu": sh("nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv,noheader,nounits"),
     "disk_gb": sh("df -BG /content | tail -1 | awk '{print $4}'").rstrip("G"),
     "ram_gb": sh("free -g | awk 'NR==2{print $7}'"),

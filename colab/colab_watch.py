@@ -57,7 +57,13 @@ def done_counts():
     mi = sum((LOCAL / "e10_mistral_seeds" / f"mistral_seed{s}.json").exists() and
              len(json.loads((LOCAL / "e10_mistral_seeds" / f"mistral_seed{s}.json").read_text(encoding="utf-8"))) >= 6
              for s in MISTRAL_SEEDS)
-    return rl, mi
+    e11 = 0
+    for s in MISTRAL_SEEDS:
+        f = LOCAL / "e11_mistral_iterated" / f"iterated_seed{s}.json"
+        if f.exists():
+            d = json.loads(f.read_text(encoding="utf-8"))
+            e11 += all(len(d.get(a, {}).get("rounds", [])) >= 3 for a in ("I3_cosine_sg", "I4_inv_soo", "I5_inv_sizelock"))
+    return rl, mi, e11
 
 
 def main():
@@ -70,7 +76,7 @@ def main():
     ap.add_argument("--recover", action="store_true")
     ap.add_argument("--once", action="store_true")
     a = ap.parse_args()
-    for sub in ("e9_rl_full", "e10_mistral_seeds"):
+    for sub in ("e9_rl_full", "e10_mistral_seeds", "e11_mistral_iterated"):
         (LOCAL / sub).mkdir(parents=True, exist_ok=True)
     seen, alerted = {}, set()
     fails = gone = recovers = 0
@@ -129,7 +135,7 @@ def main():
                 tmp.replace(dst)
                 seen[rel] = (size, mtime)
                 last_new = time.time()
-                if re.match(r"e9_rl_full/exp1_seed\d+\.json|e10_mistral_seeds/mistral_seed\d+\.json|.*stats_summary", rel):
+                if re.match(r"e9_rl_full/exp1_seed\d+\.json|e10_mistral_seeds/mistral_seed\d+\.json|e11_mistral_iterated/iterated_seed\d+\.json|.*stats_summary", rel):
                     (REPO / "results" / rel).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(dst, REPO / "results" / rel)
             elif tmp.exists():
@@ -141,8 +147,8 @@ def main():
             for seed, s in st["status"].get(kind, {}).items():
                 if str(s).startswith("FAILED"):
                     alert(f"fail{kind}{seed}", f"SEED FAILED: {kind} seed {seed}: {s}")
-        rl, mi = done_counts()
-        finished = rl == len(RL_SEEDS) and mi == len(MISTRAL_SEEDS)
+        rl, mi, e11 = done_counts()
+        finished = rl == len(RL_SEEDS) and mi == len(MISTRAL_SEEDS) and e11 == len(MISTRAL_SEEDS)
         if not st["runner"] and not finished and not st["status"].get("finished"):
             alert(f"norunner{rl}{mi}", f"NO RUNNER: run_all.py is not running, RL {rl}/20, Mistral {mi}/3. Relaunch: python colab/colab_launch.py --relaunch")
         if (time.time() - last_new) / 60 > a.stall_min and not finished:
@@ -160,7 +166,7 @@ def main():
         if m and float(units) < a.min_units:
             alert("units", f"LOW COMPUTE UNITS: {units} left")
 
-        line = f"{now()} RL {rl}/20 | Mistral {mi}/3 | partial files {len(st['files'])} | gpu {st['gpu']} | units {units}"
+        line = f"{now()} RL {rl}/20 | Mistral {mi}/3 | e11 {e11}/3 | partial files {len(st['files'])} | gpu {st['gpu']} | units {units}"
         print(line, flush=True)
         with (LOCAL / "watch.log").open("a", encoding="utf-8") as f:
             f.write(line + "\n")
@@ -169,7 +175,7 @@ def main():
             last_beat = time.time()
             try:  # second copy, from this PC
                 from huggingface_hub import HfApi
-                for sub in ("e9_rl_full", "e10_mistral_seeds"):
+                for sub in ("e9_rl_full", "e10_mistral_seeds", "e11_mistral_iterated"):
                     if any((LOCAL / sub).glob("*.json")):
                         HfApi().upload_folder(folder_path=str(LOCAL / sub), path_in_repo=f"results/{sub}", repo_id=HF_REPO,
                                               repo_type="dataset", allow_patterns=["*.json", "*.md"],
@@ -179,12 +185,12 @@ def main():
             try:  # third copy: mirror everything on HF (weights, adapters, logs) to this PC
                 from huggingface_hub import snapshot_download
                 snapshot_download(repo_id=HF_REPO, repo_type="dataset", local_dir=str(LOCAL / "hf_mirror"),
-                                  allow_patterns=["results/e9_rl_full/**", "results/e10_mistral_seeds/**", "results/e9_e10_logs/**"])
+                                  allow_patterns=["results/e9_rl_full/**", "results/e10_mistral_seeds/**", "results/e11_mistral_iterated/**", "results/e9_e10_logs/**"])
             except Exception as e:
                 alert(f"mirror{int(time.time() // 3600)}", f"HF MIRROR FAILED: {str(e)[:200]}")
-            notify.send(f"📈 **Progress** {now()}\nRL seeds {rl}/20 · Mistral seeds {mi}/3\nGPU {st['gpu']} · units {units}")
+            notify.send(f"📈 **Progress** {now()}\nRL seeds {rl}/20 · Mistral seeds {mi}/3 · e11 seeds {e11}/3\nGPU {st['gpu']} · units {units}")
         if finished:
-            alert("done", "ALL DONE: e9 20/20 seeds, e10 3/3 seeds. Next: bash experiments/analyze_and_build.sh")
+            alert("done", "ALL DONE: e9 20/20, e10 3/3, e11 3/3 seeds. Next: bash experiments/analyze_and_build.sh")
             return
         if a.once:
             return

@@ -17,7 +17,8 @@ ap.add_argument("--repo", default="FatimahEmadEldin/invariant-soo-results")
 ap.add_argument("--interval", type=int, default=300)
 a = ap.parse_args()
 out, api = Path(a.out), HfApi()
-PAIRS = (("e9_rl_full", "results/e9_rl_full"), ("e10_mistral_seeds", "results/e10_mistral_seeds"), ("logs", "results/e9_e10_logs"))
+PAIRS = (("e9_rl_full", "results/e9_rl_full"), ("e10_mistral_seeds", "results/e10_mistral_seeds"),
+         ("e11_mistral_iterated", "results/e11_mistral_iterated"), ("logs", "results/e9_e10_logs"))
 
 
 def push():
@@ -39,7 +40,7 @@ def push():
 
 
 while True:
-    running = subprocess.run("pgrep -f 'colab/run_all.py'", shell=True, capture_output=True, text=True).stdout.strip()
+    running = subprocess.run("pgrep -f 'colab/run_all.py|run_e11.sh|mistral_iterated_core.py'", shell=True, capture_output=True, text=True).stdout.strip()
     push()
     if not running:
         break
