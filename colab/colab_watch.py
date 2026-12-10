@@ -38,11 +38,18 @@ def now():
 
 
 def run(args, timeout=120):
-    try:
-        r = subprocess.run([COLAB, *args], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=ENV)
-        return r.returncode, r.stdout + r.stderr
-    except subprocess.TimeoutExpired:
-        return 124, "timeout"
+    """Call the colab CLI. A runtime allows one ssh connection; if a dead client still holds it (HTTP 429), retry with --force."""
+    for attempt in range(2):
+        try:
+            r = subprocess.run([COLAB, *args], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=ENV)
+            out = r.stdout + r.stderr
+        except subprocess.TimeoutExpired:
+            return 124, "timeout"
+        if args[0] == "ssh" and "HTTP 429" in out and "--force" not in args:
+            args = ["ssh", "--force", *args[1:]]
+            continue
+        return r.returncode, out
+    return r.returncode, out
 
 
 def done_counts():

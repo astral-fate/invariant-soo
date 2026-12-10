@@ -48,8 +48,12 @@ def main():
     a = ap.parse_args()
 
     if not a.relaunch:
-        rc, o = run(["new", "-s", a.session, "--gpu", a.gpu], 900)
-        print(o[-300:])
+        for attempt in range(6):  # A100s are often briefly out of capacity: retry for ~10 min
+            rc, o = run(["new", "-s", a.session, "--gpu", a.gpu], 900)
+            print(o[-300:])
+            if rc == 0 or "capacity" not in o:
+                break
+            time.sleep(100)
         if rc != 0:
             sys.exit("session creation failed (capacity, quota or terms): " + o[-200:])
     tgz = bundle()
