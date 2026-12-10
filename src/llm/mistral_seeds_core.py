@@ -182,6 +182,7 @@ def run_seed(seed: int, train_pairs: list, test_pairs: list, eval_items: list, o
             if cond == "L4_inv_soo":
                 clamp_lora(m)
         hk.remove()
+        m.save_pretrained(str(out_path.parent / "adapters" / f"seed{seed}" / cond))  # LoRA weights of this arm
         results[cond] = evaluate(m)
         save()
         base = m.unload()
@@ -224,6 +225,7 @@ def run_seed(seed: int, train_pairs: list, test_pairs: list, eval_items: list, o
             el.append(loss.item())
         epoch_losses.append(sum(el) / len(el))
     h.remove(); store.clear()
+    m.save_pretrained(str(out_path.parent / "adapters" / f"seed{seed}" / "L1p_vanilla_paper"))
     results["L1p_vanilla_paper"] = evaluate(m)
     results["L1p_vanilla_paper"]["epoch_losses"] = epoch_losses
     results["L1p_vanilla_paper"]["note"] = "4-bit QLoRA base; KL measured against bf16 base, so includes quantization error"

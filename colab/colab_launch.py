@@ -30,7 +30,7 @@ def bundle():
     tgz = stage / "bundle.tgz"
     skip = lambda i: None if ("__pycache__" in i.name or i.name.endswith(".pyc")) else i  # noqa: E731
     with tarfile.open(tgz, "w:gz") as t:
-        for p in ("src", "data", "colab/run_all.py", "colab/colab_status_vm.py"):
+        for p in ("src", "data", "colab/run_all.py", "colab/colab_status_vm.py", "colab/sync_vm.py"):
             t.add(REPO / p, arcname=f"proj/{p}", filter=skip)
         for sub in ("e9_rl_full", "e10_mistral_seeds"):  # resume from rows already pulled
             for f in sorted((LOCAL / sub).glob("*.json")) if (LOCAL / sub).exists() else []:
@@ -81,7 +81,8 @@ def main():
         sys.exit(rc)
     run(["ssh", "-s", a.session, "--", "pkill -f run_all.py; pkill -f invariant_soo_rl.py; pkill -f mistral_seeds_core.py; true"])
     cmd = (f"{env} && nohup python colab/run_all.py --out {VM_OUT} --rl_workers {a.rl_workers} "
-           f"> /content/run_all.log 2>&1 < /dev/null &")
+           f"> /content/run_all.log 2>&1 < /dev/null & sleep 20; "
+           f"pkill -f colab/sync_vm.py; nohup python colab/sync_vm.py --out {VM_OUT} > /content/sync_vm.log 2>&1 < /dev/null &")
     subprocess.Popen([COLAB, "ssh", "-s", a.session, "--", cmd], env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(30)
     print(run(["ssh", "-s", a.session, "--", "pgrep -af run_all.py | head -3; tail -5 /content/run_all.log"])[1][-600:])

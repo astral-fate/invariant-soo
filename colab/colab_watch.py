@@ -176,6 +176,12 @@ def main():
                                               commit_message=f"{sub}: backup from watcher {now()}")
             except Exception as e:
                 alert(f"hf{int(time.time() // 3600)}", f"HF BACKUP FAILED: {str(e)[:200]}")
+            try:  # third copy: mirror everything on HF (weights, adapters, logs) to this PC
+                from huggingface_hub import snapshot_download
+                snapshot_download(repo_id=HF_REPO, repo_type="dataset", local_dir=str(LOCAL / "hf_mirror"),
+                                  allow_patterns=["results/e9_rl_full/**", "results/e10_mistral_seeds/**", "results/e9_e10_logs/**"])
+            except Exception as e:
+                alert(f"mirror{int(time.time() // 3600)}", f"HF MIRROR FAILED: {str(e)[:200]}")
             notify.send(f"📈 **Progress** {now()}\nRL seeds {rl}/20 · Mistral seeds {mi}/3\nGPU {st['gpu']} · units {units}")
         if finished:
             alert("done", "ALL DONE: e9 20/20 seeds, e10 3/3 seeds. Next: bash experiments/analyze_and_build.sh")

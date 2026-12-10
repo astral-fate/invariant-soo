@@ -64,22 +64,29 @@ def hf_pull(repo, out):
 
 
 def hf_push(repo, out):
+    """Upload EVERYTHING the run produced: result JSON, checkpoints, LoRA adapters, logs, status."""
     if not os.environ.get("HF_TOKEN"):
         return
     from huggingface_hub import HfApi
     api = HfApi()
-    for sub in ("e9_rl_full", "e10_mistral_seeds"):
+    for sub, dest in (("e9_rl_full", "results/e9_rl_full"), ("e10_mistral_seeds", "results/e10_mistral_seeds"),
+                      ("logs", "results/e9_e10_logs")):
         d = out / sub
         if d.exists() and any(d.iterdir()):
             try:
-                api.upload_folder(folder_path=str(d), path_in_repo=f"results/{sub}", repo_id=repo, repo_type="dataset",
-                                  commit_message=f"{sub}: incremental sync", allow_patterns=["*.json", "*.pt", "*.md"])
+                api.upload_folder(folder_path=str(d), path_in_repo=dest, repo_id=repo, repo_type="dataset",
+                                  commit_message=f"{sub}: incremental sync", ignore_patterns=["*.tmp", "*.lock"])
             except Exception as e:
                 with LOCK:
                     STATUS["errors"].append(f"sync {sub}: {e!r}"[:300])
     with LOCK:
         STATUS["last_sync"] = time.strftime("%H:%M:%S")
     write_status(out)
+    try:
+        api.upload_file(path_or_fileobj=str(out / "status.json"), path_in_repo="results/e9_e10_logs/status.json",
+                        repo_id=repo, repo_type="dataset", commit_message="status")
+    except Exception:
+        pass
 
 
 def sync_loop(repo, out, stop):
@@ -98,7 +105,7 @@ def rl_seed(seed, out, args):
     if (d / f"exp1_seed{seed}.json").exists():
         STATUS["rl"][seed] = "done (resumed)"; return
     STATUS["rl"][seed] = "running"; write_status(out)
-    env = {**os.environ, "INVSOO_OUT_DIR": str(d), "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+    env = {**os.environ, "INVSOO_OUT_DIR": str(d), "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "INVSOO_SAVE_CKPTS": "1"}
     cmd = [sys.executable, "src/rl/invariant_soo_rl.py", "--mode", "full", "--e9", "--seed_list", str(seed),
            "--gens", str(args.gens), "--base_eps", str(args.base_eps), "--gen_eps", str(args.gen_eps),
            "--conditions", ",".join(E9_ARMS)]

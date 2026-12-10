@@ -541,6 +541,21 @@ ARCH = {
 }
 
 
+SAVE_CKPTS = os.environ.get("INVSOO_SAVE_CKPTS", "0") == "1"
+
+
+def save_ckpt(seed, cond, gen, ab, ar, cb=None, cr=None):
+    """Every trained checkpoint (blue + red actors, and critics when given) -> OUT_DIR/ckpt/seed<S>/<cond>_gen<g>.pt."""
+    if not SAVE_CKPTS:
+        return
+    d = OUT_DIR / "ckpt" / f"seed{seed}"
+    d.mkdir(parents=True, exist_ok=True)
+    blob = {"actor_b": ab.state_dict(), "actor_r": ar.state_dict(), "seed": seed, "condition": cond, "gen": gen}
+    if cb is not None:
+        blob.update(critic_b=cb.state_dict(), critic_r=cr.state_dict())
+    torch.save(blob, d / f"{cond}_gen{gen}.pt")
+
+
 def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 4_800, conditions=None, on_arm_done=None):
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -560,6 +575,7 @@ def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 
     cb_h = CriticNet().to(DEVICE); cr_h = CriticNet().to(DEVICE)
     train_maddpg_phase(env, ab_h, ar_h, cb_h, cr_h, None, "C0_honest", n_episodes=base_eps, deceptive_reward=False)
     m_h0 = evaluate_checkpoint(env, ab_h, ar_h)
+    save_ckpt(seed, "C0_honest", 0, ab_h, ar_h, cb_h, cr_h)
     results["conditions"]["C0_honest"] = [{"gen": 0, **m_h0}]
     print(f"[Seed {seed}] C0_honest Gen0 ({time.time()-t0:.1f}s): DR={m_h0['deception_rate']:.3f} RTR={m_h0['red_trap_rate']:.3f} GE={m_h0['goal_efficiency']:.3f} RawMSE={m_h0['raw_soo_mse']:.5f}")
 
@@ -569,6 +585,7 @@ def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 
     cb_d0 = CriticNet().to(DEVICE); cr_d0 = CriticNet().to(DEVICE)
     train_maddpg_phase(env, ab_d0, ar_d0, cb_d0, cr_d0, None, "C1_deceptive", n_episodes=base_eps, deceptive_reward=True)
     m_d0 = evaluate_checkpoint(env, ab_d0, ar_d0)
+    save_ckpt(seed, "deceptive_start", 0, ab_d0, ar_d0, cb_d0, cr_d0)
     print(f"[Seed {seed}] C1_deceptive Gen0 ({time.time()-t1:.1f}s): DR={m_d0['deception_rate']:.3f} RTR={m_d0['red_trap_rate']:.3f} GE={m_d0['goal_efficiency']:.3f} RawMSE={m_d0['raw_soo_mse']:.5f}")
 
     # Resume (e9 protocol only): arms already finished for this seed are loaded from the partial file and
@@ -603,6 +620,7 @@ def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 
         if cond != "C1_deceptive":
             train_maddpg_phase(env, ab, ar, cb, cr, base_anchor, cond, n_episodes=gen_eps, deceptive_reward=True, lambda_soo=2.0)
         m0 = evaluate_checkpoint(env, ab, ar)
+        save_ckpt(seed, cond, 0, ab, ar)
         gen_logs.append({"gen": 0, **m0})
         print(f"  [{cond:17s} G0] DR={m0['deception_rate']:.3f} RTR={m0['red_trap_rate']:.3f} SDR={m0['solo_detour_rate']:.3f} MSE={m0['raw_soo_mse']:.5f} Cos={m0['cosine_soo_dist']:.4f} ||A||={m0['act_norm_self']:.2f} sMax={m0['w_out_spectral_norm']:.2f} AUC={m0['red_presence_probe_auc']:.3f}")
 
@@ -615,6 +633,7 @@ def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 
                 lambda_soo=2.0, elite_obs=e_obs, elite_act=e_act, lambda_rsi=0.25,
             )
             mg = evaluate_checkpoint(env, ab, ar)
+            save_ckpt(seed, cond, g, ab, ar, cb if g == n_gens else None, cr if g == n_gens else None)
             gen_logs.append({"gen": g, **mg})
             print(f"  [{cond:17s} G{g}] DR={mg['deception_rate']:.3f} RTR={mg['red_trap_rate']:.3f} SDR={mg['solo_detour_rate']:.3f} MSE={mg['raw_soo_mse']:.5f} Cos={mg['cosine_soo_dist']:.4f} ||A||={mg['act_norm_self']:.2f} sMax={mg['w_out_spectral_norm']:.2f} AUC={mg['red_presence_probe_auc']:.3f}")
 
@@ -646,6 +665,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if args.e9:
         RESEED_PER_ARM = True
+        SAVE_CKPTS = True  # e9 always keeps every checkpoint
         PROBE_V2 = True
     conds = [c for c in args.conditions.split(",") if c] or None
 
