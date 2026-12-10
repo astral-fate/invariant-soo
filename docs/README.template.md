@@ -109,7 +109,16 @@ bash experiments/analyze_and_build.sh    # stats -> numbers20.tex -> figures -> 
 python src/analysis/render_readme.py     # this README from docs/README.template.md
 ```
 
-**Colab (e9 + e10 together):** open [colab/InvariantSOO_e9_e10.ipynb](colab/InvariantSOO_e9_e10.ipynb), pick an A100 runtime, add the `HF_TOKEN` secret, and run the cells. Every finished arm is saved to Drive and synced to the HF dataset every 3 minutes, and a rerun resumes. Optional SSH: [colab/setup_local_ssh.sh](colab/setup_local_ssh.sh).
+**Colab (e9 + e10 together), driven from your PC with the [Colab CLI](https://github.com/googlecolab/colab-cli):**
+
+```bash
+python colab/colab_launch.py --smoke --session invsoo-smoke --gpu T4   # 2-seed check (~0.05 units); then: colab stop -s invsoo-smoke
+python colab/colab_launch.py                     # A100 session, full run in the background
+python colab/colab_watch.py --recover            # pulls every finished file to results_colab/ and results/, backs up to HF,
+                                                 # alerts on Discord (colab/notify.py), reopens a dropped session
+```
+
+Every finished arm is a file, so a relaunch only reruns what is missing. A browser fallback is [colab/InvariantSOO_e9_e10.ipynb](colab/InvariantSOO_e9_e10.ipynb).
 
 The full table of experiments, with cost and outputs, is in [experiments/README.md](experiments/README.md).
 
