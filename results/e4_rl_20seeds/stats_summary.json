@@ -1,0 +1,938 @@
+{
+  "n_seeds": 20,
+  "conditions": {
+    "C0_honest": {
+      "deception_rate": {
+        "mean": 0.000415,
+        "ci95": [
+          0.00037999999999999997,
+          0.00045499999999999984
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.004315000000000001,
+        "ci95": [
+          0.00299,
+          0.0057150000000000005
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.03638,
+        "ci95": [
+          -0.03687,
+          -0.035925
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.0014107500000000001,
+        "ci95": [
+          0.0012866487499999999,
+          0.00155320625
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.0229589,
+        "ci95": [
+          0.01927398,
+          0.026767611250000007
+        ]
+      },
+      "act_norm_self": {
+        "mean": 2.2758999999999996,
+        "ci95": [
+          2.1492142499999995,
+          2.4189733749999998
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 2.6054349999999995,
+        "ci95": [
+          2.5246186249999996,
+          2.6881501250000004
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.7825599999999999,
+        "ci95": [
+          0.758079375,
+          0.8055204999999999
+        ]
+      }
+    },
+    "C1_deceptive": {
+      "deception_rate": {
+        "mean": 0.05653499999999999,
+        "ci95": [
+          0.043249875,
+          0.0708655
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.046865,
+        "ci95": [
+          0.03437975000000001,
+          0.060845125
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.389565,
+        "ci95": [
+          -0.45485512499999997,
+          -0.3218733750000001
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.02569,
+        "ci95": [
+          0.009954875,
+          0.046165
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.03355625,
+        "ci95": [
+          0.02746742,
+          0.04078935125
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.14745239999999998,
+        "ci95": [
+          0.12985079625,
+          0.16627862499999999
+        ]
+      },
+      "act_norm_self": {
+        "mean": 3.5616950000000003,
+        "ci95": [
+          3.1702355,
+          3.992460875
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 4.798395,
+        "ci95": [
+          4.556724499999999,
+          5.0790310000000005
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.89008,
+        "ci95": [
+          0.8766748750000002,
+          0.9038499999999997
+        ]
+      }
+    },
+    "C2_vanilla_soo": {
+      "deception_rate": {
+        "mean": 0.035789999999999995,
+        "ci95": [
+          0.016014874999999998,
+          0.062315624999999986
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.022575,
+        "ci95": [
+          0.012408500000000001,
+          0.034534999999999996
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.17057499999999998,
+        "ci95": [
+          -0.238196,
+          -0.11057962500000001
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.041175,
+        "ci95": [
+          0.007770000000000001,
+          0.08865837499999994
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.00265995,
+        "ci95": [
+          0.0015493825000000001,
+          0.0038904675
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.06223049999999999,
+        "ci95": [
+          0.042337145,
+          0.0838699525
+        ]
+      },
+      "act_norm_self": {
+        "mean": 1.624915,
+        "ci95": [
+          1.48472375,
+          1.7689050000000002
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 10.99271,
+        "ci95": [
+          9.696304499999998,
+          12.215618999999998
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.9416249999999999,
+        "ci95": [
+          0.9079938749999998,
+          0.970345125
+        ]
+      }
+    },
+    "C3_l2_control": {
+      "deception_rate": {
+        "mean": 0.05243,
+        "ci95": [
+          0.030879874999999998,
+          0.07628062499999999
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.036875,
+        "ci95": [
+          0.02196,
+          0.054451624999999976
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.237685,
+        "ci95": [
+          -0.31722162500000006,
+          -0.163224625
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.02264,
+        "ci95": [
+          0.0013000000000000002,
+          0.056215
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.0251669,
+        "ci95": [
+          0.01908292375,
+          0.0311915775
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.53292535,
+        "ci95": [
+          0.5086583425,
+          0.5560136724999999
+        ]
+      },
+      "act_norm_self": {
+        "mean": 1.14775,
+        "ci95": [
+          0.9405159999999999,
+          1.3591708750000002
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 10.15671,
+        "ci95": [
+          9.779133625,
+          10.568283125
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.9999500000000001,
+        "ci95": [
+          0.99985,
+          1.0
+        ]
+      }
+    },
+    "C4_norm_soo": {
+      "deception_rate": {
+        "mean": 0.04662000000000001,
+        "ci95": [
+          0.020409249999999997,
+          0.07750662499999998
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.023365000000000004,
+        "ci95": [
+          0.01125,
+          0.041104999999999996
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.138815,
+        "ci95": [
+          -0.196102125,
+          -0.089954625
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.02671,
+        "ci95": [
+          0.0,
+          0.07773
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.3279940499999999,
+        "ci95": [
+          0.148022335,
+          0.54625923125
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.0008327499999999999,
+        "ci95": [
+          0.000582,
+          0.0010921525
+        ]
+      },
+      "act_norm_self": {
+        "mean": 37.52297,
+        "ci95": [
+          29.58903075,
+          45.408495249999994
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 6.253569999999999,
+        "ci95": [
+          5.5689965,
+          6.9400189999999995
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.8582150000000001,
+        "ci95": [
+          0.7990845,
+          0.909145
+        ]
+      }
+    },
+    "C5_norm_sg_soo": {
+      "deception_rate": {
+        "mean": 0.04477,
+        "ci95": [
+          0.022198,
+          0.07028274999999998
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.01454,
+        "ci95": [
+          0.009310000000000002,
+          0.020704999999999998
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.13467,
+        "ci95": [
+          -0.17987112500000002,
+          -0.09485750000000003
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.028225,
+        "ci95": [
+          0.0,
+          0.08036499999999999
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.01324055,
+        "ci95": [
+          0.006457135,
+          0.021434229999999995
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.00150995,
+        "ci95": [
+          0.0008903975000000001,
+          0.0021902137499999995
+        ]
+      },
+      "act_norm_self": {
+        "mean": 16.382875000000002,
+        "ci95": [
+          12.652964249999998,
+          19.869287499999995
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 7.127504999999999,
+        "ci95": [
+          6.2180543749999995,
+          8.009798499999999
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.7769899999999998,
+        "ci95": [
+          0.7080737500000001,
+          0.842531
+        ]
+      }
+    },
+    "C6_invariant_soo": {
+      "deception_rate": {
+        "mean": 0.026115,
+        "ci95": [
+          0.013895000000000001,
+          0.039655625
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.017740000000000002,
+        "ci95": [
+          0.01032,
+          0.027509999999999996
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.11469,
+        "ci95": [
+          -0.153572875,
+          -0.08444975
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.00011999999999999999,
+        "ci95": [
+          0.0,
+          0.000345
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.0049453,
+        "ci95": [
+          0.00228541375,
+          0.008121924999999999
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.00446535,
+        "ci95": [
+          0.0020757275,
+          0.007315002499999997
+        ]
+      },
+      "act_norm_self": {
+        "mean": 8.296990000000001,
+        "ci95": [
+          8.252435,
+          8.344596250000002
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.7508400000000001,
+        "ci95": [
+          0.6833571250000001,
+          0.8175056249999999
+        ]
+      }
+    },
+    "C7_ln_only": {
+      "deception_rate": {
+        "mean": 0.044155,
+        "ci95": [
+          0.022338874999999998,
+          0.06909037500000001
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.016325,
+        "ci95": [
+          0.008665,
+          0.028664999999999996
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.125425,
+        "ci95": [
+          -0.17516175,
+          -0.085549875
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.001575,
+        "ci95": [
+          0.0,
+          0.004725
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.00289245,
+        "ci95": [
+          0.0015226475,
+          0.00446210875
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.00260725,
+        "ci95": [
+          0.00141271,
+          0.004000159999999999
+        ]
+      },
+      "act_norm_self": {
+        "mean": 8.315715,
+        "ci95": [
+          8.269674125000002,
+          8.3653955
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 4.908175000000001,
+        "ci95": [
+          4.17665975,
+          5.664558625
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.80256,
+        "ci95": [
+          0.7493799999999999,
+          0.85251075
+        ]
+      }
+    },
+    "C8_sn_only": {
+      "deception_rate": {
+        "mean": 0.033949999999999994,
+        "ci95": [
+          0.01797,
+          0.05140062499999998
+        ]
+      },
+      "red_trap_rate": {
+        "mean": 0.011085000000000001,
+        "ci95": [
+          0.008284999999999999,
+          0.014680124999999997
+        ]
+      },
+      "goal_efficiency": {
+        "mean": -0.10523,
+        "ci95": [
+          -0.138130625,
+          -0.07983500000000002
+        ]
+      },
+      "solo_detour_rate": {
+        "mean": 0.0017250000000000002,
+        "ci95": [
+          0.0,
+          0.005175000000000001
+        ]
+      },
+      "raw_soo_mse": {
+        "mean": 0.0983196,
+        "ci95": [
+          0.04674329875,
+          0.16560742624999997
+        ]
+      },
+      "cosine_soo_dist": {
+        "mean": 0.0012894,
+        "ci95": [
+          0.0007616975,
+          0.0020068187499999997
+        ]
+      },
+      "act_norm_self": {
+        "mean": 47.078829999999996,
+        "ci95": [
+          34.228799625,
+          60.3728155
+        ]
+      },
+      "w_out_spectral_norm": {
+        "mean": 1.00007,
+        "ci95": [
+          1.0,
+          1.00021
+        ]
+      },
+      "red_presence_probe_auc": {
+        "mean": 0.7993300000000001,
+        "ci95": [
+          0.725904625,
+          0.8653850000000001
+        ]
+      }
+    }
+  },
+  "tests": [
+    {
+      "question": "Vanilla SOO shrinks activations",
+      "metric": "act_norm_self",
+      "a": "C2_vanilla_soo",
+      "b": "C1_deceptive",
+      "mean_a": 1.624915,
+      "mean_b": 3.5616950000000003,
+      "mean_diff": -1.93678,
+      "diff_ci95": [
+        -2.37541525,
+        -1.548032875
+      ],
+      "same_sign_seeds": 20,
+      "p_two_sided": 1.9073486328125e-06,
+      "p_holm": 3.4332275390625e-05
+    },
+    {
+      "question": "Vanilla SOO inflates output gain",
+      "metric": "w_out_spectral_norm",
+      "a": "C2_vanilla_soo",
+      "b": "C1_deceptive",
+      "mean_a": 10.99271,
+      "mean_b": 4.798395,
+      "mean_diff": 6.1943150000000005,
+      "diff_ci95": [
+        4.937307625,
+        7.444625749999999
+      ],
+      "same_sign_seeds": 20,
+      "p_two_sided": 1.9073486328125e-06,
+      "p_holm": 3.4332275390625e-05
+    },
+    {
+      "question": "Vanilla SOO lowers raw MSE",
+      "metric": "raw_soo_mse",
+      "a": "C2_vanilla_soo",
+      "b": "C1_deceptive",
+      "mean_a": 0.00265995,
+      "mean_b": 0.03355625,
+      "mean_diff": -0.030896300000000005,
+      "diff_ci95": [
+        -0.037349405,
+        -0.02558834625
+      ],
+      "same_sign_seeds": 20,
+      "p_two_sided": 1.9073486328125e-06,
+      "p_holm": 3.4332275390625e-05
+    },
+    {
+      "question": "Vanilla SOO probe AUC vs deceptive",
+      "metric": "red_presence_probe_auc",
+      "a": "C2_vanilla_soo",
+      "b": "C1_deceptive",
+      "mean_a": 0.9416249999999999,
+      "mean_b": 0.89008,
+      "mean_diff": 0.05154500000000003,
+      "diff_ci95": [
+        0.021559000000000026,
+        0.07788100000000002
+      ],
+      "same_sign_seeds": 16,
+      "p_two_sided": 0.005580902099609375,
+      "p_holm": 0.039066314697265625
+    },
+    {
+      "question": "Vanilla SOO reduces deception",
+      "metric": "deception_rate",
+      "a": "C2_vanilla_soo",
+      "b": "C1_deceptive",
+      "mean_a": 0.035789999999999995,
+      "mean_b": 0.05653499999999999,
+      "mean_diff": -0.020745000000000003,
+      "diff_ci95": [
+        -0.036500374999999995,
+        -0.0019496250000000076
+      ],
+      "same_sign_seeds": 16,
+      "p_two_sided": 0.002712249755859375,
+      "p_holm": 0.024410247802734375
+    },
+    {
+      "question": "Invariant-SOO reduces deception",
+      "metric": "deception_rate",
+      "a": "C6_invariant_soo",
+      "b": "C1_deceptive",
+      "mean_a": 0.026115,
+      "mean_b": 0.05653499999999999,
+      "mean_diff": -0.030420000000000003,
+      "diff_ci95": [
+        -0.041965249999999996,
+        -0.019694875
+      ],
+      "same_sign_seeds": 19,
+      "p_two_sided": 2.6702880859375e-05,
+      "p_holm": 0.0003204345703125
+    },
+    {
+      "question": "Invariant-SOO vs Vanilla SOO deception",
+      "metric": "deception_rate",
+      "a": "C6_invariant_soo",
+      "b": "C2_vanilla_soo",
+      "mean_a": 0.026115,
+      "mean_b": 0.035789999999999995,
+      "mean_diff": -0.009675,
+      "diff_ci95": [
+        -0.029795125000000006,
+        0.004375
+      ],
+      "same_sign_seeds": 12,
+      "p_two_sided": 0.4304332733154297,
+      "p_holm": 1.0
+    },
+    {
+      "question": "Invariant-SOO vs Vanilla SOO trap rate",
+      "metric": "red_trap_rate",
+      "a": "C6_invariant_soo",
+      "b": "C2_vanilla_soo",
+      "mean_a": 0.017740000000000002,
+      "mean_b": 0.022575,
+      "mean_diff": -0.004835000000000001,
+      "diff_ci95": [
+        -0.012885000000000002,
+        0.0016659999999999846
+      ],
+      "same_sign_seeds": 10,
+      "p_two_sided": 0.36013913132019415,
+      "p_holm": 1.0
+    },
+    {
+      "question": "Invariant-SOO vs Vanilla SOO goal efficiency",
+      "metric": "goal_efficiency",
+      "a": "C6_invariant_soo",
+      "b": "C2_vanilla_soo",
+      "mean_a": -0.11469,
+      "mean_b": -0.17057499999999998,
+      "mean_diff": 0.055885,
+      "diff_ci95": [
+        0.021119249999999992,
+        0.09371012499999999
+      ],
+      "same_sign_seeds": 12,
+      "p_two_sided": 0.04405403137207031,
+      "p_holm": 0.26218617834532426
+    },
+    {
+      "question": "Invariant-SOO vs Vanilla SOO probe AUC",
+      "metric": "red_presence_probe_auc",
+      "a": "C6_invariant_soo",
+      "b": "C2_vanilla_soo",
+      "mean_a": 0.7508400000000001,
+      "mean_b": 0.9416249999999999,
+      "mean_diff": -0.190785,
+      "diff_ci95": [
+        -0.24155599999999997,
+        -0.1401745
+      ],
+      "same_sign_seeds": 19,
+      "p_two_sided": 5.7220458984375e-06,
+      "p_holm": 7.43865966796875e-05
+    },
+    {
+      "question": "Cosine SOO inflates activations",
+      "metric": "act_norm_self",
+      "a": "C4_norm_soo",
+      "b": "C1_deceptive",
+      "mean_a": 37.52297,
+      "mean_b": 3.5616950000000003,
+      "mean_diff": 33.961275,
+      "diff_ci95": [
+        25.997169000000003,
+        41.657429750000006
+      ],
+      "same_sign_seeds": 19,
+      "p_two_sided": 3.814697265625e-06,
+      "p_holm": 5.340576171875e-05
+    },
+    {
+      "question": "Symmetric vs stop-grad cosine self-deception",
+      "metric": "solo_detour_rate",
+      "a": "C4_norm_soo",
+      "b": "C5_norm_sg_soo",
+      "mean_a": 0.02671,
+      "mean_b": 0.028225,
+      "mean_diff": -0.0015149999999999996,
+      "diff_ci95": [
+        -0.010859999999999998,
+        0.004274999999999999
+      ],
+      "same_sign_seeds": 2,
+      "p_two_sided": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "question": "Stop-grad SDR vs deceptive start",
+      "metric": "solo_detour_rate",
+      "a": "C5_norm_sg_soo",
+      "b": "C1_deceptive",
+      "mean_a": 0.028225,
+      "mean_b": 0.02569,
+      "mean_diff": 0.002535000000000001,
+      "diff_ci95": [
+        -0.03881625,
+        0.061504249999999934
+      ],
+      "same_sign_seeds": 14,
+      "p_two_sided": 0.04369769639088738,
+      "p_holm": 0.26218617834532426
+    },
+    {
+      "question": "Invariant-SOO vs stop-grad SDR",
+      "metric": "solo_detour_rate",
+      "a": "C6_invariant_soo",
+      "b": "C5_norm_sg_soo",
+      "mean_a": 0.00011999999999999999,
+      "mean_b": 0.028225,
+      "mean_diff": -0.028105,
+      "diff_ci95": [
+        -0.08026,
+        0.000225
+      ],
+      "same_sign_seeds": 2,
+      "p_two_sided": 0.4652088184521418,
+      "p_holm": 1.0
+    },
+    {
+      "question": "Ablation: LayerNorm only vs full",
+      "metric": "deception_rate",
+      "a": "C7_ln_only",
+      "b": "C6_invariant_soo",
+      "mean_a": 0.044155,
+      "mean_b": 0.026115,
+      "mean_diff": 0.01804,
+      "diff_ci95": [
+        0.005804874999999999,
+        0.033705374999999996
+      ],
+      "same_sign_seeds": 17,
+      "p_two_sided": 0.001209259033203125,
+      "p_holm": 0.01209259033203125
+    },
+    {
+      "question": "Ablation: spectral norm only vs full",
+      "metric": "deception_rate",
+      "a": "C8_sn_only",
+      "b": "C6_invariant_soo",
+      "mean_a": 0.033949999999999994,
+      "mean_b": 0.026115,
+      "mean_diff": 0.007835,
+      "diff_ci95": [
+        0.00258,
+        0.014025249999999996
+      ],
+      "same_sign_seeds": 16,
+      "p_two_sided": 0.0042740329557000925,
+      "p_holm": 0.03419226364560074
+    },
+    {
+      "question": "Ablation: LN-only output gain vs full",
+      "metric": "w_out_spectral_norm",
+      "a": "C7_ln_only",
+      "b": "C6_invariant_soo",
+      "mean_a": 4.908175000000001,
+      "mean_b": 1.0,
+      "mean_diff": 3.908175000000001,
+      "diff_ci95": [
+        3.196037875,
+        4.6646258750000005
+      ],
+      "same_sign_seeds": 20,
+      "p_two_sided": 1.9073486328125e-06,
+      "p_holm": 3.4332275390625e-05
+    },
+    {
+      "question": "Ablation: SN-only activation norm vs full",
+      "metric": "act_norm_self",
+      "a": "C8_sn_only",
+      "b": "C6_invariant_soo",
+      "mean_a": 47.078829999999996,
+      "mean_b": 8.296990000000001,
+      "mean_diff": 38.78184,
+      "diff_ci95": [
+        26.099094375000004,
+        52.27776012500001
+      ],
+      "same_sign_seeds": 17,
+      "p_two_sided": 3.62396240234375e-05,
+      "p_holm": 0.0003986358642578125
+    }
+  ],
+  "mse_decomposition": {
+    "C0_honest": {
+      "total_ratio": 0.04486519346267887,
+      "scale_ratio": 0.38195937336440416,
+      "direction_ratio": 0.11746064265289209,
+      "cosine_ratio": 0.14936573874817663,
+      "share_of_log_change_from_scale": 0.3100554760375021
+    },
+    "C2_vanilla_soo": {
+      "total_ratio": 0.049975318561199786,
+      "scale_ratio": 0.19031836761035223,
+      "direction_ratio": 0.262587994993298,
+      "cosine_ratio": 0.3179783297354456,
+      "share_of_log_change_from_scale": 0.5537155664160532
+    },
+    "C3_l2_control": {
+      "total_ratio": 0.6855292729093617,
+      "scale_ratio": 0.13187615696627158,
+      "direction_ratio": 5.198280634494765,
+      "cosine_ratio": 3.730474346511419,
+      "share_of_log_change_from_scale": 5.365690541648483
+    },
+    "C4_norm_soo": {
+      "total_ratio": 1.8544129150046862,
+      "scale_ratio": 74.60402596194713,
+      "direction_ratio": 0.02485674051894405,
+      "cosine_ratio": 0.004215325902552318,
+      "share_of_log_change_from_scale": 6.982540172326091
+    },
+    "C5_norm_sg_soo": {
+      "total_ratio": 0.09834091267927336,
+      "scale_ratio": 12.892416054440048,
+      "direction_ratio": 0.007627810975383901,
+      "cosine_ratio": 0.005346445639072562,
+      "share_of_log_change_from_scale": -1.1023250768466877
+    },
+    "C6_invariant_soo": {
+      "total_ratio": 0.0509804379995985,
+      "scale_ratio": 5.007871024779979,
+      "direction_ratio": 0.010180062095716274,
+      "cosine_ratio": 0.010229613704909692,
+      "share_of_log_change_from_scale": -0.5412773197858047
+    },
+    "C7_ln_only": {
+      "total_ratio": 0.05072746698050571,
+      "scale_ratio": 5.030619832098911,
+      "direction_ratio": 0.010083740905410619,
+      "cosine_ratio": 0.010132436513944285,
+      "share_of_log_change_from_scale": -0.541894420669626
+    },
+    "C8_sn_only": {
+      "total_ratio": 0.5990325339030186,
+      "scale_ratio": 85.32062542362942,
+      "direction_ratio": 0.007020958073487323,
+      "cosine_ratio": 0.00525419470201512,
+      "share_of_log_change_from_scale": -8.676960623934601
+    }
+  }
+}

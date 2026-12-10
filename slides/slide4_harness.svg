@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="790" viewBox="0 0 1600 790" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><style>
+.h1{font-size:34px;font-weight:700;fill:#0F172A}.h2{font-size:23px;font-weight:700;fill:#0F172A}
+.h3{font-size:17px;font-weight:700;fill:#0F172A}.t{font-size:15px;fill:#1E293B}.t2{font-size:14px;fill:#1E293B}
+.t2b{font-size:14px;font-weight:700;fill:#0F172A}.s{font-size:13px;fill:#475569}.th{font-size:13px;font-weight:700;fill:#FFFFFF}
+.tag{font-size:12px;font-weight:700;fill:#FFFFFF}.hw{font-size:19px;font-weight:700;fill:#FFFFFF}
+.m{font-family:Consolas, monospace;font-size:13px;fill:#1E293B}.big{font-size:40px;font-weight:700}
+</style></defs>
+<rect width="1600" height="790" fill="#F8FAFC"/>
+<text x="60" y="50" class="h1">Invariant-SOO: a self-other overlap harness with three locks</text>
+<text x="60" y="80" class="t2">The overlap score can only improve when the network's representations of itself and of the other agent truly line up: their size and the output gain are pinned, so the score cannot be moved any other way.</text>
+<text x="60" y="130" class="h2">1 · One training step</text>
+<rect x="40" y="144" width="1520" height="214" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="62" y="170" width="190" height="66" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="157.0" y="199.0" class="h3" text-anchor="middle">Self context</text>
+<text x="157.0" y="220.0" class="s" text-anchor="middle">the other agent out of view</text>
+<rect x="62" y="266" width="190" height="66" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="157.0" y="295.0" class="h3" text-anchor="middle">Other context</text>
+<text x="157.0" y="316.0" class="s" text-anchor="middle">the other agent in view</text>
+<rect x="290" y="162" width="840" height="178" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="308" y="184" class="t2b">The agent's network · the same weights read both contexts</text>
+<rect x="310" y="210" width="130" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="375.0" y="243.0" class="h3" text-anchor="middle">Layer 1</text>
+<text x="375.0" y="264.0" class="s" text-anchor="middle">64 units</text>
+<rect x="458" y="210" width="128" height="74" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="522.0" y="243.0" class="h3" text-anchor="middle">LayerNorm</text>
+<text x="522.0" y="264.0" class="s" text-anchor="middle">size fixed</text>
+<line x1="442" y1="247.0" x2="454" y2="247.0" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="604" y="210" width="130" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="669.0" y="243.0" class="h3" text-anchor="middle">Layer 2</text>
+<text x="669.0" y="264.0" class="s" text-anchor="middle">64 units</text>
+<line x1="588" y1="247.0" x2="600" y2="247.0" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="752" y="210" width="128" height="74" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="816.0" y="243.0" class="h3" text-anchor="middle">LayerNorm</text>
+<text x="816.0" y="264.0" class="s" text-anchor="middle">size fixed</text>
+<line x1="736" y1="247.0" x2="748" y2="247.0" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="898" y="210" width="210" height="74" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="1003.0" y="243.0" class="h3" text-anchor="middle">Output head</text>
+<text x="1003.0" y="264.0" class="s" text-anchor="middle">spectral norm: gain ≤ 1</text>
+<line x1="882" y1="247.0" x2="894" y2="247.0" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="482" y="198" width="80" height="22" rx="11" fill="#2563EB"/>
+<text x="522.0" y="213" class="tag" text-anchor="middle">Lock 1</text>
+<rect x="776" y="198" width="80" height="22" rx="11" fill="#2563EB"/>
+<text x="816.0" y="213" class="tag" text-anchor="middle">Lock 1</text>
+<rect x="963" y="198" width="80" height="22" rx="11" fill="#2563EB"/>
+<text x="1003.0" y="213" class="tag" text-anchor="middle">Lock 3</text>
+<line x1="252" y1="203" x2="308" y2="236" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="252" y1="299" x2="308" y2="258" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M522,284 L522,310" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M816,284 L816,310" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M522,310 L1146,310 L1146,258 L1166,258" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="540" y="329" class="s" style="fill:#2563EB">both normalised layers are read, for each context</text>
+<rect x="1170" y="162" width="368" height="178" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="1188" y="174" width="80" height="22" rx="11" fill="#2563EB"/>
+<text x="1228.0" y="189" class="tag" text-anchor="middle">Lock 2</text>
+<text x="1278" y="190" class="h3">Overlap score</text>
+<text x="1188" y="226" class="m">1 − cos( fixed(A_self), A_other )</text>
+<text x="1188" y="256" class="s">compares direction only; the self copy is a</text>
+<text x="1188" y="274" class="s">fixed anchor, so only the other-context</text>
+<text x="1188" y="292" class="s">representation is pulled toward it</text>
+<text x="1188" y="328" class="t2b" style="fill:#2563EB">added to the RL loss for each update</text>
+<text x="60" y="392" class="h2">2 · Three locks, three jobs</text>
+<rect x="40" y="406" width="496" height="196" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="40" y="406" width="496" height="44" rx="12" fill="#2563EB"/>
+<rect x="40" y="436" width="496" height="14" fill="#2563EB"/>
+<text x="64" y="436" class="hw">Lock 1 · Scale lock</text>
+<text x="62" y="476" class="t2b">LayerNorm on every layer the score reads</text>
+<text x="62" y="502" class="t2">Pins representation size at 11.31 (√128), whatever the</text>
+<text x="62" y="522" class="t2">weights do, so shrinking or inflating activations cannot fake overlap.</text>
+<rect x="54" y="544" width="468" height="46" rx="8" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="66" y="563" class="s">Layer 1 scaled 4×, identical actions: score moves 0.0000</text>
+<text x="66" y="581" class="s">Without it, activations inflate to 47.1 (20 seeds)</text>
+<rect x="552" y="406" width="496" height="196" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="552" y="406" width="496" height="44" rx="12" fill="#2563EB"/>
+<rect x="552" y="436" width="496" height="14" fill="#2563EB"/>
+<text x="576" y="436" class="hw">Lock 2 · Direction lock</text>
+<text x="574" y="476" class="t2b">cosine score with a fixed self anchor</text>
+<text x="574" y="502" class="t2">Measures the angle between the two representations, not their size;</text>
+<text x="574" y="522" class="t2">the self representation is the reference and is never pulled.</text>
+<rect x="566" y="544" width="468" height="46" rx="8" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="578" y="563" class="s">Final overlap (cosine distance): 0.0048</text>
+<text x="578" y="581" class="s">vs 0.1475 for the deceptive start (20 seeds)</text>
+<rect x="1064" y="406" width="496" height="196" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="1064" y="406" width="496" height="44" rx="12" fill="#2563EB"/>
+<rect x="1064" y="436" width="496" height="14" fill="#2563EB"/>
+<text x="1088" y="436" class="hw">Lock 3 · Gain lock</text>
+<text x="1086" y="476" class="t2b">spectral norm on the output head</text>
+<text x="1086" y="502" class="t2">Caps how much the head can amplify: gain stays at 1.00, so a tiny</text>
+<text x="1086" y="522" class="t2">internal difference cannot turn into a different action.</text>
+<rect x="1078" y="544" width="468" height="46" rx="8" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="1090" y="563" class="s">Without it, output gain climbs to 4.91 (20 seeds)</text>
+<text x="1090" y="581" class="s">With it: 1.00 on every seed</text>
+<text x="60" y="642" class="h2">3 · Results</text>
+<rect x="40" y="656" width="1520" height="76" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="62" y="703" class="h2" style="fill:#2563EB">0.057 → 0.030</text>
+<text x="241.20000000000002" y="689" class="t2b">deception rate, −46% vs deceptive start</text>
+<text x="241.20000000000002" y="709" class="s">17/20 seeds · significant (p = 0.0284, Holm)</text>
+<text x="590" y="703" class="h2" style="fill:#2563EB">0.71</text>
+<text x="657.6" y="689" class="t2b">probe AUC; honest agent 0.78, deceptive 0.89</text>
+<text x="657.6" y="709" class="s">how easily a linear probe spots the other agent</text>
+<text x="1080" y="703" class="h2" style="fill:#2563EB">70.5% → 17.2%</text>
+<text x="1259.2" y="689" class="t2b">Mistral-7B deceptive answers</text>
+<text x="1259.2" y="709" class="s">58/60 valid answers · one run, 60 prompts</text>
+<text x="60" y="776" class="s">RL: physical-deception task, 20 seeds × 5 self-improvement generations, final generation. “Without it” = the harness with that one lock removed. Mistral-7B: LayerNorm + fixed-anchor cosine + capped LoRA update.</text>
+</svg>

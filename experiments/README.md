@@ -1,10 +1,19 @@
-# Experiments Index
+# Experiments index
 
-Every experiment maps 1-to-1 to a matching folder in `results/`. All runs append results to disk per seed/model and are safe to rerun.
+Every script maps to the folder of the same name in `results/`, and to the experiment names used in the paper. Each one writes every finished unit (seed, arm or model) to disk as it finishes, and is safe to rerun. Cloud runs also write to persistent storage (a Modal Volume, or Google Drive plus the Hugging Face dataset).
 
-| Script | Experiment | Hardware / Cloud | Outputs | Approx. Cost |
-|---|---|---|---|---|
-| `e1_rl_rsi.sh` | 7-condition × 5-seed × 5-gen MADDPG Physical Deception RSI (185 unique checkpoints) | Local RTX 2060 (6 GB) | `results/e1_rl_rsi/exp1_seed*.json` | `$0.00` |
-| `e2_llm_1b_diag.sh` | `Llama-3.2-1B-Instruct` Layer-10 `o_proj` optimization-geometry diagnostic (4 conditions) | Local RTX 2060 (6 GB) | `results/e2_llm_1b_diag/exp2_llm_soo_companion.json` | `$0.00` |
-| `e3_llm_7b_modal.sh` | `Mistral-7B-Instruct-v0.2` (L19) & `Qwen2.5-7B-Instruct` (L18) 5-condition SOO + KL anchor + Burglar Bob DR | Modal `2× A100-40GB` | `results/e3_llm_7b_modal/exp2_modal_7b_results.json` | `~$0.80` |
-| `analyze_and_build.sh` | Rebuilds `macros.json`, `figures/fig1_rsi_trajectories.{pdf,png}`, `report/numbers.tex`, and `report/main.pdf` | Local CPU + TeX Live | `results/e1_rl_rsi/macros.json`, `figures/`, `report/main.pdf` | `$0.00` |
+| Script | What it runs | Hardware | Outputs | Cost | Used in paper |
+|---|---|---|---|---|---|
+| `e1_rl_rsi.sh` | RL, 5 seeds, 7 arms (C0–C6), 5 self-training rounds | Local RTX 2060 | `results/e1_rl_rsi/` | $0 | superseded by e4 |
+| `e2_llm_1b_diag.sh` | Llama-3.2-1B layer-10 geometry diagnostic | Local RTX 2060 | `results/e2_llm_1b_diag/` | $0 | no |
+| `e3_llm_7b_modal.sh` | Mistral-7B and Qwen2.5-7B, 5 arms, one run each, Burglar Bob | Modal 2×A100 | `results/e3_llm_7b_modal/` | ~$0.80 | Table 2 |
+| `e4_rl_20seeds.sh` | RL, 20 seeds, arms C0–C8 (including the two lock ablations) | Modal T4 ×20 | `results/e4_rl_20seeds/` | ~$2 | Table 1, Fig. 1 |
+| `e5_mistral_seeds_modal.sh` | Mistral 3 seeds, Modal version | Modal A100 | — | not run | replaced by e10 |
+| `e6_rescaling_demo.sh` | Zero-training weight rescaling vs the overlap score | Local | `results/e6_rescaling_demo/` | $0 | §2, §3.1 |
+| `e7_rl_c9.sh` | RL, 20 seeds, all-layer harness (C9) + paired reference arms | Modal T4 ×20 | `results/e7_rl_c9/` | ~$2.2 | Table 1, Fig. 1 |
+| `e8_burglar_order_check.sh` | Base Mistral-7B with the two rooms swapped | Local, 4-bit | `results/e8_burglar_order_check/` | $0 | §3.2 |
+| `e9_rl_full.sh` | RL, 20 seeds, all 12 arms (adds: no-gain-lock and locks-only controls, symmetric score), reseeded per arm, red-position probe, one pre-declared Holm family | Colab A100 (notebook) | `results/e9_rl_full/` | ~30 CU | pending |
+| `e10_mistral_seeds.sh` | Mistral-7B, 3 seeds, both room orders, all answers saved | Colab A100 (notebook) | `results/e10_mistral_seeds/` | ~30 CU | pending |
+| `analyze_and_build.sh` | All stats → `report/numbers20.tex` → figures → `report/main.pdf` | Local CPU + TeX | `results/*/stats_summary.*`, `figures/`, `report/` | $0 | — |
+
+The Colab path for e9 and e10 is `colab/InvariantSOO_e9_e10.ipynb`. It runs both experiments on one runtime, syncs to the HF dataset every 3 minutes, and resumes after a disconnect. Optional SSH access: `colab/setup_local_ssh.sh`, `colab/ssh_tunnel.sh`, `colab/connect.sh`.

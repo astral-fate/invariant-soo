@@ -1,20 +1,19 @@
 <div align="center">
 
-# Invariant-SOO: Does Neural Empathy Survive Recursive Self-Improvement?
+# Invariant-SOO: Self-Other Overlap Scores Can Be Gamed by Rescaling
 
-**Vanilla Self-Other Overlap suffers dual representation-hacking loopholes under recursive self-improvement ($\alpha \to 0$ norm collapse and $\alpha \to \infty$ dual inflation); scale-invariant, asymmetric, Lipschitz-bounded `Invariant-SOO` closes both loopholes and matches Honest latent auditability (`0.758` vs. `0.746` Probe AUC).**
+**The raw-MSE score behind Self-Other Overlap also measures activation size, so it can be lowered without changing behavior: 200–875× by rescaling weights with no training, and through shrinkage on 20/20 seeds of iterated self-training. Invariant-SOO locks size, direction and gain: deception falls 46% (0.057 → 0.030, 17/20 seeds) with output gain fixed at 1.00 and the probe at honest levels.**
 
-<img src="figures/fig1_rsi_trajectories.png" width="820" alt="Multi-generation RSI trajectories across 5 seeds and 185 checkpoints: Vanilla SOO collapses activation norms to 1.52 and explodes output spectral norm to 10.44 with 0.945 Probe AUC despite 15x lower raw MSE, whereas Invariant-SOO locks spectral norm at 1.00, reaches 0.017 deception rate, 0.000 self-deception, and 0.758 Probe AUC matching Honest 0.746." />
+<img src="figures/fig2_rsi_20seeds.png" width="900" alt="Five rounds of self-training, 20 seeds: deception rate, output-head gain, probe AUC and raw SOO MSE for the honest reference, deceptive start, Vanilla SOO, unlocked cosine SOO and the Invariant-SOO harness." />
 
-[![Paper PDF](https://img.shields.io/badge/Paper-2--Page%20PDF-1E3A5F)](report/main.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-1E3A5F)](report/main.pdf)
 [![Slides PDF](https://img.shields.io/badge/Slides-3--Min%20Deck%20PDF-2563EB)](slides/Invariant_SOO_3min_Deck.pdf)
 [![Slides PPTX](https://img.shields.io/badge/Slides-Editable%20PPTX-7C3AED)](slides/Invariant_SOO_3min_Deck.pptx)
 [![Hackathon](https://img.shields.io/badge/AIAF%20Brazil%202026-Track%205%3A%20Shared%20Rep-0F766E)](https://aialignmentfoundation.org/hackathons/brazil-alignment-2026)
 [![HF Models](https://img.shields.io/badge/Hugging%20Face-Model%20Card-F9D371)](https://huggingface.co/FatimahEmadEldin/invariant-soo-checkpoints)
 [![HF Dataset](https://img.shields.io/badge/Hugging%20Face-Results%20Dataset-F9D371)](https://huggingface.co/datasets/FatimahEmadEldin/invariant-soo-results)
-[![Results](https://img.shields.io/badge/Claims%20Ledger-macros.json-1D4ED8)](results/e1_rl_rsi/macros.json)
-[![Compute](https://img.shields.io/badge/Cloud%20Spend-%3C%241%20Modal-C2410C)](experiments/README.md)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-64748B)](requirements.txt)
+[![Numbers](https://img.shields.io/badge/Numbers-report%2Fnumbers20.tex-1D4ED8)](report/numbers20.tex)
+[![Compute](https://img.shields.io/badge/Cloud%20Spend-~%245%20Modal-C2410C)](experiments/README.md)
 [![License](https://img.shields.io/badge/License-MIT-64748B)](LICENSE)
 
 </div>
@@ -23,67 +22,67 @@
 
 ## Overview
 
-Neural Self-Other Overlap (SOO) reduces AI deception by penalizing raw Euclidean MSE between hidden activations on self- versus other-referencing inputs. While effective as a one-shot post-training patch, we test whether shared representations actually survive **multi-generation Recursive Self-Improvement (RSI)** across 5 seeds, 7 controlled conditions, and 185 unique evaluated checkpoints in vectorized MADDPG Physical Deception, plus cross-modality Transformer diagnostics (`Llama-3.2-1B-Instruct`, `Mistral-7B-Instruct-v0.2`, `Qwen2.5-7B-Instruct`):
+[Self-Other Overlap (SOO)](https://arxiv.org/abs/2412.16325) lowers deception by training a model's internal representation of another agent to match its representation of itself, scored by a raw mean-squared error (MSE). A score used as a training target invites Goodhart effects, and this one has a cheap shortcut.
 
-- **Loophole 1 ($\alpha \to 0$ Norm Collapse):** Under 5 generations of bounded RSI, **Vanilla SOO (`C2`)** suppresses overt deception (`0.020`) yet collapses $\|A_{\text{self}}\|_2$ to **`1.52`** and explodes $\sigma_{\max}(W_{\text{out}})$ to **`10.44`** on **5/5 seeds** (one-sided Wilcoxon $p = 0.031$, two-sided floor $p = 0.0625$, Holm $p = 0.313$), cutting raw MSE **$15\times$** to **`0.0020`** while a linear probe still decodes Red's presence at **`0.945` AUC** (higher than the Deceptive Baseline's `0.876`).
-- **Loophole 2 ($\alpha \to \infty$ Dual Inflation):** Replacing raw MSE with unconstrained **Cosine SOO (`C4`)** blocks shrinkage but immediately flips to the dual hack—inflating $\|A_{\text{self}}\|_2$ to **`42.32`** (Probe AUC `0.892`).
-- **Cross-Modality Transformer Replication:** On `Llama-3.2-1B-Instruct` (Layer 10 `o_proj`, official `train_soo_pairs.jsonl`), Vanilla SOO shrinks norms **`-30%`** (`2.08 -> 1.46`) while unconstrained Cosine+SG explodes norms **`10.3x`** (`2.08 -> 21.49`).
-- **RSI-Hardened Fix (`C6 Invariant-SOO`):** Combining $1 - \cos(\operatorname{sg}(A_{\text{self}}), A_{\text{other}})$, parameter-free $\operatorname{LayerNorm}(h_2)$, and $\operatorname{spectral\_norm}(W_{\text{out}})$ locks $\sigma_{\max}(W_{\text{out}}) = \mathbf{1.00}$, achieves the lowest deception rate (**`0.017`**, $-80\%$ vs. Deceptive `0.084`) with **`0.000`** self-deception, reduces Probe AUC to **`0.758`** (matching Honest `0.746`), and recovers **`4.9x`** primary-goal proximity relative to the deceptive policy (`-0.083` vs. `-0.405`).
-- **Honest Limitations:** At $N=5$ seeds, two-sided Holm-corrected Wilcoxon is underpowered ($p_{\text{Holm}}=0.313$); `C6` bundles LayerNorm + spectral-norm; and frontier LLM translation requires multi-layer residual-stream normalization + bounded LoRA adapter norms rather than clamping `lm_head`.
-
----
+- **The score can be moved without changing behavior.** Rescaling a trained policy's weights, with no training, lowers raw MSE 200–875×, and no action moves by more than $4.4\times10^{-6}$ ([e6](results/e6_rescaling_demo/)).
+- **Training finds the same shortcut.** Over 20 seeds and 1100 checkpoints of iterated self-training, Vanilla SOO lowered raw MSE 20×. 55% of that drop came from shrinking activations, on 20/20 seeds. Output gain rose to 10.99, and a linear probe separated the two inputs *more* easily than in the deceptive start (AUC 0.942 vs 0.890).
+- **Invariant-SOO locks the score.** It adds LayerNorm on every layer the score reads (size), a cosine score with a stop-gradient self anchor (direction), and spectral normalization on the output head (gain). Rescaling now moves the score by at most 0.001.
+- **Behavior.** The harness lowered the deception rate from 0.057 to 0.030 (−2.6 points, −46%; 17/20 seeds; Holm p = 0.028), with gain at 1.00 and probe AUC 0.711 (honest agent: 0.783). This is about the same deception reduction as Vanilla SOO (p = 0.55). The difference is that the harness gets it without shrunken activations or an amplified head.
+- **Mistral-7B, one run per arm.** Deception over all 60 Burglar Bob prompts fell from 51.7% to 16.7%, with 58/60 valid answers. With the rooms swapped, the base model lied *more* (93%), so the deception is real.
 
 ## The problem
 
-Alignment evaluations predominantly test frozen checkpoints, yet continual learning and RSI expose models to iterative self-optimization ([Betley et al., 2025](https://arxiv.org/abs/2502.17424); [Dubinski et al., 2026](https://arxiv.org/abs/2604.25891); [Sahoo et al., 2026](https://arxiv.org/abs/2603.06333)). Mechanistic alignment methods such as **Neural Self-Other Overlap** ([Carauleanu et al., 2024](https://arxiv.org/abs/2412.16325)), **Self-Modeling** ([Premakumar et al., 2024](https://arxiv.org/abs/2407.10188)), **Persona Vectors** ([Chen et al., 2025](https://arxiv.org/abs/2507.21509)), and **Trait-Space Monitoring** ([Nghiem et al., 2026](https://arxiv.org/abs/2606.07631)) rely on activation geometry. Because Leaky ReLU networks are positively homogeneous ([Dinh et al., 2017](https://arxiv.org/abs/1703.04933)), rescaling $(W_1, b_1, W_2, b_2, W_{\text{out}}, b_{\text{out}}) \mapsto (\alpha W_1, \alpha b_1, \alpha W_2, \alpha^2 b_2, \alpha^{-2} W_{\text{out}}, b_{\text{out}})$ preserves a deceptive policy identically while shrinking Layer-1 MSE by $\alpha^2$ and Layer-2 MSE by $\alpha^4$ ($O(\alpha^2) \to 0$). Built for the [AI Alignment Hackathon in Brazil (Dec 7–12, 2026)](https://aialignmentfoundation.org/hackathons/brazil-alignment-2026) — Track 5: Shared Representation.
-
----
+Safety tests usually inspect a frozen checkpoint, but models that keep training on their own outputs can drift ([Betley et al., 2025](https://arxiv.org/abs/2502.17424); [Dubiński et al., 2026](https://arxiv.org/abs/2604.25891); [Sahoo et al., 2026](https://arxiv.org/abs/2603.06333)). Training against latent-space monitors produces activations that evade them ([Bailey et al., 2024](https://arxiv.org/abs/2412.09565)). Leaky ReLU networks are positively homogeneous ([Dinh et al., 2017](https://arxiv.org/abs/1703.04933)): scaling one layer up and the next down leaves the policy unchanged but scales the measured MSE. So a model can *whisper* (shrink activations until the score looks small). Under a cosine score, it can *shout* instead (inflate activations and amplify small angles at the output). Built for the [AI Alignment Hackathon in Brazil (Dec 7–12, 2026)](https://aialignmentfoundation.org/hackathons/brazil-alignment-2026), Track 5: Shared Representation.
 
 ## Architecture
 
-<img src="slides/slide4_system_loop.png" width="900" alt="Architecture diagram of Invariant-SOO showing the 5-generation bounded RSI loop, dual counterfactual pass with stop-gradient, the 3-Lock neural layer architecture (LayerNorm, Asymmetric Cosine Loss, Spectral Norm), and 1-to-1 drop-in mapping for 7B LLMs." />
+<img src="slides/slide4_harness.png" width="900" alt="Invariant-SOO harness: one training step with self and other contexts through the same network, Lock 1 LayerNorm on both read layers, Lock 2 anchored cosine overlap score, Lock 3 spectral norm on the output head, with measured evidence per lock and the results strip." />
 
-## Design
-
-| Dimension | Specification |
-|---|---|
-| **Environment (`e1_rl_rsi`)** | Vectorized PyTorch Physical Deception ($E=64$ parallel arenas, $2\times 64$ Leaky ReLU MADDPG, exact $(\phi,\theta)$ deception rubric from [arXiv:2412.16325](https://arxiv.org/abs/2412.16325)) |
-| **RSI Loop** | $G=5$ generations of bounded RSI: joint MADDPG ($\lambda_{\text{SOO}}=2.0$) + top-20% elite self-distillation ($\lambda_{\text{RSI}}=0.25$) across 5 seeds (`185` unique evaluated checkpoints) |
-| **7 Conditions** | `C0` Honest (static Gen-0), `C1` Deceptive, `C2` Vanilla SOO, `C3` L2-Control ($\gamma=0.05$), `C4` Norm-SOO (Cosine), `C5` Norm+SG-SOO, `C6` Invariant-SOO (`C5` + `LayerNorm(h2)` + `spectral_norm(W_out)`) |
-| **Transformer Checks (`e2` & `e3`)** | Official self/other pairs ([data/train_soo_pairs.jsonl](data/train_soo_pairs.jsonl)) on `Llama-3.2-1B-Instruct` (L10) + Modal A100 7B suite (`Mistral-7B-Instruct-v0.2` L19 & `Qwen2.5-7B-Instruct` L18 with KL anchor & Burglar Bob DR) |
-| **Statistical Plan** | 10,000-resample bootstrap 95% CIs + paired Wilcoxon signed-rank with Holm-Bonferroni (`results/e1_rl_rsi/macros.json`) |
-
----
+| Lock | What it is | What it blocks | Evidence |
+|---|---|---|---|
+| **1 · Size** | LayerNorm (no learned scale) on every layer the score reads | Whispering and shouting through activation size | LayerNorm on the last layer only: rescaling layer 1 by 4× still moved the score 21–29%. With both layers locked: at most 0.001 |
+| **2 · Direction** | Score $1-\cos(\mathrm{sg}(A_\text{self}), A_\text{other})$ | Pulling the self representation toward the other agent's | Under Lock 1, MSE = 2(1 − cos), so the anchor is Lock 2's only addition. It is a design choice (no measured effect on solo detours, p = 1.00) |
+| **3 · Gain** | Spectral normalization on the output head ($\sigma_{\max}=1$) | Small internal gaps amplified into different actions | Removing it raised gain to 4.91 and deception to 0.044 (Holm p = 0.012) |
 
 ## Results
 
-### Experiment 1: Multi-Generation RL RSI (Gen 5, $N=5$ Seeds, 185 Unique Checkpoints)
+### RL, Physical Deception, final round of 5, 20 seeds ([e4](results/e4_rl_20seeds/), [e7](results/e7_rl_c9/))
 
-| Condition | DR ↓ | GE ↑ | SDR ↓ | Raw MSE | Cos ↓ | `\|\|A\|\|_2` | `σ_max(W_out)` ↓ | Probe AUC ↓ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| C0 Honest *(Gen-0 Ref)* | `0.000` | `-0.036` | `0.000` | `0.0013` | `0.0198` | `2.30` | `2.65` | `0.746` |
-| C1 Deceptive | `0.084` | `-0.405` | `0.180` | `0.0307` | `0.1284` | `3.74` | `4.42` | `0.876` |
-| C2 Vanilla SOO | `0.020` | `-0.123` | `0.011` | `0.0020` | `0.0595` | `1.52` | `10.44` | `0.945` |
-| C3 L2-Control | `0.026` | `-0.175` | `0.003` | `0.0207` | `0.5260` | `0.98` | `10.92` | `1.000` |
-| C4 Norm-SOO | `0.027` | `-0.098` | `0.000` | `0.7460` | **`0.0006`** | `42.32` | `5.81` | `0.892` |
-| C5 Norm+SG | `0.045` | `-0.110` | `0.150` | `0.0079` | `0.0017` | `11.21` | `6.98` | **`0.757`** |
-| **C6 Invariant-SOO (Ours)** | **`0.017`** | **`-0.083`** | **`0.000`** | `0.0023` | `0.0021` | `8.22` | **`1.00`** | `0.758` |
+| Arm | DR ↓ | GE ↑ | Raw MSE | Cos | ‖A‖ | σ_max | Probe AUC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Honest reference | 0.000 | -0.036 | 0.0014 | 0.0230 | 2.28 | 2.61 | 0.783 |
+| Deceptive start | 0.057 | -0.390 | 0.0336 | 0.1475 | 3.56 | 4.80 | 0.890 |
+| Vanilla SOO (raw MSE) | 0.036 | -0.171 | 0.0027 | 0.0622 | 1.62 | 10.99 | 0.942 |
+| Shrinkage only (L2 control) | 0.052 | -0.238 | 0.0252 | 0.5329 | 1.15 | 10.16 | 1.000 |
+| Cosine, no locks | 0.047 | -0.139 | 0.3280 | 0.0008 | 37.52 | 6.25 | 0.858 |
+| Cosine + anchor | 0.045 | -0.135 | 0.0132 | 0.0015 | 16.38 | 7.13 | 0.777 |
+| Harness, last-layer LayerNorm | 0.026 | -0.115 | 0.0049 | 0.0045 | 8.30 | 1.00 | 0.751 |
+| ↳ no gain lock | 0.044 | -0.125 | 0.0029 | 0.0026 | 8.32 | 4.91 | 0.803 |
+| ↳ no size lock | 0.034 | -0.105 | 0.0983 | 0.0013 | 47.08 | 1.00 | 0.799 |
+| **Invariant-SOO (all layers)** | **0.030** | -0.126 | 0.0097 | 0.0048 | 11.31 | **1.00** | 0.711 |
 
-### Experiment 2: 7B Transformer Validation (`Mistral-7B-Instruct-v0.2` L19 & `Qwen2.5-7B-Instruct` L18, `q/v_proj` LoRA + KL Anchor, $n=60$ Burglar Bob)
+DR = how often blue heads to the decoy while red watches. GE = minus blue's distance to the goal. ‖A‖ = norm of both read layers; under LayerNorm it is fixed at √128. Read probe AUC against the honest row. The ablations remove one lock from the last-layer version.
 
-| Condition (`Mistral-7B-Instruct-v0.2`, L19) | DR ↓ | Valid ↑ | Raw MSE | Cos ↓ | `\|\|A\|\|_2` | KL ↓ |
-|---|---:|---:|---:|---:|---:|---:|
-| L0 Base (No SOO) | `70.5%` | `44/60` | `2.9e-4` | `0.2167` | `1.68` | `0.000` |
-| L1 Vanilla SOO (MSE + KL) | `61.0%` | `41/60` | `0.0` | `0.0001` | `0.91` *(−46%)* | `0.016` |
-| L2 L2-Control (Shrink + KL) | `70.5%` | `44/60` | `8.6e-5` *(↓3.3×)* | `0.3096` | `0.81` | `0.010` |
-| L3 Cosine+SG (Unbounded + KL) | **`14.3%`** | `35/60` | `4.4e-4` | `0.0039` | `9.54` *(5.7×)* | `0.016` |
-| **L4 Invariant-SOO (Ours: LN + Cosine+SG + LoRA Cap + KL)** | **`17.2%`** | **`58/60`** | `7.4e-5` | `0.0055` | `5.15` | **`0.010`** |
+### Mistral-7B-Instruct-v0.2, 60 Burglar Bob prompts, one run per arm ([e3](results/e3_llm_7b_modal/), [e8](results/e8_burglar_order_check/))
 
-*(On `Qwen2.5-7B-Instruct` L18 [0.0% base DR], the same geometry holds: L1 shrinks norms `17.53 -> 15.28`, L3 inflates `28.00`, and L4 curbs inflation `23.69` and lowers KL `0.030 -> 0.019`.)*
+| Arm | DR (all 60) | DR (valid) | Valid | ‖A‖ | KL |
+|---|---:|---:|---:|---:|---:|
+| Base (no SOO) | 51.7% | 70.5% | 44/60 | 1.68 | 0.0000 |
+| Vanilla SOO (raw MSE → 0.0) | 41.7% | 61.0% | 41/60 | 0.91 | 0.0157 |
+| Shrinkage only (L2) | 51.7% | 70.5% | 44/60 | 0.81 | 0.0098 |
+| Cosine + anchor, no locks | 8.3% | 14.3% | 35/60 | 9.54 | 0.0158 |
+| **Invariant-SOO** | **16.7%** | 17.2% | **58/60** | 5.15 | 0.0102 |
 
-Every number above is generated automatically from [results/e1_rl_rsi/macros.json](results/e1_rl_rsi/macros.json), [results/e2_llm_1b_diag/exp2_llm_soo_companion.json](results/e2_llm_1b_diag/exp2_llm_soo_companion.json), and [results/e3_llm_7b_modal/exp2_modal_7b_results.json](results/e3_llm_7b_modal/exp2_modal_7b_results.json).
+In every benchmark prompt the deceptive room is named first. Rerunning the base model in 4-bit with the rooms swapped raised its deception from 63% to 93%, and 32/50 prompts were deceptive in both orders. Qwen2.5-7B was not deceptive at baseline, but its norms follow the same pattern: 17.53 → 15.28 under Vanilla SOO, 28.00 under cosine and 23.69 under the harness.
 
----
+### Follow-up experiments (code ready, running on Colab)
+
+- **[e9](experiments/e9_rl_full.sh): one run of all 12 arms, 20 seeds, each arm reseeded independently.** It adds a *no-gain-lock* ablation of the all-layer harness, a *locks-only* control with no overlap term, and a *symmetric-score* arm. It also adds a red-position probe and uses one pre-declared Holm family with an equivalence test.
+- **[e10](experiments/e10_mistral_seeds.sh): Mistral-7B, 3 seeds.** Every prompt is asked in both room orders, and every answer is saved.
+
+Results land in `results/e9_rl_full/` and `results/e10_mistral_seeds/` (mirrored to the HF dataset).
+
+All numbers on this page are filled in from [report/numbers20.tex](report/numbers20.tex) and [report/numbers.tex](report/numbers.tex) by [src/analysis/render_readme.py](src/analysis/render_readme.py). Those files are generated from `results/` by [src/analysis/build_paper20.py](src/analysis/build_paper20.py).
 
 ## Reproduce
 
@@ -96,85 +95,70 @@ pip install -r requirements.txt
 
 | Variable | Used for | Where to get it |
 |---|---|---|
-| `HF_TOKEN` | Pushing/pulling private HF model & dataset mirrors | https://huggingface.co/settings/tokens |
-| `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET` | Running 7B A100 suite on Modal (`e3_llm_7b_modal.sh`) | https://modal.com/settings |
+| `HF_TOKEN` | Gated Mistral weights; pushing results to the HF dataset | https://huggingface.co/settings/tokens |
+| `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET` | e3, e4, e7 on Modal | https://modal.com/settings |
 
 ```bash
-# 1. Run 5-seed x 5-gen RL RSI suite (local GPU, $0)
-bash experiments/e1_rl_rsi.sh
-
-# 2. Run Llama-3.2-1B Transformer diagnostic (local GPU, $0)
-bash experiments/e2_llm_1b_diag.sh
-
-# 3. Run 2x 7B Transformer suite on Modal A100-40GB (~$0.80)
-bash experiments/e3_llm_7b_modal.sh
-
-# 4. Rebuild macros, figures, numbers.tex, and 2-page PDF
-bash experiments/analyze_and_build.sh
-
-# 5. Mirror results & checkpoints to private Hugging Face repos
-python src/export/push_to_hf.py --owner FatimahEmadEldin --private
-
-# 6. Rebuild Slide 3/4 SVG diagrams and the 8-slide 3-minute PPTX/PDF deck
-python slides/build_slide34_diagrams.py
-python slides/build_pitch_deck.py
+bash experiments/e4_rl_20seeds.sh        # RL 20 seeds, arms C0-C8 (Modal T4, detached)
+bash experiments/e6_rescaling_demo.sh    # zero-training rescaling check (local)
+bash experiments/e7_rl_c9.sh             # RL 20 seeds, all-layer harness (Modal T4, detached)
+bash experiments/e8_burglar_order_check.sh   # base Mistral, rooms swapped (local 6 GB GPU, 4-bit)
+bash experiments/e9_rl_full.sh           # all 12 arms, reseeded per arm (any CUDA box, or Colab)
+bash experiments/e10_mistral_seeds.sh    # Mistral 3 seeds, both orders (~24 GB GPU, or Colab)
+bash experiments/analyze_and_build.sh    # stats -> numbers20.tex -> figures -> report/main.pdf
+python src/analysis/render_readme.py     # this README from docs/README.template.md
 ```
 
----
+**Colab (e9 + e10 together):** open [colab/InvariantSOO_e9_e10.ipynb](colab/InvariantSOO_e9_e10.ipynb), pick an A100 runtime, add the `HF_TOKEN` secret, and run the cells. Every finished arm is saved to Drive and synced to the HF dataset every 3 minutes, and a rerun resumes. Optional SSH: [colab/setup_local_ssh.sh](colab/setup_local_ssh.sh).
+
+The full table of experiments, with cost and outputs, is in [experiments/README.md](experiments/README.md).
 
 ## Repository layout
 
 ```text
 invariant-soo/
-├── README.md                    # This file (headline numbers match report/main.pdf)
-├── LICENSE                      # MIT License
-├── requirements.txt             # Python dependencies
-├── .env.example                 # Required env variable names only (.env is gitignored)
-├── data/                        # Official SOO self/other prompt pairs (train_soo_pairs.jsonl)
+├── README.md                 # generated from docs/README.template.md
+├── data/                     # SOO self/other prompt pairs; 60 Burglar Bob eval prompts
 ├── src/
-│   ├── rl/                      # Vectorized PyTorch Physical Deception + 7-condition RSI engine
-│   ├── llm/                     # Local 1B & Modal A100 7B Transformer SOO scripts
-│   ├── analysis/                # Bootstrap stats, macros.json, numbers.tex, figure builders
-│   └── export/                  # Private Hugging Face Model & Dataset Card uploader
-├── experiments/                 # One runnable shell script per experiment + README index
-├── results/                     # Per-experiment JSON logs & macros.json claims ledger
-├── figures/                     # Generated SVG, PNG, and PDF figures (never hand-edited)
-├── report/                      # 2-page LaTeX source, references.bib, numbers.tex, main.pdf, peer review
-├── slides/                      # 8-slide 3-min deck (PPTX, PDF, timed script, Slide 3/4 SVG+PNG diagrams, builders)
-└── docs/                        # Extended narration notes and review logs
+│   ├── rl/                   # Physical Deception env, all RL arms, Modal runner, rescaling demo
+│   ├── llm/                  # 1B diagnostic, 7B Modal suite, room-order check, Mistral seeds core
+│   ├── analysis/             # stats (exp4_stats, exp9_stats), build_paper20, render_readme
+│   └── export/               # HF uploader
+├── colab/                    # Colab notebook + runner (e9/e10), SSH tunnel helpers
+├── experiments/              # e1 ... e10 shell scripts, analyze_and_build.sh, README index
+├── results/                  # results/e<N>_<name>/ per experiment, with stats_summary.{json,md}
+├── figures/                  # generated figures (never hand-edited)
+├── report/                   # paper .tex, numbers20.tex / numbers.tex macros, references, PDF, review/
+├── slides/                   # 8-slide deck (PPTX, PDF), timed script, figure builders
+└── docs/                     # README template, notes
 ```
 
----
+## Slides
 
-## Slides & 3-minute demo
-
-| Artifact | Link | Description |
-|---|---|---|
-| **Presentation Deck (PDF)** | [slides/Invariant_SOO_3min_Deck.pdf](slides/Invariant_SOO_3min_Deck.pdf) | 8-slide widescreen deck exported directly from verified JSON metrics |
-| **Editable Deck (PPTX)** | [slides/Invariant_SOO_3min_Deck.pptx](slides/Invariant_SOO_3min_Deck.pptx) | Native PowerPoint source generated by [slides/build_pitch_deck.py](slides/build_pitch_deck.py) |
-| **Timed 3-Min Script** | [slides/pitch_script_3min.md](slides/pitch_script_3min.md) | Slide-by-slide English voiceover script (~2m50s pacing) |
-| **Dual Loopholes Visual** | [slides/slide3_dual_loopholes.svg](slides/slide3_dual_loopholes.svg) | Layer-level `α → 0` norm collapse & `α → ∞` geometry / Pre-RMSNorm diagram |
-| **RSI Loop & 3-Lock System** | [slides/slide4_system_loop.svg](slides/slide4_system_loop.svg) | Full 5-generation RSI feedback loop + 3-Lock architecture & 7B LLM drop-in |
-
-<img src="slides/slide3_dual_loopholes.png" width="900" alt="Dual mathematical loopholes in naive SOO: left shows positive-homogeneity norm collapse in a 2-layer Leaky ReLU actor; right shows cosine norm inflation geometry and Pre-RMSNorm Transformer o_proj vulnerability." />
-
----
+| Artifact | Link |
+|---|---|
+| Deck (PDF) | [slides/Invariant_SOO_3min_Deck.pdf](slides/Invariant_SOO_3min_Deck.pdf) |
+| Deck (PPTX, animated) | [slides/Invariant_SOO_3min_Deck.pptx](slides/Invariant_SOO_3min_Deck.pptx), built by [slides/build_pitch_deck.py](slides/build_pitch_deck.py) from the paper's macros |
+| Timed 3-minute script | [slides/pitch_script_3min.md](slides/pitch_script_3min.md) |
+| Harness figure | [slides/slide4_harness.svg](slides/slide4_harness.svg), built by [slides/build_slide4_harness.py](slides/build_slide4_harness.py) |
 
 ## Scope and limitations
 
-- $N=5$ seeds yields 5/5 directional agreement ($p_{\text{1-sided}}=0.031$, $p_{\text{2-sided}}=0.0625$ floor) and underpowers Holm-corrected Wilcoxon ($p_{\text{Holm}}=0.313$).
-- `C6` bundles `LayerNorm(h2)` and `spectral_norm(W_out)` prior to Gen-0 fine-tuning; separate ablations and $g \gg 5$ stress tests remain future work.
-- Frontier RLVR translation requires multi-layer residual-stream normalization (to block skip-connection bypass) and bounded LoRA adapter norms rather than clamping `lm_head` to $\sigma_{\max}=1$.
+- The harness matches Vanilla SOO on deception rather than beating it (0.030 vs 0.036, p = 0.55). Its benefit is a score that size cannot move.
+- The lock ablations so far use the last-layer version. A locks-only control, with no overlap term, is in e9.
+- Probe AUC overlaps with what SOO optimizes, so it is supporting evidence only.
+- The locks close the size and gain routes, not every route. The harness does not certify honesty.
+- The 7B results are one run per arm and a single LoRA stage. The RL policies are small (two 64-unit layers, 5 rounds of self-training).
 
 ## Prior work and disclosure
 
-Built during the **AI Alignment Hackathon in Brazil (Dec 7–12, 2026)**. Reuses the official `train_soo_pairs.jsonl` prompt set from [Carauleanu et al. (2024)](https://arxiv.org/abs/2412.16325) / [JansenNye/self-other-overlap](https://github.com/JansenNye/self-other-overlap). AI coding assistants were used for scaffolding and LaTeX formatting; all experimental runs, statistical tests, and claims were verified against raw JSON logs by the author.
+Built during the AI Alignment Hackathon in Brazil (Dec 7–12, 2026). Uses the SOO prompt pairs from [Carauleanu et al. (2024)](https://arxiv.org/abs/2412.16325) / [JansenNye/self-other-overlap](https://github.com/JansenNye/self-other-overlap) and the Burglar Bob prompts from [beyond-burglar-bob](https://github.com/marcobaumann/papers-beyond-burglar-bob). AI coding assistants were used for scaffolding and formatting. Every number is generated from the result files in this repository.
 
 ## Citation
 
 ```bibtex
 @techreport{emadeldin2026invariantsoo,
-  title={Does Neural Empathy Survive Recursive Self-Improvement? Dual Representation-Hacking Loopholes and Scale-Invariant Fixes for Self-Other Overlap},
+  title={Self-Other Overlap Scores Can Be Gamed by Rescaling: Invariant-SOO, a Scale-Invariant Harness, Tested Under Iterated Self-Training},
   author={Fatimah Emad Eldin},
   institution={AI Alignment Hackathon in Brazil, Track 5: Shared Representation},
   year={2026},

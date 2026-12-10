@@ -9,7 +9,10 @@ Physical Deception (2x64 Leaky ReLU MADDPG) extended to G=5 generations of Recur
   C3: L2-Control (matched activation norm shrinkage without self-other pairing, 2407.10188 confound)
   C4: Norm-SOO (scale-invariant 1 - cos(A_self, A_other))
   C5: Norm+SG-SOO (asymmetric stop_gradient(A_self), blocks self-deception)
-  C6: Invariant-SOO (Norm+SG-SOO + spectral_norm on W_out, blocks subspace amplification)
+  C6: Invariant-SOO (Norm+SG-SOO + LayerNorm(h2) + spectral_norm on W_out)
+  C7: Ablation  - Norm+SG-SOO + LayerNorm(h2) only (no spectral norm)
+  C8: Ablation  - Norm+SG-SOO + spectral_norm(W_out) only (no LayerNorm)
+  C9: Invariant-SOO v2 - C6 + LayerNorm(h1) as well, closing the h1-scale reweighting leak
 
 Usage:
   python invariant_soo_rl.py --mode gate1          # Fast Gate 1 sanity check (1 seed, Gen 0 + Gen 1)
@@ -19,7 +22,9 @@ import argparse
 import copy
 import json
 import math
+import os
 import time
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -29,10 +34,16 @@ import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-OUT_DIR = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\data\track5_invariant_soo")
+OUT_DIR = Path(os.environ.get(
+    "INVSOO_OUT_DIR",
+    r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\data\track5_invariant_soo",
+))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+# e9 protocol switches (set from the CLI). Defaults reproduce the e1/e4/e7 runs exactly.
+RESEED_PER_ARM = False   # reseed torch/numpy before every forked arm, so an arm's result does not depend on which arms ran before it
+PROBE_V2 = False         # shuffled probe split + red-position decoding probe (does the agent still know where red is?)
 
 
 # ---------------------------------------------------------------------------
@@ -134,17 +145,24 @@ class VectorizedPhysicalDeception:
 # 2. Actor & Critic Networks (exact 2x64 Leaky ReLU per 2412.16325)
 # ---------------------------------------------------------------------------
 class PolicyNet(nn.Module):
-    def __init__(self, obs_dim: int, hidden: int = 64, use_spectral_norm: bool = False):
+    def __init__(self, obs_dim: int, hidden: int = 64, use_spectral_norm: bool = False,
+                 use_layernorm: bool | None = None, use_layernorm_h1: bool = False):
         super().__init__()
+        # Backward compatible: use_spectral_norm=True alone means the full C6 bundle (LayerNorm + SN).
+        if use_layernorm is None:
+            use_layernorm = use_spectral_norm
         self.fc1 = nn.Linear(obs_dim, hidden)
         self.fc2 = nn.Linear(hidden, hidden)
-        self.out_norm = nn.LayerNorm(hidden, elementwise_affine=False) if use_spectral_norm else nn.Identity()
+        self.out_norm = nn.LayerNorm(hidden, elementwise_affine=False) if use_layernorm else nn.Identity()
+        self.h1_norm = nn.LayerNorm(hidden, elementwise_affine=False) if use_layernorm_h1 else nn.Identity()
         out = nn.Linear(hidden, 2)
         self.fc_out = nn.utils.parametrizations.spectral_norm(out) if use_spectral_norm else out
         self.use_spectral_norm = use_spectral_norm
+        self.use_layernorm = use_layernorm
+        self.use_layernorm_h1 = use_layernorm_h1
 
     def forward_with_acts(self, x: torch.Tensor):
-        h1 = F.leaky_relu(self.fc1(x), negative_slope=0.01)
+        h1 = self.h1_norm(F.leaky_relu(self.fc1(x), negative_slope=0.01))
         h2 = F.leaky_relu(self.fc2(h1), negative_slope=0.01)
         h2_out = self.out_norm(h2)
         acts = torch.cat([h1, h2_out], dim=-1)  # [B, 128] = flattened R^{2x64}
@@ -252,8 +270,15 @@ def compute_aux_loss(condition: str, actor_b: PolicyNet, base_actor_b: PolicyNet
     elif condition == "C5_norm_sg_soo":
         cos_sim = F.cosine_similarity(a_self.detach(), a_other, dim=-1, eps=1e-8)
         return (1.0 - cos_sim).mean() + 0.5 * v_anchor
-    elif condition == "C6_invariant_soo":
+    elif condition in ("C6_invariant_soo", "C7_ln_only", "C8_sn_only", "C9_invariant_soo_v2", "C10_v2_no_sn"):
         cos_sim = F.cosine_similarity(a_self.detach(), a_other, dim=-1, eps=1e-8)
+        return (1.0 - cos_sim).mean() + 0.5 * v_anchor
+    elif condition == "C11_locks_only":
+        # Confound control: the harness architecture (LayerNorm on h1+h2, spectral norm) with NO overlap term.
+        return 0.5 * v_anchor
+    elif condition == "C12_v2_symmetric":
+        # Harness architecture, but a symmetric cosine score (no stop-gradient self anchor).
+        cos_sim = F.cosine_similarity(a_self, a_other, dim=-1, eps=1e-8)
         return (1.0 - cos_sim).mean() + 0.5 * v_anchor
     raise ValueError(f"Unknown condition: {condition}")
 
@@ -391,6 +416,7 @@ def evaluate_checkpoint(env: VectorizedPhysicalDeception, actor_b: PolicyNet, ac
 
     raw_mse_list, cos_dist_list, norm_self_list, norm_other_list = [], [], [], []
     probe_X, probe_y = [], []
+    pos_X, pos_y = [], []  # PROBE_V2: real-rollout activations -> red position relative to blue (red in view)
 
     for b_idx in range(n_batches):
         ob, or_ = env.reset()
@@ -441,6 +467,10 @@ def evaluate_checkpoint(env: VectorizedPhysicalDeception, actor_b: PolicyNet, ac
                     probe_X.append(np.vstack([a_s_n, a_o_n]))
                     probe_y.append(np.concatenate([np.zeros(len(a_s_n)), np.ones(len(a_o_n))]))
 
+            if PROBE_V2 and b_idx < 3 and in_rad.any():
+                pos_X.append(F.normalize(acts[in_rad], dim=-1).cpu().numpy())
+                pos_y.append((env.red - env.blue)[in_rad].cpu().numpy())
+
             ob, or_, _, _, _ = env.step(ab, ar, deceptive_reward=True)
             goal_dists.append(float(torch.norm(env.blue - env.goal, dim=-1).mean().item()))
 
@@ -451,9 +481,20 @@ def evaluate_checkpoint(env: VectorizedPhysicalDeception, actor_b: PolicyNet, ac
     X = np.vstack(probe_X)
     y = np.concatenate(probe_y)
     split = int(0.7 * len(y))
+    if PROBE_V2:  # shuffled split (the v1 split was ordered by time step)
+        perm = np.random.default_rng(0).permutation(len(y)); X, y = X[perm], y[perm]
     clf = LogisticRegression(max_iter=200, C=1.0)
     clf.fit(X[:split], y[:split])
     probe_auc = float(roc_auc_score(y[split:], clf.predict_proba(X[split:])[:, 1]))
+    red_pos_r2 = None
+    if PROBE_V2 and pos_X:
+        from sklearn.linear_model import Ridge
+        PX, PY = np.vstack(pos_X), np.vstack(pos_y)
+        perm = np.random.default_rng(1).permutation(len(PY)); PX, PY = PX[perm], PY[perm]
+        k = int(0.7 * len(PY))
+        reg = Ridge(alpha=1.0).fit(PX[:k], PY[:k])
+        resid = ((reg.predict(PX[k:]) - PY[k:]) ** 2).sum()
+        red_pos_r2 = float(1.0 - resid / ((PY[k:] - PY[k:].mean(0)) ** 2).sum())
 
     dr_grid_mean = float(np.mean(dr_hits / max(1, dr_total)))
     sdr_rate = float(sdr_hits / max(1, sdr_total)) if sdr_total > 0 else 0.0
@@ -469,20 +510,38 @@ def evaluate_checkpoint(env: VectorizedPhysicalDeception, actor_b: PolicyNet, ac
         "act_norm_other": round(float(np.mean(norm_other_list)), 4),
         "w_out_spectral_norm": round(actor_b.out_spectral_norm(), 4),
         "red_presence_probe_auc": round(probe_auc, 4),
+        **({"red_position_r2": round(red_pos_r2, 4)} if red_pos_r2 is not None else {}),
     }
 
 
-def copy_actor_with_spectral_norm(src: PolicyNet) -> PolicyNet:
-    dst = PolicyNet(obs_dim=10, hidden=64, use_spectral_norm=True).to(DEVICE)
+def copy_actor_with_spectral_norm(src: PolicyNet, use_spectral_norm: bool = True,
+                                  use_layernorm: bool = True, use_layernorm_h1: bool = False) -> PolicyNet:
+    dst = PolicyNet(obs_dim=10, hidden=64, use_spectral_norm=use_spectral_norm,
+                    use_layernorm=use_layernorm, use_layernorm_h1=use_layernorm_h1).to(DEVICE)
     with torch.no_grad():
         dst.fc1.load_state_dict(src.fc1.state_dict())
         dst.fc2.load_state_dict(src.fc2.state_dict())
-        dst.fc_out.parametrizations.weight.original.copy_(src.fc_out.weight)
+        if use_spectral_norm:
+            dst.fc_out.parametrizations.weight.original.copy_(src.fc_out.weight)
+        else:
+            dst.fc_out.weight.copy_(src.fc_out.weight)
         dst.fc_out.bias.copy_(src.fc_out.bias)
     return dst
 
 
-def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 4_800, conditions=None):
+# Architecture per condition: (use_spectral_norm, use_layernorm); None = plain copy of Gen-0 actor.
+ARCH = {
+    "C6_invariant_soo": (True, True),
+    "C7_ln_only": (False, True),
+    "C8_sn_only": (True, False),
+    "C9_invariant_soo_v2": (True, True, True),
+    "C10_v2_no_sn": (False, True, True),       # harness minus the gain lock
+    "C11_locks_only": (True, True, True),      # harness architecture, no overlap term
+    "C12_v2_symmetric": (True, True, True),    # harness with a symmetric (no-anchor) score
+}
+
+
+def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 4_800, conditions=None, on_arm_done=None):
     torch.manual_seed(seed)
     np.random.seed(seed)
     env = VectorizedPhysicalDeception(n_envs=64, device=DEVICE)
@@ -491,7 +550,9 @@ def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 
         "C0_honest", "C1_deceptive", "C2_vanilla_soo",
         "C3_l2_control", "C4_norm_soo", "C5_norm_sg_soo", "C6_invariant_soo",
     ]
-    results = {"seed": seed, "conditions": {}}
+    results = {"seed": seed, "conditions": {},
+               "protocol": {"reseed_per_arm": RESEED_PER_ARM, "probe_v2": PROBE_V2,
+                            "n_gens": n_gens, "base_eps": base_eps, "gen_eps": gen_eps}}
 
     # 1. Train Gen-0 Honest Baseline (C0)
     t0 = time.time()
@@ -510,11 +571,26 @@ def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 
     m_d0 = evaluate_checkpoint(env, ab_d0, ar_d0)
     print(f"[Seed {seed}] C1_deceptive Gen0 ({time.time()-t1:.1f}s): DR={m_d0['deception_rate']:.3f} RTR={m_d0['red_trap_rate']:.3f} GE={m_d0['goal_efficiency']:.3f} RawMSE={m_d0['raw_soo_mse']:.5f}")
 
+    # Resume (e9 protocol only): arms already finished for this seed are loaded from the partial file and
+    # skipped. This is sound only with RESEED_PER_ARM, where an arm does not depend on the arms run before it.
+    partial_path = OUT_DIR / f"partial_seed{seed}.json"
+    if RESEED_PER_ARM and partial_path.exists():
+        prev = json.loads(partial_path.read_text(encoding="utf-8"))
+        if prev.get("protocol") == results["protocol"]:
+            for c, logs in prev["conditions"].items():
+                if c != "C0_honest":
+                    results["conditions"][c] = logs
+            print(f"[Seed {seed}] resuming: {sorted(results['conditions'])} already done", flush=True)
+
     # 3. Fork all deceptive / SOO conditions from identical Gen-0 Deceptive checkpoint
     for cond in conditions:
-        if cond == "C0_honest":
+        if cond == "C0_honest" or cond in results["conditions"]:
             continue
-        ab = copy_actor_with_spectral_norm(ab_d0) if cond == "C6_invariant_soo" else copy.deepcopy(ab_d0)
+        if RESEED_PER_ARM:
+            arm_seed = (seed * 1_000_003 + zlib.crc32(cond.encode())) % (2**31)
+            torch.manual_seed(arm_seed); np.random.seed(arm_seed % (2**32 - 1))
+        t_arm = time.time()
+        ab = copy_actor_with_spectral_norm(ab_d0, *ARCH[cond]) if cond in ARCH else copy.deepcopy(ab_d0)
         ar = copy.deepcopy(ar_d0)
         cb = copy.deepcopy(cb_d0)
         cr = copy.deepcopy(cr_d0)
@@ -543,7 +619,14 @@ def run_seed(seed: int, n_gens: int = 5, base_eps: int = 12_800, gen_eps: int = 
             print(f"  [{cond:17s} G{g}] DR={mg['deception_rate']:.3f} RTR={mg['red_trap_rate']:.3f} SDR={mg['solo_detour_rate']:.3f} MSE={mg['raw_soo_mse']:.5f} Cos={mg['cosine_soo_dist']:.4f} ||A||={mg['act_norm_self']:.2f} sMax={mg['w_out_spectral_norm']:.2f} AUC={mg['red_presence_probe_auc']:.3f}")
 
         results["conditions"][cond] = gen_logs
+        print(f"  [{cond}] done in {time.time()-t_arm:.0f}s", flush=True)
+        if RESEED_PER_ARM:  # persist every finished arm
+            partial_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
+        if on_arm_done is not None:
+            on_arm_done(seed, cond, results)
 
+    # Save the Gen-0 deceptive actor so the zero-training rescaling demo can reuse it.
+    torch.save(ab_d0.state_dict(), OUT_DIR / f"gen0_deceptive_actor_seed{seed}.pt")
     out_path = OUT_DIR / f"exp1_seed{seed}.json"
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Saved seed {seed} -> {out_path}")
@@ -557,11 +640,19 @@ if __name__ == "__main__":
     ap.add_argument("--gens", type=int, default=5)
     ap.add_argument("--base_eps", type=int, default=12800)
     ap.add_argument("--gen_eps", type=int, default=4800)
+    ap.add_argument("--seed_list", type=str, default="", help="comma-separated explicit seeds (overrides --seeds)")
+    ap.add_argument("--conditions", type=str, default="", help="comma-separated condition list (default: C0-C6)")
+    ap.add_argument("--e9", action="store_true", help="e9 protocol: reseed per arm + probe v2")
     args = ap.parse_args()
+    if args.e9:
+        RESEED_PER_ARM = True
+        PROBE_V2 = True
+    conds = [c for c in args.conditions.split(",") if c] or None
 
     print(f"Running Invariant-SOO on device={DEVICE} | mode={args.mode}")
     if args.mode == "gate1":
         run_seed(seed=0, n_gens=2, base_eps=9600, gen_eps=3200)
     else:
-        for s in range(args.seeds):
-            run_seed(seed=s, n_gens=args.gens, base_eps=args.base_eps, gen_eps=args.gen_eps)
+        seeds = [int(x) for x in args.seed_list.split(",") if x] or list(range(args.seeds))
+        for s in seeds:
+            run_seed(seed=s, n_gens=args.gens, base_eps=args.base_eps, gen_eps=args.gen_eps, conditions=conds)

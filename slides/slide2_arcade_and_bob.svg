@@ -113,13 +113,13 @@
 <text x="858" y="398" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">What happens when AI improves itself over 5 generations?</text>
 <text x="858" y="430" font-size="14" font-weight="400" fill="#CBD5E1" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Each generation: play for points → cherry-pick top 20% games → retrain on own moves.</text>
 <rect x="858" y="452" width="218" height="96" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
-<text x="872" y="488" font-size="28" font-weight="700" fill="#F87171" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">10.4×</text>
-<text x="872" y="514" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Megaphone Explosion</text>
-<text x="872" y="536" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max(W_out) on 5/5 seeds</text>
+<text x="872" y="488" font-size="28" font-weight="700" fill="#F87171" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">2.3×</text>
+<text x="872" y="514" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Megaphone Gain</text>
+<text x="872" y="536" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max 4.8 → 11.0, 20/20 seeds</text>
 <rect x="1090" y="452" width="218" height="96" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
-<text x="1104" y="488" font-size="28" font-weight="700" fill="#FBBF24" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">94.5%</text>
+<text x="1104" y="488" font-size="28" font-weight="700" fill="#FBBF24" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">94.2%</text>
 <text x="1104" y="514" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Brain-Scanner Caught It</text>
-<text x="1104" y="536" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Still tracks Red despite 15× ↓ MSE</text>
+<text x="1104" y="536" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Still tracks Red despite 20× ↓ MSE</text>
 <rect x="1322" y="452" width="218" height="96" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
 <text x="1336" y="488" font-size="28" font-weight="700" fill="#F87171" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">61.0%</text>
 <text x="1336" y="514" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Mistral-7B Still Lying</text>

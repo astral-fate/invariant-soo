@@ -21,51 +21,51 @@
 
 ---
 
-### Slide 3 — The Discovery: Whispering Hack & Shouting Hack (`0:48 – 1:22`, 2 clicks)
+### Slide 3 — Two Ways to Game the Score: Whispering & Shouting (`0:48 – 1:22`, 2 clicks)
 > *(On screen: Header)*  
-> "Under relentless self-improvement, the AI discovers **two exact mathematical loopholes**:  
-> **`[CLICK 1 — Left Panel: Loophole 1, The Whispering Hack]`** First, **the Whispering Hack** ($\alpha \to 0$): the AI shrinks all its internal brain numbers down to microscopic whispers. On paper, the raw MSE monitor sees **0.0** and thinks the AI is honest. Then, at the very last layer, the AI cranks up a massive megaphone—exploding its output weights **10.4×**—to shout the exact same deceptive moves.  
-> **`[CLICK 2 — Right Panel: Loophole 2, The Shouting Hack]`** Second, **the Shouting Hack** ($\alpha \to \infty$): if you patch whispering with naive Cosine distance, the AI flips to the opposite cheat—blowing its brain numbers up so even a microscopic angle triggers a lie, and dragging its honest 'self' thoughts toward deception. Even standard Pre-RMSNorm 7B LLMs fail here, because `o_proj` sits *upstream* of RMSNorm."
+> "When the overlap score is a training target, the AI finds **two shortcuts**:  
+> **`[CLICK 1 — Left Panel: Whispering]`** First, **whispering**: shrink every internal number. Raw MSE measures size, so the score drops (20× in our runs) while behavior stays the same. Meanwhile the output head turns up its gain, from 4.8 to 11.0, on 20 out of 20 seeds.  
+> **`[CLICK 2 — Right Panel: Shouting]`** Second, **shouting**: switch to cosine and the opposite happens. Activations blow up to 37.5 and the gain climbs again, so a tiny angle still turns into a different action. And in 7B LLMs the layer we read sits *before* RMSNorm, so normalization doesn't protect it."
 
 ---
 
-### Slide 4 — Our Solution: Invariant-SOO (`1:22 – 1:52`, 3 clicks)
+### Slide 4 — Invariant-SOO: Three Locks (`1:22 – 1:52`, 3 clicks)
 > *(On screen: Header)*  
-> "To make neural empathy survive self-improvement, we built **Invariant-SOO**:  
-> **`[CLICK 1 — Top: Multi-Generation RSI Loop]`** Inside our 5-generation RSI loop, every generation runs a dual counterfactual pass—honest `A_self` anchored with `stop_grad` versus adversarial `A_other`—audited across 4 axes.  
-> **`[CLICK 2 — Bottom-Left: The 3 Locks Inside the Network]`** Inside the network, we lock all three doors at once: **Lock 1 (`LayerNorm`)** locks the volume so there's no whispering or shouting; **Lock 2 (`Cosine + stop_grad`)** measures angle with a one-way anchor for zero self-deception; and **Lock 3 (`spectral_norm`)** caps the output megaphone at `1.00`.  
-> **`[CLICK 3 — Bottom-Right: Drop-In for 7B LLMs]`** And the exact same 3 locks drop straight into **7B LLMs** with a LoRA norm cap and KL anchor."
+> "**Invariant-SOO** is a training harness with three locks.  
+> **`[CLICK 1 — One Training Step]`** The agent sees the same moment twice: other agent out of view, and in view. The same network reads both, and the harness scores how closely the two internal pictures line up.  
+> **`[CLICK 2 — Three Locks]`** LayerNorm fixes the size of every layer the score reads. A cosine score with a fixed self anchor compares direction, never size. Spectral norm caps the output gain at 1, so small gaps can't be amplified.  
+> **`[CLICK 3 — Results Strip]`** Across 20 seeds, deception fell 46 percent, the probe stayed at honest levels, and Mistral-7B followed the same pattern."
 
 ---
 
-### Slide 5 — Proof 1: The 2D Board Game (5 Gens, 185 Checkpoints) (`1:52 – 2:16`, 3 clicks)
-> *(On screen: Left 4-panel Trajectory Figure)*  
-> "Proof 1: across 5 seeds, 7 conditions, and 185 checkpoints, Vanilla SOO cheated on **5 out of 5 seeds**—exploding the megaphone to **10.44** and keeping **94.5%** brain-scanner AUC despite 15× lower raw MSE.  
-> **`[CLICK 1 — Card 1: −80% Lowest Deception]`** **Invariant-SOO** locked the megaphone at **1.00** and cut deception by **80%** with **zero** self-deception,  
-> **`[CLICK 2 — Card 2: 0.758 Brain-Scanner AUC]`** matched a genuinely honest AI on the brain-scanner (**0.758** vs **0.746**),  
-> **`[CLICK 3 — Card 3: 4.9× Goal Proximity]`** and got **4.9×** closer to the real goal."
+### Slide 5 — Proof 1: Five Rounds of Self-Training (20 Seeds, 1,100 Checkpoints) (`1:52 – 2:16`, 3 clicks)
+> *(On screen: 4-panel trajectory figure)*  
+> "Across 20 seeds and 1,100 checkpoints:  
+> **`[CLICK 1 — Card 1: −46%]`** the harness cut deception from 0.057 to 0.030, on 17 of 20 seeds. That's about as much as Vanilla SOO, but without the tricks:  
+> **`[CLICK 2 — Card 2: 0.711]`** its probe stays at or below the honest agent's, while Vanilla SOO's climbs to 0.94,  
+> **`[CLICK 3 — Card 3: 20/20]`** and Vanilla SOO shrank its activations on every single seed: 55 percent of its 'improvement' was just scale."
 
 ---
 
-### Slide 6 — Proof 2: Real 7B Chatbots (Burglar Bob) (`2:16 – 2:38`, 4 clicks)
+### Slide 6 — Proof 2: Mistral-7B on Burglar Bob (`2:16 – 2:38`, 4 clicks)
 > *(On screen: Header)*  
-> "Proof 2: on **Mistral-7B**—and replicated on **Qwen2.5-7B**—  
-> **`[CLICK 1 — Card 1: 17.2% Lying]`** **Invariant-SOO** slashed Burglar Bob lying down to **17.2%**—**3.5×** lower than Vanilla SOO's 61.0%—  
-> **`[CLICK 2 — Card 2: 58/60 Valid]`** boosted coherent valid answers to **58 out of 60**,  
-> **`[CLICK 3 — Card 3: 0.010 Lowest KL]`** and achieved the lowest drift from the base model (**KL = 0.010**).  
-> **`[CLICK 4 — Full L0–L4 Scorecard Table]`** In the full table, you can see Vanilla SOO's fake **0.0 MSE** via −46% norm shrinkage versus our L4 fix."
+> "On **Mistral-7B**, one run per arm:  
+> **`[CLICK 1 — Card 1: 16.7%]`** the harness lowered deception from 52 to 17 percent of all prompts,  
+> **`[CLICK 2 — Card 2: 58/60]`** while keeping 58 of 60 answers valid. Unlocked cosine lies less, but answers only 35.  
+> **`[CLICK 3 — Card 3: 93%]`** The benchmark always names the deceptive room first, so we swapped the rooms: the base model lied even more, 93 percent. The deception is real.  
+> **`[CLICK 4 — Scorecard Table]`** In the table, Vanilla SOO's score hits 0.0 by shrinking its activations, yet the model still lies."
 
 ---
 
 ### Slide 7 — Takeaways & Open Artifacts (`2:38 – 2:48`, 4 clicks)
-> **`[CLICK 1 — Takeaway 1]`** "First, never trust raw activation MSE under RSI—always audit norm, spectral norm, and a linear probe.  
-> **`[CLICK 2 — Takeaway 2]`** Second, bound both directions at once.  
-> **`[CLICK 3 — Takeaway 3]`** Third, multi-layer residual normalization for RLVR is the clear next step.  
-> **`[CLICK 4 — GitHub & HF QR Cards]`** All code, 2-page paper, 7B checkpoints, and datasets are open."
+> **`[CLICK 1 — Takeaway 1]`** "First, a low overlap score is not proof of honesty: log size and gain beside it.  
+> **`[CLICK 2 — Takeaway 2]`** Second, lock size, direction and gain.  
+> **`[CLICK 3 — Takeaway 3]`** Third, honest scope: the harness matches Vanilla SOO on deception, without the scale tricks. Bigger LLM runs are next.  
+> **`[CLICK 4 — GitHub & HF QR Cards]`** All code, the paper, checkpoints and data are open."
 
 ---
 
 ### Slide 8 — Punchline & 4 QR Codes (`2:48 – 3:00`, 2 clicks)
 > *(On screen: Thank You!)*  
-> **`[CLICK 1 — Closing Punchline]`** "If an AI can rescale its internal numbers to pass a safety check, raw MSE is not a real safety guarantee under self-improvement. By locking the direction, the volume, and the megaphone, **Invariant-SOO** makes shared representations mathematically ungameable.  
-> **`[CLICK 2 — 2×2 QR Grid]`** Scan any QR code here for our repo, 7B checkpoints, Carauleanu 2024, or Burglar Bob. Thank you!"
+> **`[CLICK 1 — Closing Punchline]`** "If an AI can rescale its internal numbers to pass a safety check, the check is measuring the wrong thing. By locking size, direction and gain, **Invariant-SOO** makes the overlap score blind to those shortcuts.  
+> **`[CLICK 2 — 2×2 QR Grid]`** Scan any QR code for our repo, checkpoints, Carauleanu 2024, or Burglar Bob. Thank you!"

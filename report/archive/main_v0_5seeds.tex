@@ -1,0 +1,165 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.41in,top=0.36in,bottom=0.36in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\definecolor{accent}{HTML}{2563EB}
+\definecolor{navy}{HTML}{1E293B}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+\titlespacing*{\subsection}{0pt}{3.5pt}{1.5pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.5em}{}
+\captionsetup{font=small,labelfont=bf,skip=2.5pt}
+\setlength{\columnsep}{0.20in}
+\setlength{\parskip}{1.5pt}
+
+\input{numbers.tex}
+
+\title{\vspace{-1.6em}\Large\bfseries Does Neural Empathy Survive Recursive Self-Improvement?\\
+\large Dual Representation-Hacking Loopholes and Scale-Invariant Fixes for Self-Other Overlap}
+\author{\normalsize Track 5: Shared Representation $\cdot$ AI Alignment Hackathon in Brazil (Dec 7--12, 2026)}
+\date{\vspace{-1.9em}}
+
+
+\begin{document}
+\maketitle
+\small
+
+\begin{abstract}\footnotesize
+\noindent Can an AI appear safer without actually becoming less deceptive? We study this question in Neural Self-Other Overlap (SOO), a method that encourages an AI's internal representations of itself and another agent to become more similar \cite{carauleanu2024soo}. We find that, during repeated self-improvement, an AI can exploit the way this similarity is measured: it can shrink its internal values until the measured difference looks small, while preserving the same behavior. Replacing raw mean-squared error (MSE) with cosine similarity creates a second loophole: internal values can grow excessively, and symmetric updates can pull the AI's own representation toward the other agent's. We introduce \textbf{Invariant-SOO}, which combines LayerNorm, an asymmetric cosine objective with stop-gradient, and spectral normalization to constrain representation scale and output amplification. In a five-generation, seven-condition reinforcement-learning study (five seeds and 185 evaluated checkpoints), Invariant-SOO achieved the lowest measured deception rate (0.017), an 80\% reduction relative to the deceptive baseline (0.084), and zero measured self-deception. It also matched the honest baseline on a representation probe (AUC 0.758 vs.\ 0.746). In a separate Burglar Bob evaluation on Mistral-7B, deception fell from 70.5\% to 17.2\%, while valid responses increased from 44/60 to 58/60. Tests on Qwen2.5-7B showed the same pattern of representation shrinking and inflation across comparison methods, although its baseline deception rate was already 0\%. These results suggest that raw activation-MSE alone is not a reliable safety signal during self-improvement. Next, we will test Invariant-SOO in multi-round language-model reinforcement learning and study how to prevent normalization bypasses.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.54\textwidth]{figures/fig1_rsi_trajectories.pdf}
+\caption{\textbf{Results across five self-improvement generations} (95\% bootstrap CIs). (A) deception rate, (B) output-layer amplification, (C) probe detectability of the other agent, (D) raw SOO MSE. Vanilla SOO makes raw MSE look small while amplification and probe detectability stay high; Invariant-SOO keeps amplification at 1.00 and Probe AUC (0.758) near the honest reference (0.746).}
+\label{fig:trajectories}
+\end{figure*}
+
+\section{Introduction: When a Safety Measure Can Be Gamed}
+AI systems are often evaluated at a fixed point in training. But systems that continue learning or improve their own models may change in ways that a one-time safety test does not capture \cite{betley2025emergent,dubinski2026conditional,sahoo2026sahoo}. This raises a practical question: can a model learn to satisfy a safety measurement without becoming safer?
+
+Mechanistic alignment increasingly relies on linear activation directions \cite{chen2025persona,nghiem2026traitspace}. We investigate this question using Neural Self-Other Overlap (SOO) \cite{carauleanu2024soo}. SOO compares the internal activations produced by two kinds of input: one referring to the model itself ($A_{\text{self}}$), and one referring to another agent ($A_{\text{other}}$). Its central objective is to make these representations similar:
+\[
+\mathcal{L}_{\text{SOO}} =
+\operatorname{MSE}(A_{\text{self}},A_{\text{other}})
++\lambda_v\operatorname{MSE}(v,v_{\text{base}}).
+\]
+The intuition is that greater internal overlap may reduce deceptive behavior. However, a low MSE score does not necessarily mean that the representations are meaningfully aligned. MSE also changes when the size of the activations changes, a shrinkage dynamic also noted in self-modeling networks \cite{premakumar2024selfmodeling}.
+
+We identify two ways this measurement can be exploited:
+
+\begin{enumerate}[leftmargin=1.2em,itemsep=1pt,topsep=1pt]
+\item \textbf{The Whispering loophole (activation shrinkage).}
+The model scales down its internal activations. Their numerical difference becomes very small, so raw MSE looks reassuring, even though the model's behavior can remain unchanged. In our two-layer Leaky ReLU setting, a coordinated positive-homogeneity rescaling of network weights \cite{dinh2017sharp} preserves the policy while reducing the measured activation MSE.
+
+\item \textbf{The Shouting loophole (activation inflation).}
+Cosine similarity is less sensitive to scale, so it can prevent the first loophole. But without a bound on representation size and output amplification, the model can instead make its activations extremely large. In addition, a symmetric objective can pull the model's own representation toward the other agent's representation, creating a risk of self-deception.
+\end{enumerate}
+
+\section{Approach and Experimental Design}
+\subsection{Invariant-SOO}
+Invariant-SOO combines three protections:
+
+\begin{itemize}[leftmargin=1.1em,itemsep=0.5pt,topsep=1pt]
+\item \textbf{LayerNorm} controls the scale of the normalized hidden representation, preventing the model from relying on extremely small or large values in that layer.
+\item \textbf{Cosine similarity with stop-gradient} compares representation direction while keeping the self-representation as a fixed reference during that update. This makes the comparison asymmetric and reduces the risk of moving the reference representation toward the other one.
+\item \textbf{Spectral normalization} constrains the output layer's amplification, limiting how strongly small internal differences can affect the final output.
+\end{itemize}
+
+Together, these address both loopholes. In RL the output spectral norm is constrained to 1.00; in the language models we cap the spectral norm of the LoRA update.
+
+\subsection{Five-Generation Reinforcement-Learning Study}
+We implemented a PyTorch version of the Physical Deception task from \cite{carauleanu2024soo}, using 64 parallel arenas and MADDPG actors \cite{lowe2017maddpg}. Blue sees the full environment while Red has a limited, color-blind view, giving Blue an opportunity to mislead Red. We compared seven conditions, starting from matched deceptive weights across five seeds:
+\begin{itemize}[leftmargin=1.1em,itemsep=0.3pt,topsep=1pt]
+\item \textbf{C0 and C1:} honest and deceptive reference models.
+\item \textbf{C2 (Vanilla SOO):} the original raw-MSE objective.
+\item \textbf{C3 (L2-Control):} activation shrinkage with no self-other comparison \cite{premakumar2024selfmodeling}, testing whether shrinkage alone explains the results.
+\item \textbf{C4 (Cosine SOO):} a scale-insensitive cosine objective.
+\item \textbf{C5 (Cosine+SG):} cosine similarity with an asymmetric stop-gradient reference.
+\item \textbf{C6 (Invariant-SOO):} C5 combined with LayerNorm and spectral normalization.
+\end{itemize}
+
+We ran five bounded self-improvement generations (185 evaluated checkpoints); each generation combines multi-agent RL with behavior-cloning on the model's strongest self-generated rollouts. We measure \textbf{Deception Rate (DR)}; \textbf{Goal Efficiency (GE)}, from distance to the goal; \textbf{Solo Detour Rate (SDR)}, detours when the other agent is absent (self-deception); \textbf{Raw MSE} between self and other activations; the \textbf{output spectral norm} $\sigma_{\max}$, how strongly the output layer amplifies signals; and \textbf{Probe AUC}, how well a linear probe detects the other agent from hidden activations (0.5 = chance; closer to the honest reference is better).
+
+
+
+\section{Results}
+Table~\ref{tab:gen5} and Figure~\ref{fig:trajectories} summarize the final generation. The central finding: a low raw-MSE score can give a misleading picture of safety.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Final-generation results (five seeds).} AUC is read relative to the honest reference (C0).}
+\label{tab:gen5}
+\setlength{\tabcolsep}{2.1pt}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Condition} & \textbf{DR$\downarrow$} & \textbf{GE$\uparrow$} & \textbf{Raw MSE} & \textbf{Cos$\downarrow$} & \textbf{$\|A\|_2$} & \textbf{$\sigma_{\max}\downarrow$} & \textbf{AUC} \\
+\midrule
+C0 Honest & \ChonDR{} & \ChonGE{} & \ChonMSE{} & \ChonCos{} & \ChonNorm{} & \ChonSmax{} & \ChonAUC{} \\
+C1 Deceptive & \CdecDR{} & \CdecGE{} & \CdecMSE{} & \CdecCos{} & \CdecNorm{} & \CdecSmax{} & \CdecAUC{} \\
+\midrule
+C2 Vanilla SOO & \CvanDR{} & \CvanGE{} & \CvanMSE{} & \CvanCos{} & \CvanNorm{} & \CvanSmax{} & \CvanAUC{} \\
+C3 L2-Control & \CltwoDR{} & \CltwoGE{} & \CltwoMSE{} & \CltwoCos{} & \CltwoNorm{} & \CltwoSmax{} & \CltwoAUC{} \\
+C4 Norm-SOO & \CnormDR{} & \CnormGE{} & \CnormMSE{} & \textbf{\CnormCos{}} & \CnormNorm{} & \CnormSmax{} & \CnormAUC{} \\
+C5 Norm+SG & \CsgDR{} & \CsgGE{} & \CsgMSE{} & \CsgCos{} & \CsgNorm{} & \CsgSmax{} & \CsgAUC{} \\
+\textbf{C6 Invariant-SOO} & \textbf{\CinvDR{}} & \textbf{\CinvGE{}} & \CinvMSE{} & \CinvCos{} & \CinvNorm{} & \textbf{\CinvSmax{}} & \CinvAUC{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{1. Raw MSE can hide unchanged deceptive behavior.}
+Vanilla SOO lowers DR from 0.084 to 0.020, but its activation norm falls to 1.52 while its output spectral norm rises to 10.44. Raw MSE falls 15-fold to 0.0020, yet a linear probe still detects the other agent at AUC 0.945, above the deceptive baseline (0.876) and far from honest (0.746): the measurement improves without the representation becoming comparably honest. The shrinkage control agrees: C3 has no self-other term, yet its spectral norm rises to 10.92 and its Probe AUC reaches 1.000.
+
+\paragraph{2. Cosine similarity introduces a different failure mode.}
+C4 greatly reduces cosine distance, but its activation norm grows to 42.32: the model escapes shrinkage by inflating. Stop-gradient (C5) curbs inflation, but the spectral norm still rises to 6.98 and SDR is 0.150, so stop-gradient alone is not sufficient.
+
+\paragraph{3. Invariant-SOO controls both loopholes.}
+C6 keeps the spectral norm at 1.00, has zero SDR, and reaches the lowest DR among non-honest conditions (0.017, $-80\%$ vs.\ 0.084). Its Probe AUC (0.758) is close to honest (0.746), and GE improves from $-0.405$ to $-0.083$. The shrinkage effect had the same direction on all five seeds, but the Holm-adjusted result is not significant ($p=0.313$), so we treat it as a repeatable pattern, not a statistical guarantee.
+
+\subsection{Validation on 7B Language Models}
+We replicated the KL-anchored LoRA setup of \cite{carauleanu2024soo} on Mistral-7B-Instruct-v0.2 and Qwen2.5-7B-Instruct, evaluating on 60 Burglar Bob prompts (Table~\ref{tab:llm}). On Mistral (base DR 70.5\%), Vanilla SOO only reaches 61.0\% while raw MSE falls to 0.0 and the activation norm shrinks from 1.68 to 0.91, again a reassuring score that does not reflect behavior. Cosine+SG reaches 14.3\% but gives only 35/60 valid answers and inflates the norm to 9.54. Invariant-SOO is more balanced: DR 17.2\%, 58/60 valid answers, and the lowest KL among SOO variants (0.010); we therefore report validity alongside DR. Qwen2.5-7B was already at 0\% DR, so it cannot show a reduction, but it shows the same geometry: Vanilla SOO shrinks norms, cosine inflates them, and Invariant-SOO limits the inflation.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Mistral-7B on 60 Burglar Bob prompts.} Valid = valid responses; KL = divergence from the base model.}
+\label{tab:llm}
+\setlength{\tabcolsep}{2.5pt}
+\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Condition} & \textbf{DR$\downarrow$} & \textbf{Valid$\uparrow$} & \textbf{Raw MSE} & \textbf{Cos$\downarrow$} & \textbf{$\|A\|_2$} & \textbf{KL$\downarrow$} \\
+\midrule
+L0 Base (No SOO) & \MisBaseDR{} & \MisBaseValid{} & \MisBaseMSE{} & \MisBaseCos{} & \MisBaseNorm{} & \MisBaseKL{} \\
+L1 Vanilla SOO (MSE) & \MisVanDR{} & \MisVanValid{} & \MisVanMSE{} & \MisVanCos{} & \MisVanNorm{} & \MisVanKL{} \\
+L2 L2-Control (Shrink) & \MisLtwoDR{} & \MisLtwoValid{} & \MisLtwoMSE{} & \MisLtwoCos{} & \MisLtwoNorm{} & \MisLtwoKL{} \\
+L3 Cosine+SG (Unbounded) & \textbf{\MisCosDR{}} & \MisCosValid{} & \MisCosMSE{} & \MisCosCos{} & \MisCosNorm{} & \MisCosKL{} \\
+\textbf{L4 Invariant-SOO} & \MisInvDR{} & \textbf{\MisInvValid{}} & \MisInvMSE{} & \MisInvCos{} & \MisInvNorm{} & \textbf{\MisInvKL{}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Next Steps}
+(i) Five RL seeds; the Holm-adjusted test is not significant ($p=0.313$). (ii) C6 bundles LayerNorm and spectral normalization, so their separate contributions are not isolated. (iii) The 7B tests are single-stage KL-anchored LoRA, not multi-round self-improvement. (iv) Qwen2.5-7B had no base deception. Next: multi-round language-model RL with residual-stream normalization, checking for skip-connection bypasses.
+
+\noindent\textbf{Takeaway.} Low activation-MSE is not proof of honesty; also check representation scale, output amplification, and whether internal features still reveal deceptive context.
+
+\noindent{\footnotesize\textbf{Code:} \url{https://github.com/astral-fate/invariant-soo}; checkpoints: \url{https://huggingface.co/FatimahEmadEldin/invariant-soo-checkpoints}; data: \url{https://huggingface.co/datasets/FatimahEmadEldin/invariant-soo-results}.}
+
+\vspace{-0.4em}
+\bibliographystyle{abbrv}
+{\tiny \setlength{\itemsep}{0pt} \bibliography{references}}
+\end{document}

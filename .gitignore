@@ -32,3 +32,24 @@ report/page_*.png
 # OS & Cache
 .DS_Store
 Thumbs.db
+
+# Local working copies, recordings, scratch (not part of the repo)
+Invariant_SOO overlsaf/
+Invariant_SOO overlsaf.zip
+Screen Recording*.mp4
+agencyhackathon.com-*.pdf
+report/Invariant-SOO.pdf
+report/*references .tex
+slides/~$*
+slides/_slices/
+slides/_backup_*/
+slides/*.mp4
+results_colab/
+colab/*.tar.gz
+report/*.aux
+report/*.log
+report/*.out
+report/*.blg
+report/*.bbl
+report/*.fls
+report/*.fdb_latexmk

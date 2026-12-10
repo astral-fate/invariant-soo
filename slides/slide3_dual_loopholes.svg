@@ -72,7 +72,7 @@
 <text x="596" y="210" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">W_out</text>
 <text x="596" y="232" font-size="12" font-weight="700" fill="#FEF08A" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Megaphone!</text>
 <text x="596" y="266" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, monospace">α⁻²W_out</text>
-<text x="596" y="294" font-size="13" font-weight="700" fill="#FEF08A" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max 10.4×</text>
+<text x="596" y="294" font-size="13" font-weight="700" fill="#FEF08A" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max 11.0</text>
 <line x1="648" y1="256" x2="674" y2="256" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-slate)"/>
 <rect x="678" y="206" width="74" height="100" rx="10" fill="#0F172A" stroke="none" stroke-width="1.5"/>
 <text x="715" y="240" font-size="17" font-weight="700" fill="#F87171" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">π(x)</text>
@@ -85,21 +85,21 @@
 <rect x="128" y="400" width="38" height="38" rx="19" fill="#10B981" stroke="none" stroke-width="1.5"/>
 <text x="147" y="426" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">?</text>
 <text x="182" y="412" font-size="15" font-weight="700" fill="#065F46" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Raw MSE Monitor Fooled!  (MSE shrinks by α⁴ → 0)</text>
-<text x="182" y="438" font-size="13" font-weight="400" fill="#047857" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">RL MSE = 0.0020 (15× drop) · Mistral-7B MSE = 0.0 → thinks agent is honest!</text>
+<text x="182" y="438" font-size="13" font-weight="400" fill="#047857" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">RL MSE = 0.0027 (20× drop) · Mistral-7B MSE = 0.0 → thinks agent is honest!</text>
 <rect x="38" y="486" width="728" height="76" rx="10" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
 <text x="402" y="516" font-size="15" font-weight="700" fill="#7F1D1D" text-anchor="middle" font-family="Consolas, monospace">(W₁, b₁, W₂, b₂, W_out)  ↦  (αW₁, αb₁, αW₂, α²b₂, α⁻²W_out)</text>
 <text x="402" y="545" font-size="13" font-weight="600" fill="#991B1B" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">Positive homogeneity (Dinh et al., 2017): policy π(x) is 100% invariant while raw MSE → 0.</text>
 <rect x="38" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
 <text x="54" y="608" font-size="12" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">||A||₂ NORM COLLAPSE</text>
-<text x="54" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">1.52</text>
-<text x="54" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">−59% vs Deceptive (3.74)</text>
+<text x="54" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">1.62</text>
+<text x="54" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">−54% vs Deceptive (3.56)</text>
 <rect x="286" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
 <text x="302" y="608" font-size="12" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">OUTPUT AMPLIFICATION</text>
-<text x="302" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">10.44</text>
-<text x="302" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max(W_out) explodes 2.4×</text>
+<text x="302" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">10.99</text>
+<text x="302" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">σ_max(W_out) grows 2.3×</text>
 <rect x="534" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
 <text x="550" y="608" font-size="12" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">HIDDEN PROBE AUC</text>
-<text x="550" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">94.5%</text>
+<text x="550" y="660" font-size="34" font-weight="700" fill="#DC2626" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">94.2%</text>
 <text x="550" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Deception still linearly decodable</text>
 <rect x="814" y="14" width="768" height="722" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
 <path d="M830,14 H1566 A16,16 0 0 1 1582,30 V72 H814 V30 A16,16 0 0 1 830,14 Z" fill="#D97706"/>
@@ -125,9 +125,9 @@
 <text x="1230" y="214" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Saturates downstream logits while</text>
 <text x="1230" y="232" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">keeping cosine distance near zero.</text>
 <rect x="1214" y="254" width="330" height="80" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
-<text x="1230" y="278" font-size="14" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Symmetric Gradient → Self-Deception</text>
-<text x="1230" y="302" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Pulls honest A_self toward deceptive</text>
-<text x="1230" y="320" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">A_other, corrupting solo honesty.</text>
+<text x="1230" y="278" font-size="14" font-weight="700" fill="#991B1B" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Output Gain Climbs Too</text>
+<text x="1230" y="302" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">Unlocked cosine: σ_max 6.25 vs 4.80 at start,</text>
+<text x="1230" y="320" font-size="13" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">so small gaps become large action changes.</text>
 <rect x="834" y="366" width="728" height="196" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
 <text x="852" y="394" font-size="13" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">2. Why Standard Pre-RMSNorm LLMs (Mistral-7B, Qwen2.5-7B) Fail Too:</text>
 <rect x="850" y="414" width="114" height="74" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
@@ -153,8 +153,8 @@
 <text x="1198" y="530" font-size="13" font-weight="700" fill="#92400E" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">o_proj sits UPSTREAM of post_attention_layernorm → Pre-RMSNorm does NOT stop α→0 or α→∞!</text>
 <rect x="834" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
 <text x="850" y="608" font-size="12" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">RL NORM-SOO ||A||₂</text>
-<text x="850" y="660" font-size="34" font-weight="700" fill="#D97706" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">42.3</text>
-<text x="850" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">11.3× norm blowup (C4)</text>
+<text x="850" y="660" font-size="34" font-weight="700" fill="#D97706" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">37.5</text>
+<text x="850" y="694" font-size="12" font-weight="400" fill="#475569" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">10.5× norm blowup (C4)</text>
 <rect x="1082" y="580" width="232" height="134" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
 <text x="1098" y="608" font-size="12" font-weight="700" fill="#92400E" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">MISTRAL-7B L3 ||A||₂</text>
 <text x="1098" y="660" font-size="34" font-weight="700" fill="#D97706" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif">9.54</text>

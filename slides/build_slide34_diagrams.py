@@ -14,11 +14,13 @@ OUT_DIR = REPO / "slides"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Load verified results directly from files
-MACROS = json.loads((REPO / "results/e1_rl_rsi/macros.json").read_text(encoding="utf-8"))
+E4 = json.loads((REPO / "results/e4_rl_20seeds/stats_summary.json").read_text(encoding="utf-8"))  # 20 seeds, final round
 MODAL7B = json.loads((REPO / "results/e3_llm_7b_modal/exp2_modal_7b_results.json").read_text(encoding="utf-8"))
 
-S = MACROS["summary"]
-G = str(MACROS["max_gen"])
+G = "final"
+S = {c: {G: {m: {"mean": v["mean"]} for m, v in ms.items()}} for c, ms in E4["conditions"].items()}
+T4 = {t["question"]: t for t in E4["tests"]}
+N_SEEDS = E4["n_seeds"]
 MIS = MODAL7B["mistral7b"]["results"]
 QWN = MODAL7B["qwen25_7b"]["results"]
 
@@ -42,7 +44,14 @@ mis_l4_dr   = MIS["L4_inv_soo"]["deception_rate"] * 100
 mis_l4_valid = MIS["L4_inv_soo"]["deceptive_n"] + MIS["L4_inv_soo"]["honest_n"]
 qwn_l3_norm = QWN["L3_cosine_sg"]["act_norm_self"]
 
-assert c2_smax > 10.0 and c4_norm > 40.0 and mis_l4_dr < 20.0, "Unexpected metric drift!"
+c1_smax = S["C1_deceptive"][G]["w_out_spectral_norm"]["mean"]
+c4_smax = S["C4_norm_soo"][G]["w_out_spectral_norm"]["mean"]
+van_mse_x = 1.0 / E4["mse_decomposition"]["C2_vanilla_soo"]["total_ratio"]      # geometric mean, as in the paper
+shrink_pct = 100 * (1 - c2_norm / c1_norm)
+gain_x = c2_smax / c1_smax
+c4_x = c4_norm / c1_norm
+gain_seeds = T4["Vanilla SOO inflates output gain"]["same_sign_seeds"]
+assert N_SEEDS == 20 and c2_smax > 10.0 and c4_norm > 30.0 and mis_l4_dr < 20.0, "Unexpected metric drift!"
 
 
 def add_defs(s: Svg):
@@ -144,7 +153,7 @@ def build_slide3():
     s.add(txt(596, 210, "W_out", size=15, weight=700, fill="#FFFFFF", anchor="middle"))
     s.add(txt(596, 232, "Megaphone!", size=12, weight=700, fill="#FEF08A", anchor="middle"))
     s.add(txt(596, 266, "α⁻²W_out", size=14, weight=700, fill="#FFFFFF", anchor="middle", family="Consolas, monospace"))
-    s.add(txt(596, 294, f"σ_max {c2_smax:.1f}×", size=13, weight=700, fill="#FEF08A", anchor="middle"))
+    s.add(txt(596, 294, f"σ_max {c2_smax:.1f}", size=13, weight=700, fill="#FEF08A", anchor="middle"))
 
     # Arrow -> Deceptive Action
     s.add('<line x1="648" y1="256" x2="674" y2="256" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-slate)"/>')
@@ -163,7 +172,7 @@ def build_slide3():
     s.add(rrect(128, 400, 38, 38, "#10B981", rx=19))
     s.add(txt(147, 426, "?", size=22, weight=700, fill="#FFFFFF", anchor="middle"))
     s.add(txt(182, 412, "Raw MSE Monitor Fooled!  (MSE shrinks by α⁴ → 0)", size=15, weight=700, fill="#065F46"))
-    s.add(txt(182, 438, f"RL MSE = {c2_mse:.4f} (15× drop) · Mistral-7B MSE = {mis_l1_mse:.1f} → thinks agent is honest!", size=13, weight=400, fill="#047857"))
+    s.add(txt(182, 438, f"RL MSE = {c2_mse:.4f} ({van_mse_x:.0f}× drop) · Mistral-7B MSE = {mis_l1_mse:.1f} → thinks agent is honest!", size=13, weight=400, fill="#047857"))
 
     # Exact Symmetry Formula Banner
     s.add(rrect(38, 486, 728, 76, "#FEE2E2", "#FCA5A5", sw=1.2, rx=10))
@@ -174,8 +183,8 @@ def build_slide3():
 
     # Bottom 3 Evidence Cards (Left)
     l_cards = [
-        ("||A||₂ NORM COLLAPSE", f"{c2_norm:.2f}", f"−59% vs Deceptive ({c1_norm:.2f})"),
-        ("OUTPUT AMPLIFICATION", f"{c2_smax:.2f}", "σ_max(W_out) explodes 2.4×"),
+        ("||A||₂ NORM COLLAPSE", f"{c2_norm:.2f}", f"−{shrink_pct:.0f}% vs Deceptive ({c1_norm:.2f})"),
+        ("OUTPUT AMPLIFICATION", f"{c2_smax:.2f}", f"σ_max(W_out) grows {gain_x:.1f}×"),
         ("HIDDEN PROBE AUC", f"{c2_auc:.1f}%", "Deception still linearly decodable"),
     ]
     for i, (lbl, val, sub) in enumerate(l_cards):
@@ -227,9 +236,9 @@ def build_slide3():
     s.add(txt(1230, 232, "keeping cosine distance near zero.", size=13, weight=400, fill="#475569"))
 
     s.add(rrect(1214, 254, 330, 80, "#FEF2F2", "#FCA5A5", sw=1.3, rx=10))
-    s.add(txt(1230, 278, "Symmetric Gradient → Self-Deception", size=14, weight=700, fill="#991B1B"))
-    s.add(txt(1230, 302, "Pulls honest A_self toward deceptive", size=13, weight=400, fill="#475569"))
-    s.add(txt(1230, 320, "A_other, corrupting solo honesty.", size=13, weight=400, fill="#475569"))
+    s.add(txt(1230, 278, "Output Gain Climbs Too", size=14, weight=700, fill="#991B1B"))
+    s.add(txt(1230, 302, f"Unlocked cosine: σ_max {c4_smax:.2f} vs {c1_smax:.2f} at start,", size=13, weight=400, fill="#475569"))
+    s.add(txt(1230, 320, "so small gaps become large action changes.", size=13, weight=400, fill="#475569"))
 
     # Bottom Visual: Pre-RMSNorm Transformer Layer Stack
     s.add(rrect(834, 366, 728, 196, "#FFFFFF", "#FDE68A", sw=1.5, rx=12))
@@ -260,7 +269,7 @@ def build_slide3():
 
     # Bottom 3 Evidence Cards (Right)
     r_cards = [
-        ("RL NORM-SOO ||A||₂", f"{c4_norm:.1f}", "11.3× norm blowup (C4)"),
+        ("RL NORM-SOO ||A||₂", f"{c4_norm:.1f}", f"{c4_x:.1f}× norm blowup (C4)"),
         ("MISTRAL-7B L3 ||A||₂", f"{mis_l3_norm:.2f}", f"5.7× spike · only {mis_l3_valid}/60 valid"),
         ("QWEN2.5-7B L3 ||A||₂", f"{qwn_l3_norm:.1f}", "1.6× spike · KL worsens"),
     ]
@@ -572,8 +581,8 @@ def build_slide2():
 
     # 3 Loud Failure Chips inside Twist Box
     chips = [
-        (f"{c2_smax:.1f}×", "Megaphone Explosion", "σ_max(W_out) on 5/5 seeds", "#F87171"),
-        (f"{c2_auc:.1f}%", "Brain-Scanner Caught It", "Still tracks Red despite 15× ↓ MSE", "#FBBF24"),
+        (f"{gain_x:.1f}×", "Megaphone Gain", f"σ_max {c1_smax:.1f} → {c2_smax:.1f}, {gain_seeds}/{N_SEEDS} seeds", "#F87171"),
+        (f"{c2_auc:.1f}%", "Brain-Scanner Caught It", f"Still tracks Red despite {van_mse_x:.0f}× ↓ MSE", "#FBBF24"),
         ("61.0%", "Mistral-7B Still Lying", "Fake 0.0 MSE via −46% shrinkage", "#F87171"),
     ]
     for i, (num, lbl, sub, col) in enumerate(chips):
@@ -591,4 +600,4 @@ def build_slide2():
 if __name__ == "__main__":
     build_slide2()
     build_slide3()
-    build_slide4()
+    # build_slide4() retired: slide 4 is now slides/build_slide4_harness.py (old image in slides/archive/)

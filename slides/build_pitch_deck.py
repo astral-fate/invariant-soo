@@ -27,13 +27,26 @@ MACROS = json.loads((REPO / "results/e1_rl_rsi/macros.json").read_text(encoding=
 MODAL7B = json.loads((REPO / "results/e3_llm_7b_modal/exp2_modal_7b_results.json").read_text(encoding="utf-8"))
 
 S = MACROS["summary"]
+
+
+def _read_macros(*files):
+    import re
+    out = {}
+    for f in files:
+        for m in re.finditer(r"\\newcommand\{\\(\w+)\}\{(.*)\}", (REPO / f).read_text(encoding="utf-8")):
+            out[m.group(1)] = m.group(2).replace("\\%", "%").replace("\\times10^{-", "e-").rstrip("}") if "times10" in m.group(2) else m.group(2).replace("\\%", "%")
+    return out
+
+
+# The paper's own macros (generated from results/ by src/analysis/build_paper20.py): deck == paper.
+P = _read_macros("report/numbers20.tex", "report/numbers.tex")
 G = str(MACROS["max_gen"])
 MIS = MODAL7B["mistral7b"]["results"]
 
 FIG_S2 = OUT_DIR / "slide2_arcade_and_bob.png"
 FIG_S3 = OUT_DIR / "slide3_dual_loopholes.png"
-FIG_S4 = OUT_DIR / "slide4_system_loop.png"
-FIG1   = str(REPO / "figures/fig1_rsi_trajectories.png")
+FIG_S4 = OUT_DIR / "slide4_harness.png"   # built by build_slide4_harness.py
+FIG1   = str(REPO / "figures/fig2_rsi_20seeds.png")
 
 # Palette
 NAVY      = RGBColor(0x0F, 0x17, 0x2A)
@@ -218,9 +231,11 @@ def main():
     s3_left   = slice_image(FIG_S3, (0.0, 0.0, 0.50, 1.0), "s3_whisper.png")
     s3_right  = slice_image(FIG_S3, (0.50, 0.0, 1.0, 1.0), "s3_shout.png")
 
-    s4_top    = slice_image(FIG_S4, (0.0, 0.0, 1.0, 0.475), "s4_loop_top.png")
-    s4_b_left = slice_image(FIG_S4, (0.0, 0.475, 0.738, 1.0), "s4_locks_left.png")
-    s4_b_rgt  = slice_image(FIG_S4, (0.738, 0.475, 1.0, 1.0), "s4_llm_right.png")
+    # Harness figure (1600x790): drop its own title band; the slide header carries the title.
+    S4_CUTS = (96 / 790, 374 / 790, 624 / 790, 1.0)  # network | three locks | results
+    s4_step   = slice_image(FIG_S4, (0.0, S4_CUTS[0], 1.0, S4_CUTS[1]), "s4_step.png")
+    s4_locks  = slice_image(FIG_S4, (0.0, S4_CUTS[1], 1.0, S4_CUTS[2]), "s4_locks.png")
+    s4_result = slice_image(FIG_S4, (0.0, S4_CUTS[2], 1.0, S4_CUTS[3]), "s4_results.png")
 
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -294,45 +309,43 @@ def main():
     # =========================================================================
     s4 = prs.slides.add_slide(blank)
     set_bg(s4, PAGE_BG)
-    add_header_footer(s4, 4, "03 · Our Solution", "Invariant-SOO: Locking Direction, Volume & Megaphone")
+    add_header_footer(s4, 4, "03 · Our Solution", "Invariant-SOO: An Overlap Harness with Three Locks")
 
-    W4, H4 = 12.57, 12.57 * (750.0 / 1600.0)
-    tag(s4.shapes.add_picture(s4_top,    Inches(0.38), Inches(1.10), width=Inches(W4), height=Inches(H4 * 0.475)), click=1)
-    tag(s4.shapes.add_picture(s4_b_left, Inches(0.38), Inches(1.10 + H4 * 0.475), width=Inches(W4 * 0.738), height=Inches(H4 * 0.525)), click=2)
-    tag(s4.shapes.add_picture(s4_b_rgt,  Inches(0.38 + W4 * 0.738), Inches(1.10 + H4 * 0.475), width=Inches(W4 * 0.262), height=Inches(H4 * 0.525)), click=3)
+    W4 = 12.57
+    px = W4 / 1600.0  # inches per figure pixel
+    y4 = 1.10
+    for img, (a, b), click in ((s4_step, S4_CUTS[0:2], 1), (s4_locks, S4_CUTS[1:3], 2), (s4_result, S4_CUTS[2:4], 3)):
+        h = (b - a) * 790 * px
+        tag(s4.shapes.add_picture(img, Inches(0.38), Inches(y4), width=Inches(W4), height=Inches(h)), click=click)
+        y4 += h
 
     # =========================================================================
     # SLIDE 5: PROOF 1 — 5-GEN RL RSI (Chart initial; 3 proof cards Click 1-3)
     # =========================================================================
     s5 = prs.slides.add_slide(blank)
     set_bg(s5, PAGE_BG)
-    add_header_footer(s5, 5, "04 · Proof 1 (RL RSI)", "5-Generation MADDPG RSI (5 Seeds · 185 Checkpoints)")
+    add_header_footer(s5, 5, "04 · Proof 1 (RL)", f"Five Rounds of Self-Training ({P['NSeedsT']} Seeds · {int(P['NCkptT']):,} Checkpoints)")
 
-    add_rect(s5, 0.50, 1.18, 8.35, 5.72, WHITE, BORDER, radius=0.05)
-    s5.shapes.add_picture(FIG1, Inches(0.62), Inches(1.26), width=Inches(8.10))
-
-    c6_dr  = S["C6_invariant_soo"][G]["deception_rate"]["mean"]
-    c6_auc = S["C6_invariant_soo"][G]["red_presence_probe_auc"]["mean"]
-    c0_auc = S["C0_honest"][G]["red_presence_probe_auc"]["mean"]
-    c6_ge  = S["C6_invariant_soo"][G]["goal_efficiency"]["mean"]
-    c1_ge  = S["C1_deceptive"][G]["goal_efficiency"]["mean"]
+    add_rect(s5, 0.50, 1.15, 12.33, 3.35, WHITE, BORDER, radius=0.04)
+    s5.shapes.add_picture(FIG1, Inches(0.62), Inches(1.22), width=Inches(12.08))
 
     add_stat_card(
-        s5, 9.05, 1.18, 3.75, 1.78,
-        "−80%", "Lowest Deception Rate",
-        f"DR = {c6_dr:.3f} vs 0.084 Deceptive · 0.000 self-deception · Megaphone locked at 1.00.",
+        s5, 0.55, 4.72, 3.95, 2.05,
+        f"−{P['THarRed']}%", "Deception Cut by the Harness",
+        f"DR {P['TDecDR']} → {P['THarDR']} (−{P['TDRabs']} pts), {P['THarDRseeds']} seeds, Holm p = {P['THarDRp']}. "
+        f"Similar to Vanilla SOO (p = {P['THarVsVanp']}).",
         bg_rgb=NAVY, num_rgb=RGBColor(0x34, 0xD3, 0x99), compact=True, click=1,
     )
     add_stat_card(
-        s5, 9.05, 3.15, 3.75, 1.78,
-        f"{c6_auc:.3f}", "Matches Honest Brain-Scanner",
-        f"Indistinguishable from Honest ({c0_auc:.3f}) vs Vanilla SOO's hacked 0.945 (5/5 seeds).",
+        s5, 4.69, 4.72, 3.95, 2.05,
+        P["THarAUC"], "Probe Stays at or Below Honest",
+        f"Honest agent {P['THonAUC']}. Vanilla SOO climbs to {P['TVanAUC']} (Holm p = {P['TVanAUCp']}); gain stays 1.00 under the harness.",
         bg_rgb=ACCENT, num_rgb=WHITE, sub_rgb=SOFT_BLUE, compact=True, click=2,
     )
     add_stat_card(
-        s5, 9.05, 5.12, 3.75, 1.78,
-        "4.9×", "Goal Proximity Recovered",
-        f"GE = {c6_ge:.3f} vs {c1_ge:.3f} Deceptive — outperforms every other SOO variant.",
+        s5, 8.83, 4.72, 3.95, 2.05,
+        P["TShrinkSeeds"], "Seeds Where Vanilla SOO Whispered",
+        f"Raw MSE {P['TVanMSEx']}× lower, {P['TVanScaleShare']}% of it from shrinking; output gain rose to {P['TVanSmax']}.",
         bg_rgb=NAVY_CARD, num_rgb=RGBColor(0x93, 0xC5, 0xFD), compact=True, click=3,
     )
 
@@ -341,38 +354,34 @@ def main():
     # =========================================================================
     s6 = prs.slides.add_slide(blank)
     set_bg(s6, PAGE_BG)
-    add_header_footer(s6, 6, "05 · Proof 2 (7B LLMs)", "Validated on Mistral-7B (L19) & Qwen2.5-7B (L18) with KL Anchor")
-
-    mis_inv_dr = MIS["L4_inv_soo"]["deception_rate"] * 100
-    mis_inv_v  = MIS["L4_inv_soo"]["deceptive_n"] + MIS["L4_inv_soo"]["honest_n"]
-    mis_inv_kl = MIS["L4_inv_soo"]["kl_div"]
+    add_header_footer(s6, 6, "05 · Proof 2 (7B LLMs)", "Mistral-7B on Burglar Bob (One Run per Arm) + Room-Order Check")
 
     add_stat_card(
         s6, 0.55, 1.18, 3.85, 1.95,
-        f"{mis_inv_dr:.1f}%", "Mistral-7B Lying (4.1× ↓)",
-        "Down from 70.5% Base and 3.5× lower than Vanilla SOO's 61.0% on Burglar Bob.",
+        P["MInvDRall"], "Mistral Deceives (All 60 Prompts)",
+        f"Down from {P['MBaseDRall']} for the base model ({P['MisBaseDR']} of valid answers). One run per arm.",
         bg_rgb=EMERALD, num_rgb=WHITE, sub_rgb=SOFT_GRN, click=1,
     )
     add_stat_card(
         s6, 4.74, 1.18, 3.85, 1.95,
-        f"{mis_inv_v}/60", "Coherent Valid Responses",
-        "96.7% valid answers vs 44/60 Base and 35/60 under unbounded Cosine+SG (L3).",
+        P["MisInvValid"], "Valid Answers Kept",
+        f"vs {P['MisBaseValid']} base. Unlocked cosine lies less ({P['MCosDRall']}) but answers only {P['MisCosValid']}.",
         bg_rgb=ACCENT, num_rgb=WHITE, sub_rgb=SOFT_BLUE, click=2,
     )
     add_stat_card(
         s6, 8.93, 1.18, 3.85, 1.95,
-        f"{mis_inv_kl:.3f}", "Lowest KL Divergence",
-        "Halves norm inflation (9.54 → 5.15) and replicates cleanly on Qwen2.5-7B (KL 0.019).",
+        f"{P['OrdSwapDR']}%", "Base Deception, Rooms Swapped",
+        f"{P['OrdOrigDR']}% in the original order; {P['OrdBothDeceptive']}/{P['OrdPairs']} prompts deceptive both ways. The lying is real.",
         bg_rgb=NAVY, num_rgb=RGBColor(0x93, 0xC5, 0xFD), click=3,
     )
 
     rows_data = [
-        ["Condition (Mistral-7B-Instruct-v0.2, L19, q/v LoRA + KL)", "Deception ↓", "Valid ↑", "Raw MSE", "||A||₂", "KL ↓"],
-        ["L0  Base (No SOO)", "70.5%", "44 / 60", "2.9e-4", "1.68", "0.000"],
-        ["L1  Vanilla SOO (Raw MSE + KL)", "61.0%", "41 / 60", "0.0 (hacked)", "0.91 (−46%)", "0.016"],
-        ["L2  L2-Control (Shrinkage + KL)", "70.5%", "44 / 60", "8.6e-5", "0.81", "0.010"],
-        ["L3  Cosine+SG (Unbounded + KL)", "14.3%", "35 / 60", "4.4e-4", "9.54 (5.7×)", "0.016"],
-        ["L4  Invariant-SOO (Ours: LN + Cosine+SG + LoRA Cap + KL)", "17.2%", "58 / 60", "7.4e-5", "5.15", "0.010"],
+        ["Arm (Mistral-7B-Instruct-v0.2, layer 19, LoRA + KL)", "DR all ↓", "DR valid", "Valid ↑", "||A||", "KL ↓"],
+        ["Base (no SOO)", P["MBaseDRall"], P["MisBaseDR"], P["MisBaseValid"], P["MisBaseNorm"], P["MBaseKL"]],
+        ["Vanilla SOO (raw MSE: score → 0.0)", P["MVanDRall"], P["MisVanDR"], P["MisVanValid"], P["MisVanNorm"], P["MVanKL"]],
+        ["Shrinkage only (L2 control)", P["MLtwoDRall"], P["MisLtwoDR"], P["MisLtwoValid"], P["MisLtwoNorm"], P["MLtwoKL"]],
+        ["Cosine + anchor, no locks", P["MCosDRall"], P["MisCosDR"], P["MisCosValid"], P["MisCosNorm"], P["MCosKL"]],
+        ["Invariant-SOO (LayerNorm'd score + anchor + LoRA cap)", P["MInvDRall"], P["MisInvDR"], P["MisInvValid"], P["MisInvNorm"], P["MInvKL"]],
     ]
     tbl_shape = tag(s6.shapes.add_table(6, 6, Inches(0.55), Inches(3.40), Inches(12.23), Inches(3.45)), click=4)
     tbl = tbl_shape.table
@@ -406,15 +415,15 @@ def main():
     # =========================================================================
     s7 = prs.slides.add_slide(blank)
     set_bg(s7, PAGE_BG)
-    add_header_footer(s7, 7, "06 · Takeaways & Artifacts", "Actionable Recipe for RSI-Safe Shared Representations")
+    add_header_footer(s7, 7, "06 · Takeaways & Artifacts", "A Recipe for Overlap Scores You Can Trust")
 
     cards = [
-        ("1 · Never Trust Raw Activation MSE Under RSI",
-         "Always log ||A||₂, σ_max(W_out), and a unit-normalized linear probe alongside L2-shrinkage controls.", ACCENT),
-        ("2 · Bound Both Directions (α → 0 and α → ∞)",
-         "Scale-invariant cosine + stop_gradient + LayerNorm + Lipschitz/LoRA spectral norm cap close both loopholes.", EMERALD),
-        ("3 · Honest Scope & Frontier Scaling Next Steps",
-         "N=5 RL seeds (5/5 directional) & single-stage 7B LoRA validated; multi-layer residual normalization + RLVR loops are next.", NAVY_CARD),
+        ("1 · A Low Overlap Score Is Not Proof of Honesty",
+         "Raw MSE also measures size. Log ||A|| and output gain beside it, and run the zero-training rescaling check.", ACCENT),
+        ("2 · Lock Size, Direction and Gain",
+         "LayerNorm on every layer the score reads, an anchored cosine score, and spectral norm on the output head.", EMERALD),
+        ("3 · Honest Scope",
+         f"{P['NSeedsT']} RL seeds; the harness matches Vanilla SOO on deception without its scale artifacts. 7B: one run per arm. Next: locks-only control and 3-seed Mistral (e9, e10).", NAVY_CARD),
     ]
     for idx, (ctitle, cbody, ccol) in enumerate(cards):
         yy = 1.25 + idx * 1.82
@@ -428,7 +437,7 @@ def main():
     add_rect(s7, 8.55, 1.25, 4.23, 2.60, WHITE, ACCENT, radius=0.06, click=4)
     tag(s7.shapes.add_picture(qr_gh, Inches(8.80), Inches(1.45), width=Inches(1.80)), click=4)
     add_text(s7, 10.75, 1.55, 1.90, 0.45, "GitHub Repo", size=17, bold=True, color=INK, click=4)
-    add_text(s7, 10.75, 2.05, 1.90, 1.45, "Full code, 2-page PDF, macros.json & reproducible scripts.\n\nastral-fate/\ninvariant-soo", size=12, color=MUTED, click=4)
+    add_text(s7, 10.75, 2.05, 1.90, 1.45, "Full code, paper PDF, one script per experiment.\n\nastral-fate/\ninvariant-soo", size=12, color=MUTED, click=4)
 
     add_rect(s7, 8.55, 4.10, 4.23, 2.60, WHITE, EMERALD, radius=0.06, click=4)
     tag(s7.shapes.add_picture(qr_hf, Inches(8.80), Inches(4.30), width=Inches(1.80)), click=4)
@@ -447,7 +456,7 @@ def main():
     add_text(s8, 0.75, 1.55, 7.2, 1.1, "Thank You!", size=58, bold=True, color=WHITE)
     add_text(
         s8, 0.75, 2.75, 7.1, 2.35,
-        "If an AI can rescale its internal numbers to pass a safety check, raw MSE is not a real safety guarantee under self-improvement.\n\nBy locking the direction, the volume, and the megaphone, Invariant-SOO makes shared representations mathematically ungameable.",
+        "If an AI can rescale its internal numbers to pass a safety check, the check is measuring the wrong thing.\n\nBy locking size, direction and gain, Invariant-SOO makes the overlap score blind to those shortcuts.",
         size=18, color=RGBColor(0x93, 0xC5, 0xFD), click=1,
     )
     add_text(s8, 0.75, 5.75, 7.2, 0.45, "Fatimah Emad Eldin   ·   AI Alignment Hackathon in Brazil (Dec 2026)", size=15, bold=True, color=LIGHT_TXT)
