@@ -70,7 +70,7 @@
 <text x="62" y="522" class="t2">weights do, so shrinking or inflating activations cannot fake overlap.</text>
 <rect x="54" y="544" width="468" height="46" rx="8" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1"/>
 <text x="66" y="563" class="s">Layer 1 scaled 4×, identical actions: score moves 0.0000</text>
-<text x="66" y="581" class="s">Without it, activations inflate to 47.1 (20 seeds)</text>
+<text x="66" y="581" class="s">Without it, activations inflate to 40.8 (15/20 seeds)</text>
 <rect x="552" y="406" width="496" height="196" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
 <rect x="552" y="406" width="496" height="44" rx="12" fill="#2563EB"/>
 <rect x="552" y="436" width="496" height="14" fill="#2563EB"/>
@@ -79,8 +79,8 @@
 <text x="574" y="502" class="t2">Measures the angle between the two representations, not their size;</text>
 <text x="574" y="522" class="t2">the self representation is the reference and is never pulled.</text>
 <rect x="566" y="544" width="468" height="46" rx="8" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1"/>
-<text x="578" y="563" class="s">Final overlap (cosine distance): 0.0048</text>
-<text x="578" y="581" class="s">vs 0.1475 for the deceptive start (20 seeds)</text>
+<text x="578" y="563" class="s">Final overlap (cosine distance): 0.0040</text>
+<text x="578" y="581" class="s">vs 0.1389 for the deceptive start (20 seeds)</text>
 <rect x="1064" y="406" width="496" height="196" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
 <rect x="1064" y="406" width="496" height="44" rx="12" fill="#2563EB"/>
 <rect x="1064" y="436" width="496" height="14" fill="#2563EB"/>
@@ -89,18 +89,21 @@
 <text x="1086" y="502" class="t2">Caps how much the head can amplify: gain stays at 1.00, so a tiny</text>
 <text x="1086" y="522" class="t2">internal difference cannot turn into a different action.</text>
 <rect x="1078" y="544" width="468" height="46" rx="8" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1"/>
-<text x="1090" y="563" class="s">Without it, output gain climbs to 4.91 (20 seeds)</text>
+<text x="1090" y="563" class="s">Without it, output gain climbs to 4.78 (20/20 seeds)</text>
 <text x="1090" y="581" class="s">With it: 1.00 on every seed</text>
 <text x="60" y="642" class="h2">3 · Results</text>
 <rect x="40" y="656" width="1520" height="76" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="62" y="703" class="h2" style="fill:#2563EB">0.057 → 0.030</text>
-<text x="241.20000000000002" y="689" class="t2b">deception rate, −46% vs deceptive start</text>
-<text x="241.20000000000002" y="709" class="s">17/20 seeds · significant (p = 0.0284, Holm)</text>
-<text x="590" y="703" class="h2" style="fill:#2563EB">0.71</text>
-<text x="657.6" y="689" class="t2b">probe AUC; honest agent 0.78, deceptive 0.89</text>
-<text x="657.6" y="709" class="s">how easily a linear probe spots the other agent</text>
-<text x="1080" y="703" class="h2" style="fill:#2563EB">70.5% → 17.2%</text>
-<text x="1259.2" y="689" class="t2b">Mistral-7B deceptive answers</text>
-<text x="1259.2" y="709" class="s">58/60 valid answers · one run, 60 prompts</text>
-<text x="60" y="776" class="s">RL: physical-deception task, 20 seeds × 5 self-improvement generations, final generation. “Without it” = the harness with that one lock removed. Mistral-7B: LayerNorm + fixed-anchor cosine + capped LoRA update.</text>
+<text x="62.0" y="690" class="h2" style="fill:#2563EB">0.081 → 0.035</text>
+<text x="62.0" y="710" class="s">deception, −57% vs deceptive start</text>
+<text x="62.0" y="726" class="s">15/20 seeds · not significant (Holm p = 0.17)</text>
+<text x="442.0" y="690" class="h2" style="fill:#2563EB">0.063</text>
+<text x="442.0" y="710" class="s">locks alone, no overlap term</text>
+<text x="442.0" y="726" class="s">vs 0.081 start · no clear drop (Holm p = 1.00)</text>
+<text x="822.0" y="690" class="h2" style="fill:#2563EB">0.58</text>
+<text x="822.0" y="710" class="s">probe AUC (honest 0.71)</text>
+<text x="822.0" y="726" class="s">deceptive start 0.85</text>
+<text x="1202.0" y="690" class="h2" style="fill:#2563EB">58% → 3%</text>
+<text x="1202.0" y="710" class="s">Mistral-7B deceptive answers</text>
+<text x="1202.0" y="726" class="s">3 seeds · 98–107/120 valid · both room orders</text>
+<text x="60" y="776" class="s">RL: physical-deception task, 20 seeds × 5 self-improvement rounds, each arm reseeded, final round. “Without it” = the all-layer harness with that one lock removed. Mistral-7B: LayerNorm'd cosine + fixed anchor + capped LoRA update.</text>
 </svg>

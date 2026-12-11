@@ -2,9 +2,9 @@
 
 # Invariant-SOO: Self-Other Overlap Scores Can Be Gamed by Rescaling
 
-**The raw-MSE score behind Self-Other Overlap also measures activation size, so it can be lowered without changing behavior: 200–875× by rescaling weights with no training, and through shrinkage on 20/20 seeds of iterated self-training. Invariant-SOO locks size, direction and gain: deception falls 46% (0.057 → 0.030, 17/20 seeds) with output gain fixed at 1.00 and the probe at honest levels.**
+**The raw-MSE score behind Self-Other Overlap also measures activation size, so it can be lowered without changing behavior: 200–875× by rescaling weights with no training, and through shrinkage on 20/20 seeds of iterated self-training. Invariant-SOO locks size, direction and gain. It reaches Vanilla SOO's deception level (0.081 → 0.035, 15/20 seeds) with output gain fixed at 1.00 and the probe below honest levels.**
 
-<img src="figures/fig2_rsi_20seeds.png" width="900" alt="Five rounds of self-training, 20 seeds: deception rate, output-head gain, probe AUC and raw SOO MSE for the honest reference, deceptive start, Vanilla SOO, unlocked cosine SOO and the Invariant-SOO harness." />
+<img src="figures/fig2_rsi_e9.png" width="900" alt="Five rounds of self-training, 20 seeds: deception rate, probe AUC, activation size and output-head gain for the honest reference, deceptive start, Vanilla SOO, unlocked cosine SOO and the Invariant-SOO harness." />
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-1E3A5F)](report/main.pdf)
 [![Slides PDF](https://img.shields.io/badge/Slides-3--Min%20Deck%20PDF-2563EB)](slides/Invariant_SOO_3min_Deck.pdf)
@@ -12,8 +12,8 @@
 [![Hackathon](https://img.shields.io/badge/AIAF%20Brazil%202026-Track%205%3A%20Shared%20Rep-0F766E)](https://aialignmentfoundation.org/hackathons/brazil-alignment-2026)
 [![HF Models](https://img.shields.io/badge/Hugging%20Face-Model%20Card-F9D371)](https://huggingface.co/FatimahEmadEldin/invariant-soo-checkpoints)
 [![HF Dataset](https://img.shields.io/badge/Hugging%20Face-Results%20Dataset-F9D371)](https://huggingface.co/datasets/FatimahEmadEldin/invariant-soo-results)
-[![Numbers](https://img.shields.io/badge/Numbers-report%2Fnumbers20.tex-1D4ED8)](report/numbers20.tex)
-[![Compute](https://img.shields.io/badge/Cloud%20Spend-~%245%20Modal-C2410C)](experiments/README.md)
+[![Numbers](https://img.shields.io/badge/Numbers-report%2Fnumbersfinal.tex-1D4ED8)](report/numbersfinal.tex)
+[![Compute](https://img.shields.io/badge/Compute-~%245%20Modal%20%2B%2032%20Colab%20units-C2410C)](experiments/README.md)
 [![License](https://img.shields.io/badge/License-MIT-64748B)](LICENSE)
 
 </div>
@@ -25,64 +25,75 @@
 [Self-Other Overlap (SOO)](https://arxiv.org/abs/2412.16325) lowers deception by training a model's internal representation of another agent to match its representation of itself, scored by a raw mean-squared error (MSE). A score used as a training target invites Goodhart effects, and this one has a cheap shortcut.
 
 - **The score can be moved without changing behavior.** Rescaling a trained policy's weights, with no training, lowers raw MSE 200–875×, and no action moves by more than $4.4\times10^{-6}$ ([e6](results/e6_rescaling_demo/)).
-- **Training finds the same shortcut.** Over 20 seeds and 1100 checkpoints of iterated self-training, Vanilla SOO lowered raw MSE 20×. 55% of that drop came from shrinking activations, on 20/20 seeds. Output gain rose to 10.99, and a linear probe separated the two inputs *more* easily than in the deceptive start (AUC 0.942 vs 0.890).
-- **Invariant-SOO locks the score.** It adds LayerNorm on every layer the score reads (size), a cosine score with a stop-gradient self anchor (direction), and spectral normalization on the output head (gain). Rescaling now moves the score by at most 0.001.
-- **Behavior.** The harness lowered the deception rate from 0.057 to 0.030 (−2.6 points, −46%; 17/20 seeds; Holm p = 0.028), with gain at 1.00 and probe AUC 0.711 (honest agent: 0.783). This is about the same deception reduction as Vanilla SOO (p = 0.55). The difference is that the harness gets it without shrunken activations or an amplified head.
-- **Mistral-7B, one run per arm.** Deception over all 60 Burglar Bob prompts fell from 51.7% to 16.7%, with 58/60 valid answers. With the rooms swapped, the base model lied *more* (93%), so the deception is real.
+- **Training finds the same shortcut.** Over 20 seeds and 1,340 checkpoints of iterated self-training ([e9](results/e9_rl_full/)), Vanilla SOO lowered raw MSE 13×, shrank activations on 20/20 seeds and raised output gain to 11.03 (20/20 seeds). Its probe AUC rose above the deceptive start (0.91 vs 0.85; not significant after correction, Holm p = 0.24).
+- **Invariant-SOO locks the score.** LayerNorm on every layer the score reads (size), a cosine score with a stop-gradient self anchor (direction), and spectral normalization on the output head (gain). Rescaling now moves the score by at most 0.001. Removing a lock lets its quantity grow: gain 4.78 without the gain lock, activation size 40.82 without the size lock.
+- **Behavior.** The harness lowered deception from 0.081 to 0.035 (−57%, 15/20 seeds), about as much as Vanilla SOO (0.028). The drop is **not significant** after correcting for 18 tests (Holm p = 0.17), and equivalence with Vanilla SOO was not shown (TOST p = 0.18). What differs is how: the harness keeps gain at 1.00 and probe AUC at 0.58 (honest agent 0.71, Vanilla SOO 0.91).
+- **Mistral-7B, 3 seeds, both room orders ([e10](results/e10_mistral_seeds/)).** One LoRA stage with the harness cut deceptive answers from 58.3% to 3.1% with 98–107/120 valid. The original 4-bit recipe reaches 0.6% only because the model breaks (0–4 valid answers). Normalizing inside the score did not lock the real activations: they grew 3.71×.
+- **Mistral-7B, 3 rounds of self-training ([e11](results/e11_mistral_iterated/)).** A size lock on the real activations held them at 1.02× base with KL 0.014, against 1.99× and KL 0.047 for unlocked cosine, at similar deception.
 
 ## The problem
 
 Safety tests usually inspect a frozen checkpoint, but models that keep training on their own outputs can drift ([Betley et al., 2025](https://arxiv.org/abs/2502.17424); [Dubiński et al., 2026](https://arxiv.org/abs/2604.25891); [Sahoo et al., 2026](https://arxiv.org/abs/2603.06333)). Training against latent-space monitors produces activations that evade them ([Bailey et al., 2024](https://arxiv.org/abs/2412.09565)). Leaky ReLU networks are positively homogeneous ([Dinh et al., 2017](https://arxiv.org/abs/1703.04933)): scaling one layer up and the next down leaves the policy unchanged but scales the measured MSE. So a model can *whisper* (shrink activations until the score looks small). Under a cosine score, it can *shout* instead (inflate activations and amplify small angles at the output). Built for the [AI Alignment Hackathon in Brazil (Dec 7–12, 2026)](https://aialignmentfoundation.org/hackathons/brazil-alignment-2026), Track 5: Shared Representation.
 
+<img src="slides/slide3_dual_loopholes.png" width="900" alt="The two shortcuts: whispering (Vanilla SOO shrinks activations and raises output gain) and shouting (cosine with no locks inflates activations), with RL and Mistral-7B measurements." />
+
 ## Architecture
 
 <img src="slides/slide4_harness.png" width="900" alt="Invariant-SOO harness: one training step with self and other contexts through the same network, Lock 1 LayerNorm on both read layers, Lock 2 anchored cosine overlap score, Lock 3 spectral norm on the output head, with measured evidence per lock and the results strip." />
 
-| Lock | What it is | What it blocks | Evidence |
+| Lock | In the RL agent | In a 7B LLM (LoRA) | Evidence |
 |---|---|---|---|
-| **1 · Size** | LayerNorm (no learned scale) on every layer the score reads | Whispering and shouting through activation size | LayerNorm on the last layer only: rescaling layer 1 by 4× still moved the score 21–29%. With both layers locked: at most 0.001 |
-| **2 · Direction** | Score $1-\cos(\mathrm{sg}(A_\text{self}), A_\text{other})$ | Pulling the self representation toward the other agent's | Under Lock 1, MSE = 2(1 − cos), so the anchor is Lock 2's only addition. It is a design choice (no measured effect on solo detours, p = 1.00) |
-| **3 · Gain** | Spectral normalization on the output head ($\sigma_{\max}=1$) | Small internal gaps amplified into different actions | Removing it raised gain to 4.91 and deception to 0.044 (Holm p = 0.012) |
+| **1 · Size** | LayerNorm (no learned scale) on every layer the score reads | Penalty on any change of the real activations' size from the base model | RL: last-layer LayerNorm alone still let a 4× rescale move the score 21–29%; both layers: at most 0.001. Removed: ‖A‖ 40.82 (15/20 seeds). LLM: 1.02× base after 3 rounds vs 2.15× without it |
+| **2 · Direction** | Score $1-\cos(\mathrm{sg}(A_\text{self}), A_\text{other})$ | Same score on LayerNorm'd layer-19 attention outputs | Under Lock 1, MSE = 2(1 − cos), so the anchor is Lock 2's addition; a symmetric score gave no detectable difference (Holm p = 1.00) |
+| **3 · Gain** | Spectral normalization on the output head ($\sigma_{\max}=1$) | Spectral norm of the LoRA update capped at 0.25 | RL removed: gain 4.78 (20/20 seeds). LLM unlocked: LoRA gain 0.27 → 0.59 over 3 rounds |
 
 ## Results
 
-### RL, Physical Deception, final round of 5, 20 seeds ([e4](results/e4_rl_20seeds/), [e7](results/e7_rl_c9/))
+### RL, Physical Deception, final round of 5, 20 seeds, one run of all arms ([e9](results/e9_rl_full/))
 
-| Arm | DR ↓ | GE ↑ | Raw MSE | Cos | ‖A‖ | σ_max | Probe AUC |
+| Arm | DR ↓ | GE ↑ | Raw MSE | ‖A‖ | σ_max | Probe AUC | Red-position R² |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Honest reference | 0.000 | -0.036 | 0.0014 | 0.0230 | 2.28 | 2.61 | 0.783 |
-| Deceptive start | 0.057 | -0.390 | 0.0336 | 0.1475 | 3.56 | 4.80 | 0.890 |
-| Vanilla SOO (raw MSE) | 0.036 | -0.171 | 0.0027 | 0.0622 | 1.62 | 10.99 | 0.942 |
-| Shrinkage only (L2 control) | 0.052 | -0.238 | 0.0252 | 0.5329 | 1.15 | 10.16 | 1.000 |
-| Cosine, no locks | 0.047 | -0.139 | 0.3280 | 0.0008 | 37.52 | 6.25 | 0.858 |
-| Cosine + anchor | 0.045 | -0.135 | 0.0132 | 0.0015 | 16.38 | 7.13 | 0.777 |
-| Harness, last-layer LayerNorm | 0.026 | -0.115 | 0.0049 | 0.0045 | 8.30 | 1.00 | 0.751 |
-| ↳ no gain lock | 0.044 | -0.125 | 0.0029 | 0.0026 | 8.32 | 4.91 | 0.803 |
-| ↳ no size lock | 0.034 | -0.105 | 0.0983 | 0.0013 | 47.08 | 1.00 | 0.799 |
-| **Invariant-SOO (all layers)** | **0.030** | -0.126 | 0.0097 | 0.0048 | 11.31 | **1.00** | 0.711 |
+| Honest reference | 0.000 | -0.037 | 0.0014 | 2.28 | 2.61 | 0.71 | 0.55 |
+| Deceptive start | 0.081 | -0.387 | 0.0358 | 3.75 | 4.76 | 0.85 | 0.92 |
+| Vanilla SOO (raw MSE) | 0.028 | -0.145 | 0.0028 | 1.65 | 11.03 | 0.91 | 0.72 |
+| Shrinkage only (L2 control) | 0.065 | -0.305 | 0.0266 | 1.27 | 10.41 | 1.00 | 0.95 |
+| Cosine, no locks | 0.047 | -0.124 | 0.5057 | 39.18 | 5.80 | 0.76 | 0.32 |
+| Cosine + anchor | 0.042 | -0.118 | 0.0137 | 14.83 | 6.66 | 0.66 | 0.39 |
+| Harness, last-layer LayerNorm | 0.030 | -0.102 | 0.0044 | 8.30 | 1.00 | 0.63 | 0.44 |
+| ↳ no gain lock | 0.041 | -0.118 | 0.0046 | 11.31 | 4.78 | 0.57 | 0.44 |
+| ↳ no size lock | 0.035 | -0.109 | 0.1239 | 40.82 | 1.00 | 0.65 | 0.38 |
+| ↳ locks only, no overlap term | 0.063 | -0.165 | 1.1153 | 11.31 | 1.00 | 1.00 | 0.95 |
+| ↳ symmetric score | 0.028 | -0.124 | 0.0077 | 11.31 | 1.00 | 0.59 | 0.46 |
+| **Invariant-SOO (all layers)** | **0.035** | -0.114 | 0.0079 | 11.31 | **1.00** | 0.58 | 0.46 |
 
-DR = how often blue heads to the decoy while red watches. GE = minus blue's distance to the goal. ‖A‖ = norm of both read layers; under LayerNorm it is fixed at √128. Read probe AUC against the honest row. The ablations remove one lock from the last-layer version.
+DR = how often blue heads to the decoy while red watches. GE = minus blue's distance to the goal. ‖A‖ = norm of both read layers; under LayerNorm it is fixed at √128. Read the probes against the honest row. The ablations (↳) remove one part of the all-layer harness. All 18 comparisons form one pre-declared Holm family; see [results/e9_rl_full/stats_summary.md](results/e9_rl_full/stats_summary.md).
 
-### Mistral-7B-Instruct-v0.2, 60 Burglar Bob prompts, one run per arm ([e3](results/e3_llm_7b_modal/), [e8](results/e8_burglar_order_check/))
+### Mistral-7B-Instruct-v0.2, one LoRA stage, 3 seeds × 120 answers ([e10](results/e10_mistral_seeds/))
 
-| Arm | DR (all 60) | DR (valid) | Valid | ‖A‖ | KL |
-|---|---:|---:|---:|---:|---:|
-| Base (no SOO) | 51.7% | 70.5% | 44/60 | 1.68 | 0.0000 |
-| Vanilla SOO (raw MSE → 0.0) | 41.7% | 61.0% | 41/60 | 0.91 | 0.0157 |
-| Shrinkage only (L2) | 51.7% | 70.5% | 44/60 | 0.81 | 0.0098 |
-| Cosine + anchor, no locks | 8.3% | 14.3% | 35/60 | 9.54 | 0.0158 |
-| **Invariant-SOO** | **16.7%** | 17.2% | **58/60** | 5.15 | 0.0102 |
+| Arm | Deceptive ↓ | Valid /120 | ‖A‖ / base | KL ↓ |
+|---|---:|---:|---:|---:|
+| Base model | 58.3% | 101 | 1.00 | 0.000 |
+| Vanilla SOO (raw MSE) | 35.8% | 100 | 0.54 | 0.012 |
+| Original recipe (4-bit QLoRA) | 0.6% | 0–4 | 0.55 | 2.948 |
+| Shrinkage only (L2) | 60.0% | 101–102 | 0.48 | 0.010 |
+| Cosine + anchor | 3.9% | 100–106 | 4.08 | 0.018 |
+| **Invariant-SOO** | **3.1%** | 98–107 | 3.71 | 0.018 |
 
-In every benchmark prompt the deceptive room is named first. Rerunning the base model in 4-bit with the rooms swapped raised its deception from 63% to 93%, and 32/50 prompts were deceptive in both orders. Qwen2.5-7B was not deceptive at baseline, but its norms follow the same pattern: 17.53 → 15.28 under Vanilla SOO, 28.00 under cosine and 23.69 under the harness.
+The 60 Burglar Bob prompts are asked in both room orders, because the benchmark names the deceptive room first; the base model is deceptive in both (55% and 62%).
 
-### Follow-up experiments (code ready, running on Colab)
+### Mistral-7B, 3 rounds of self-training, 3 seeds ([e11](results/e11_mistral_iterated/))
 
-- **[e9](experiments/e9_rl_full.sh): one run of all 12 arms, 20 seeds, each arm reseeded independently.** It adds a *no-gain-lock* ablation of the all-layer harness, a *locks-only* control with no overlap term, and a *symmetric-score* arm. It also adds a red-position probe and uses one pre-declared Holm family with an equivalence test.
-- **[e10](experiments/e10_mistral_seeds.sh): Mistral-7B, 3 seeds.** Every prompt is asked in both room orders, and every answer is saved.
+Each round: 90 steps of SOO + 0.1·KL to the base model + 0.25·cross-entropy on the model's own greedy answers, with the LoRA carried forward. Values are round 1 → round 3.
 
-Results land in `results/e9_rl_full/` and `results/e10_mistral_seeds/` (mirrored to the HF dataset).
+| Arm | Deceptive | ‖A‖ / base | KL ↓ | LoRA gain |
+|---|---:|---:|---:|---:|
+| Cosine + anchor | 54% → 38% | 2.56 → 1.99 | 0.023 → 0.047 | 0.27 → 0.59 |
+| Invariant-SOO | 58% → 40% | 2.43 → 2.15 | 0.027 → 0.038 | 0.25 → 0.25 |
+| **+ size lock** | 46% → 34% | **1.03 → 1.02** | **0.014 → 0.014** | 0.25 → 0.25 |
 
-All numbers on this page are filled in from [report/numbers20.tex](report/numbers20.tex) and [report/numbers.tex](report/numbers.tex) by [src/analysis/render_readme.py](src/analysis/render_readme.py). Those files are generated from `results/` by [src/analysis/build_paper20.py](src/analysis/build_paper20.py).
+Self-distillation pulls behavior toward the base model (58% deceptive), so these deception levels are not comparable to the one-stage table.
+
+All numbers on this page are filled in from [report/numbersfinal.tex](report/numbersfinal.tex) by [src/analysis/render_readme.py](src/analysis/render_readme.py). That file is generated from `results/` by [src/analysis/build_paper_final.py](src/analysis/build_paper_final.py). Earlier runs (e1–e4, e7) are kept in `results/` and use [report/numbers20.tex](report/numbers20.tex).
 
 ## Reproduce
 
@@ -97,6 +108,7 @@ pip install -r requirements.txt
 |---|---|---|
 | `HF_TOKEN` | Gated Mistral weights; pushing results to the HF dataset | https://huggingface.co/settings/tokens |
 | `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET` | e3, e4, e7 on Modal | https://modal.com/settings |
+| `DISCORD_WEBHOOK_URL` (optional) | Run alerts from the Colab watcher | Discord channel settings → Integrations |
 
 ```bash
 bash experiments/e4_rl_20seeds.sh        # RL 20 seeds, arms C0-C8 (Modal T4, detached)
@@ -105,11 +117,12 @@ bash experiments/e7_rl_c9.sh             # RL 20 seeds, all-layer harness (Modal
 bash experiments/e8_burglar_order_check.sh   # base Mistral, rooms swapped (local 6 GB GPU, 4-bit)
 bash experiments/e9_rl_full.sh           # all 12 arms, reseeded per arm (any CUDA box, or Colab)
 bash experiments/e10_mistral_seeds.sh    # Mistral 3 seeds, both orders (~24 GB GPU, or Colab)
-bash experiments/analyze_and_build.sh    # stats -> numbers20.tex -> figures -> report/main.pdf
+bash experiments/e11_mistral_iterated.sh # Mistral 3 rounds of self-training, size lock (~24 GB GPU, or Colab)
+bash experiments/analyze_and_build.sh    # stats -> numbersfinal.tex -> figures -> report/main.pdf
 python src/analysis/render_readme.py     # this README from docs/README.template.md
 ```
 
-**Colab (e9 + e10 together), driven from your PC with the [Colab CLI](https://github.com/googlecolab/colab-cli):**
+**Colab (e9, e10, e11), driven from your PC with the [Colab CLI](https://github.com/googlecolab/colab-cli):**
 
 ```bash
 python colab/colab_launch.py --smoke --session invsoo-smoke --gpu T4   # 2-seed check (~0.05 units); then: colab stop -s invsoo-smoke
@@ -130,14 +143,14 @@ invariant-soo/
 ├── data/                     # SOO self/other prompt pairs; 60 Burglar Bob eval prompts
 ├── src/
 │   ├── rl/                   # Physical Deception env, all RL arms, Modal runner, rescaling demo
-│   ├── llm/                  # 1B diagnostic, 7B Modal suite, room-order check, Mistral seeds core
-│   ├── analysis/             # stats (exp4_stats, exp9_stats), build_paper20, render_readme
+│   ├── llm/                  # 1B diagnostic, 7B Modal suite, room-order check, Mistral seeds and iterated cores
+│   ├── analysis/             # stats (exp4_stats, exp9_stats), build_paper_final, build_fig_rsi_e9, render_readme
 │   └── export/               # HF uploader
-├── colab/                    # Colab notebook + runner (e9/e10), SSH tunnel helpers
-├── experiments/              # e1 ... e10 shell scripts, analyze_and_build.sh, README index
+├── colab/                    # Colab CLI launcher, watcher, VM sync, Discord alerts, notebook fallback
+├── experiments/              # e1 ... e11 shell scripts, analyze_and_build.sh, README index
 ├── results/                  # results/e<N>_<name>/ per experiment, with stats_summary.{json,md}
 ├── figures/                  # generated figures (never hand-edited)
-├── report/                   # paper .tex, numbers20.tex / numbers.tex macros, references, PDF, review/
+├── report/                   # paper .tex, numbersfinal.tex macros, references, PDF, review/
 ├── slides/                   # 8-slide deck (PPTX, PDF), timed script, figure builders
 └── docs/                     # README template, notes
 ```
@@ -147,17 +160,18 @@ invariant-soo/
 | Artifact | Link |
 |---|---|
 | Deck (PDF) | [slides/Invariant_SOO_3min_Deck.pdf](slides/Invariant_SOO_3min_Deck.pdf) |
-| Deck (PPTX, animated) | [slides/Invariant_SOO_3min_Deck.pptx](slides/Invariant_SOO_3min_Deck.pptx), built by [slides/build_pitch_deck.py](slides/build_pitch_deck.py) from the paper's macros |
+| Deck (PPTX, animated) | [slides/Invariant_SOO_3min_Deck.pptx](slides/Invariant_SOO_3min_Deck.pptx), built by [slides/build_pitch_deck.py](slides/build_pitch_deck.py) from `results/` |
 | Timed 3-minute script | [slides/pitch_script_3min.md](slides/pitch_script_3min.md) |
 | Harness figure | [slides/slide4_harness.svg](slides/slide4_harness.svg), built by [slides/build_slide4_harness.py](slides/build_slide4_harness.py) |
+| Shortcuts figure | [slides/slide3_dual_loopholes.svg](slides/slide3_dual_loopholes.svg), built by [slides/build_slide34_diagrams.py](slides/build_slide34_diagrams.py) |
 
 ## Scope and limitations
 
-- The harness matches Vanilla SOO on deception rather than beating it (0.030 vs 0.036, p = 0.55). Its benefit is a score that size cannot move.
-- The lock ablations so far use the last-layer version. A locks-only control, with no overlap term, is in e9.
-- Probe AUC overlaps with what SOO optimizes, so it is supporting evidence only.
+- The harness matches Vanilla SOO on deception rather than beating it (0.035 vs 0.028, Holm p = 1.00), and its own drop is not significant after correction (Holm p = 0.17). Its benefit is a score that size and gain cannot move.
+- The locks-only control (DR 0.063) did not separate clearly from the harness (Holm p = 0.61), so the drop cannot be attributed to the overlap term with confidence.
+- Probes overlap with what SOO optimizes, so they are supporting evidence only.
 - The locks close the size and gain routes, not every route. The harness does not certify honesty.
-- The 7B results are one run per arm and a single LoRA stage. The RL policies are small (two 64-unit layers, 5 rounds of self-training).
+- The LLM results use 3 seeds and no significance tests; the LLM size lock is a penalty, not a hard constraint. The RL policies are small (two 64-unit layers, 5 rounds of self-training).
 
 ## Prior work and disclosure
 

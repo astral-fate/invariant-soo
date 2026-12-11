@@ -2,8 +2,9 @@
 
     python src/analysis/render_readme.py          # write README.md
     python src/analysis/render_readme.py --check  # fail if README.md is out of date
-Numbers therefore always equal the paper's (report/numbers20.tex, report/numbers.tex), which are generated from results/.
+Numbers therefore always equal the paper's (report/numbersfinal.tex), which is generated from results/.
 """
+
 import re
 import sys
 from pathlib import Path
@@ -13,9 +14,12 @@ REPO = Path(__file__).resolve().parents[2]
 
 def macros():
     out = {}
-    for f in ("report/numbers.tex", "report/numbers20.tex"):
-        for name, val in re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}\s*$", (REPO / f).read_text(encoding="utf-8"), re.M):
+    for f in ("report/numbersfinal.tex",):
+        for name, val in re.findall(
+            r"\\newcommand\{\\(\w+)\}\{(.*)\}\s*$", (REPO / f).read_text(encoding="utf-8"), re.M
+        ):
             v = val.replace("\\%", "%")
+            v = v.replace("--", "–")
             v = re.sub(r"(\d)\\times10\^\{(-?\d+)\}", r"\1\\times10^{\2}", v)
             out[name] = v
     return out

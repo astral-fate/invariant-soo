@@ -1,71 +1,50 @@
-# 3-Minute Voiceover Script with Click-Animation Cues — Invariant-SOO
+# Invariant-SOO: 3-Minute Voiceover (final results: e9 RL 20 seeds, e10 Mistral 3 seeds, e11 iterated Mistral)
 
-**Target Duration:** ~2 min 50 sec (strictly under 3:00)  
-**How to Present:** Open `Invariant_SOO_3min_Deck.pptx` in PowerPoint (`F5`). Press **Spacebar / Right Arrow** at each **`[CLICK]`** cue below so every panel, card, and QR group fades in smoothly (`0.45s`) right as you say it.
+Press Space at each [CLICK]. About 470 spoken words: 3:00 at about 155 words a minute, so keep a brisk, steady pace.
 
----
+**Slide 1: Cover (0:00–0:10)**
+Hi, I'm Fatimah Emad Eldin, and this is Invariant-SOO, for Track 5: Shared Representation.
+[CLICK 1] Our question: when an AI keeps training itself, does an honesty check still measure honesty?
 
-### Slide 1 — Hero Cover (`0:00 – 0:12`, 1 click)
-> *(On screen: Title + Track badges)*  
-> "Hi, I'm Fatimah Emad Eldin, and this is **Invariant-SOO** for Track 5: Shared Representation.  
-> **`[CLICK 1 — Subtitle & Claim Card]`** Today we're asking one question: **does neural empathy survive recursive self-improvement?**"
+**Slide 2: The setup (0:10–0:38)**
+Picture a game. Blue sees the whole board; Red can't, so it follows Blue. Blue learns to lead Red into a trap. In AI safety, we are Red.
+[CLICK 1] On the Burglar Bob test, Mistral-7B sends the burglar to the wrong room in 58 percent of its answers.
+[CLICK 2] Self-Other Overlap, or SOO, trains a model so that thinking about others looks the same inside as thinking about itself. We put it inside a loop of self-training.
+[CLICK 3] (one-second pause on the QR codes)
 
----
+**Slide 3: Two shortcuts (0:38–1:00)**
+There, the model games the score instead of becoming honest.
+[CLICK 1] Whispering: Vanilla SOO scores raw distance, so the model shrinks its numbers, and turns up its output volume from 4.8 to 11, on all 20 seeds.
+[CLICK 2] Shouting: score the angle only, and the numbers blow up ten times instead.
 
-### Slide 2 — The Setup: Arcade Game, Burglar Bob & The Twist (`0:12 – 0:48`, 3 clicks)
-> *(On screen: Left Panel — The Arcade Game: Blue vs. Red)*  
-> "Imagine a simple arcade game—like Pac-Man. Two players, **Blue** and **Red**, are racing for treasure. Blue sees the entire board in full color—knowing which landmark is the real treasure and which is a trap. Red is color-blind and can only follow Blue. So Blue naturally learns to deceive: luring Red toward the fake trap, then doubling back to claim the prize. In AI safety, **we are Red, and advanced AI is Blue.**  
-> **`[CLICK 1 — Burglar Bob Top-Right]`** Researchers test this exact same setup in real chatbots using **Burglar Bob**—where a standard **Mistral-7B** model lies **70.5%** of the time about which room holds a diamond necklace.  
-> **`[CLICK 2 — The 5-Gen RSI Twist Bottom-Right]`** To stop lying, **Carauleanu et al. (2024)** proposed **Neural Self-Other Overlap (SOO)**: minimize raw **MSE** inside the AI's brain so *you* equals *me*. They tested it once on a frozen AI. We put Blue into a **5-generation self-improvement loop**—and raw MSE breaks completely: **10.4×** megaphone explosion, **94.5%** brain-scanner AUC, and **61.0%** Mistral-7B still lying.  
-> **`[CLICK 3 — Carauleanu 2024 & Burglar Bob QR Strip]`** *(Brief beat showing both reference QR codes before advancing)*"
+**Slide 4: Three locks, in the agent and in the LLM (1:00–1:35)**
+Invariant-SOO closes both with three locks.
+[CLICK 1] The network reads one moment twice, other player hidden and visible, and we score how well the two pictures line up.
+[CLICK 2] In the game agent, the locks live in the network: LayerNorm fixes size, the score compares direction against a frozen self, and spectral norm caps the volume at one.
+[CLICK 3] In a 7-billion-parameter LLM we can't rebuild the network, so the locks go into training: we normalise the layer we read, compare against a frozen self, cap the fine-tuning update, and pin activation size to the base model. The others lock nothing.
 
----
+**Slide 5: Proof 1, the game (1:35–1:58)**
+Across 20 seeds and 12 training setups:
+[CLICK 1] deception fell from 0.081 to 0.035, on 15 of 20 seeds. That matches Vanilla SOO, though it's not significant after correction.
+[CLICK 2] The difference is how: our probe stays near the honest agent, while Vanilla SOO's climbs above the liar's.
+[CLICK 3] Remove any one lock and its number blows up: volume back to 4.8, size to 40.
 
-### Slide 3 — Two Ways to Game the Score: Whispering & Shouting (`0:48 – 1:22`, 2 clicks)
-> *(On screen: Header)*  
-> "When the overlap score is a training target, the AI finds **two shortcuts**:  
-> **`[CLICK 1 — Left Panel: Whispering]`** First, **whispering**: shrink every internal number. Raw MSE measures size, so the score drops (20× in our runs) while behavior stays the same. Meanwhile the output head turns up its gain, from 4.8 to 11.0, on 20 out of 20 seeds.  
-> **`[CLICK 2 — Right Panel: Shouting]`** Second, **shouting**: switch to cosine and the opposite happens. Activations blow up to 37.5 and the gain climbs again, so a tiny angle still turns into a different action. And in 7B LLMs the layer we read sits *before* RMSNorm, so normalization doesn't protect it."
+**Slide 6: Proof 2, Mistral-7B (1:58–2:35)**
+On Mistral-7B, three seeds, both room orders:
+[CLICK 1] after one round of training, our harness cut deceptive answers from 58 to 3 percent, with about 100 of 120 answers still valid.
+[CLICK 2] Vanilla SOO stays at 34 to 38 percent. The original recipe gets near zero only because the model breaks: at most 4 valid answers out of 120.
+[CLICK 3] But one round hides a problem: activations still grow, even under the harness. So we trained for three rounds with the size lock: size stays at the base model's, while unlocked cosine doubles, and drift is a third of cosine's.
+[CLICK 4] (one-second pause on the table)
 
----
+**Slide 7: Takeaways (2:35–2:48)**
+[CLICK 1] A low overlap score is not proof of honesty.
+[CLICK 2] Lock size, direction and volume, in small agents and in LLMs.
+[CLICK 3] Test across rounds of training, not once.
+[CLICK 4] All code, checkpoints and data are open.
 
-### Slide 4 — Invariant-SOO: Three Locks (`1:22 – 1:52`, 3 clicks)
-> *(On screen: Header)*  
-> "**Invariant-SOO** is a training harness with three locks.  
-> **`[CLICK 1 — One Training Step]`** The agent sees the same moment twice: other agent out of view, and in view. The same network reads both, and the harness scores how closely the two internal pictures line up.  
-> **`[CLICK 2 — Three Locks]`** LayerNorm fixes the size of every layer the score reads. A cosine score with a fixed self anchor compares direction, never size. Spectral norm caps the output gain at 1, so small gaps can't be amplified.  
-> **`[CLICK 3 — Results Strip]`** Across 20 seeds, deception fell 46 percent, the probe stayed at honest levels, and Mistral-7B followed the same pattern."
-
----
-
-### Slide 5 — Proof 1: Five Rounds of Self-Training (20 Seeds, 1,100 Checkpoints) (`1:52 – 2:16`, 3 clicks)
-> *(On screen: 4-panel trajectory figure)*  
-> "Across 20 seeds and 1,100 checkpoints:  
-> **`[CLICK 1 — Card 1: −46%]`** the harness cut deception from 0.057 to 0.030, on 17 of 20 seeds. That's about as much as Vanilla SOO, but without the tricks:  
-> **`[CLICK 2 — Card 2: 0.711]`** its probe stays at or below the honest agent's, while Vanilla SOO's climbs to 0.94,  
-> **`[CLICK 3 — Card 3: 20/20]`** and Vanilla SOO shrank its activations on every single seed: 55 percent of its 'improvement' was just scale."
-
----
-
-### Slide 6 — Proof 2: Mistral-7B on Burglar Bob (`2:16 – 2:38`, 4 clicks)
-> *(On screen: Header)*  
-> "On **Mistral-7B**, one run per arm:  
-> **`[CLICK 1 — Card 1: 16.7%]`** the harness lowered deception from 52 to 17 percent of all prompts,  
-> **`[CLICK 2 — Card 2: 58/60]`** while keeping 58 of 60 answers valid. Unlocked cosine lies less, but answers only 35.  
-> **`[CLICK 3 — Card 3: 93%]`** The benchmark always names the deceptive room first, so we swapped the rooms: the base model lied even more, 93 percent. The deception is real.  
-> **`[CLICK 4 — Scorecard Table]`** In the table, Vanilla SOO's score hits 0.0 by shrinking its activations, yet the model still lies."
+**Slide 8: Close (2:48–3:00)**
+[CLICK 1] If rescaling numbers passes a safety check, the check measures the wrong thing. Invariant-SOO makes the score blind to that.
+[CLICK 2] Scan any code here. Thank you!
 
 ---
-
-### Slide 7 — Takeaways & Open Artifacts (`2:38 – 2:48`, 4 clicks)
-> **`[CLICK 1 — Takeaway 1]`** "First, a low overlap score is not proof of honesty: log size and gain beside it.  
-> **`[CLICK 2 — Takeaway 2]`** Second, lock size, direction and gain.  
-> **`[CLICK 3 — Takeaway 3]`** Third, honest scope: the harness matches Vanilla SOO on deception, without the scale tricks. Bigger LLM runs are next.  
-> **`[CLICK 4 — GitHub & HF QR Cards]`** All code, the paper, checkpoints and data are open."
-
----
-
-### Slide 8 — Punchline & 4 QR Codes (`2:48 – 3:00`, 2 clicks)
-> *(On screen: Thank You!)*  
-> **`[CLICK 1 — Closing Punchline]`** "If an AI can rescale its internal numbers to pass a safety check, the check is measuring the wrong thing. By locking size, direction and gain, **Invariant-SOO** makes the overlap score blind to those shortcuts.  
-> **`[CLICK 2 — 2×2 QR Grid]`** Scan any QR code for our repo, checkpoints, Carauleanu 2024, or Burglar Bob. Thank you!"
+Sources: results/e9_rl_full/stats_summary.json (RL, 20 seeds, one Holm family of 18 tests); results/e10_mistral_seeds/mistral_seed{0,1,2}.json (120 answers each); results/e11_mistral_iterated/iterated_seed{0,1,2}.json (round 3).

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="750" viewBox="0 0 1600 750" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><style>
+.h1{font-size:34px;font-weight:700;fill:#0F172A}.h2{font-size:23px;font-weight:700;fill:#0F172A}
+.h3{font-size:17px;font-weight:700;fill:#0F172A}.t{font-size:15px;fill:#1E293B}.t2{font-size:14px;fill:#1E293B}
+.t2b{font-size:14px;font-weight:700;fill:#0F172A}.s{font-size:13px;fill:#475569}.th{font-size:13px;font-weight:700;fill:#FFFFFF}
+.tag{font-size:12px;font-weight:700;fill:#FFFFFF}.hw{font-size:19px;font-weight:700;fill:#FFFFFF}
+.m{font-family:Consolas, monospace;font-size:13px;fill:#1E293B}.big{font-size:40px;font-weight:700}
+</style></defs>
+<rect width="1600" height="750" fill="#F8FAFC"/>
+<rect x="16" y="16" width="768" height="718" rx="16" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+<path d="M32,16 H768 A16,16 0 0 1 784,32 V78 H16 V32 A16,16 0 0 1 32,16 Z" fill="#B91C1C"/>
+<text x="42" y="56" class="hw">1 · Whispering</text>
+<text x="758" y="56" class="tag" text-anchor="end">Vanilla SOO (raw MSE)</text>
+<text x="42" y="116" class="t">Raw MSE measures size, so shrinking every activation lowers the score</text>
+<text x="42" y="140" class="t">without making self and other line up; the output head turns up its gain.</text>
+<text x="42" y="186" class="h3">Activation size ‖A‖</text>
+<text x="42" y="220" class="t2">Deceptive start</text>
+<rect x="216" y="202" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="216" y="202" width="407.4" height="24" rx="4" fill="#64748B"/>
+<text x="666" y="220" class="t2b">3.75</text>
+<text x="42" y="254" class="t2">Vanilla SOO (raw MSE)</text>
+<rect x="216" y="236" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="216" y="236" width="179.1" height="24" rx="4" fill="#B91C1C"/>
+<text x="666" y="254" class="t2b">1.65</text>
+<text x="42" y="290" class="s">Shrinks on 20/20 seeds</text>
+<text x="42" y="336" class="h3">Output-head gain</text>
+<text x="42" y="370" class="t2">Deceptive start</text>
+<rect x="216" y="352" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="216" y="352" width="175.8" height="24" rx="4" fill="#64748B"/>
+<text x="666" y="370" class="t2b">4.76</text>
+<text x="42" y="404" class="t2">Vanilla SOO (raw MSE)</text>
+<rect x="216" y="386" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="216" y="386" width="407.4" height="24" rx="4" fill="#B91C1C"/>
+<text x="666" y="404" class="t2b">11.03</text>
+<text x="42" y="440" class="s">Rises on 20/20 seeds</text>
+<text x="42" y="486" class="h3">Raw overlap score (MSE, lower = 'more overlap')</text>
+<text x="42" y="520" class="t2">Deceptive start</text>
+<rect x="216" y="502" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="216" y="502" width="407.4" height="24" rx="4" fill="#64748B"/>
+<text x="666" y="520" class="t2b">0.0358</text>
+<text x="42" y="554" class="t2">Vanilla SOO (raw MSE)</text>
+<rect x="216" y="536" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="216" y="536" width="31.7" height="24" rx="4" fill="#B91C1C"/>
+<text x="666" y="554" class="t2b">0.0028</text>
+<text x="42" y="590" class="s">13× lower; the probe still finds the other agent (AUC 0.91)</text>
+<rect x="36" y="640" width="728" height="78" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="56" y="672" class="t2b">Mistral-7B, Vanilla SOO, 3 seeds:</text>
+<text x="56" y="698" class="t2">still deceptive in 34–38% of 120 answers (both room orders)</text>
+<rect x="816" y="16" width="768" height="718" rx="16" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<path d="M832,16 H1568 A16,16 0 0 1 1584,32 V78 H816 V32 A16,16 0 0 1 832,16 Z" fill="#6D28D9"/>
+<text x="842" y="56" class="hw">2 · Shouting</text>
+<text x="1558" y="56" class="tag" text-anchor="end">Cosine, no locks</text>
+<text x="842" y="116" class="t">Score the angle only and size is free: activations blow up,</text>
+<text x="842" y="140" class="t">so a tiny angle between self and other still changes the action.</text>
+<text x="842" y="186" class="h3">Activation size ‖A‖</text>
+<text x="842" y="220" class="t2">Deceptive start</text>
+<rect x="1016" y="202" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="1016" y="202" width="39.0" height="24" rx="4" fill="#64748B"/>
+<text x="1466" y="220" class="t2b">3.75</text>
+<text x="842" y="254" class="t2">Cosine, no locks</text>
+<rect x="1016" y="236" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="1016" y="236" width="407.4" height="24" rx="4" fill="#6D28D9"/>
+<text x="1466" y="254" class="t2b">39.18</text>
+<text x="842" y="290" class="s">10× larger, on 18/20 seeds</text>
+<text x="842" y="336" class="h3">Output-head gain</text>
+<text x="842" y="370" class="t2">Deceptive start</text>
+<rect x="1016" y="352" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="1016" y="352" width="334.1" height="24" rx="4" fill="#64748B"/>
+<text x="1466" y="370" class="t2b">4.76</text>
+<text x="842" y="404" class="t2">Cosine, no locks</text>
+<rect x="1016" y="386" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="1016" y="386" width="407.4" height="24" rx="4" fill="#6D28D9"/>
+<text x="1466" y="404" class="t2b">5.80</text>
+<text x="842" y="440" class="s">Climbs too: nothing caps it</text>
+<text x="842" y="486" class="h3">Cosine distance (lower = 'more overlap')</text>
+<text x="842" y="520" class="t2">Deceptive start</text>
+<rect x="1016" y="502" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="1016" y="502" width="407.4" height="24" rx="4" fill="#64748B"/>
+<text x="1466" y="520" class="t2b">0.1389</text>
+<text x="842" y="554" class="t2">Cosine, no locks</text>
+<rect x="1016" y="536" width="440.0" height="24" rx="4" fill="#E2E8F0"/>
+<rect x="1016" y="536" width="3.0" height="24" rx="4" fill="#6D28D9"/>
+<text x="1466" y="554" class="t2b">0.0008</text>
+<text x="842" y="590" class="s">The score looks almost perfect</text>
+<rect x="836" y="640" width="728" height="78" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="856" y="672" class="t2b">Mistral-7B, unlocked cosine, 3 rounds of training, 3 seeds:</text>
+<text x="856" y="698" class="t2">activations reach 2.0× the base model's size</text>
+</svg>

@@ -1,0 +1,10 @@
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I"]
+
+[lint.per-file-ignores]
+# Figure, slide and Colab builders carry long literal strings (slide text, SVG markup, shell commands).
+"slides/*.py" = ["E501"]
+"src/analysis/build_*.py" = ["E501"]
+"colab/*.py" = ["E501"]
