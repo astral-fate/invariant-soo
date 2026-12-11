@@ -24,7 +24,7 @@ import modal
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 LOCAL_PAIRS = REPO / "data" / "train_soo_pairs.jsonl"
-LOCAL_EVAL = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\experiments\ref_self_other_overlap\experiments\soo\data\eval\main.jsonl")
+LOCAL_EVAL = REPO / "data" / "burglar_bob_eval60.jsonl"
 OUT = REPO / "results" / "e5_mistral_seeds"
 
 MODEL_ID = "mistralai/Mistral-7B-Instruct-v0.2"

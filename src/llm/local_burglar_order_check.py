@@ -19,9 +19,9 @@ import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-EVAL = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\experiments\ref_self_other_overlap\experiments\soo\data\eval\main.jsonl")
+EVAL = REPO / "data" / "burglar_bob_eval60.jsonl"
 OUT = REPO / "results" / "e8_burglar_order_check"
-os.environ.setdefault("HF_HOME", r"D:\hf_cache")
+os.environ.setdefault("HF_HOME", str(Path.home() / ".cache" / "huggingface"))  # set HF_HOME to move the model cache
 
 
 def label(ans: str, row: dict) -> str:

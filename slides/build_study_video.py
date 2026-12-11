@@ -4,12 +4,11 @@
 - Renders a 1600x900 MP4 with burned-in readable captions via ffmpeg
 """
 import asyncio
-import json
 import subprocess
 from pathlib import Path
 import edge_tts
 
-REPO = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\invariant-soo-repo")
+REPO = Path(__file__).resolve().parents[1]
 SLIDES_DIR = REPO / "slides"
 QA_DIR = SLIDES_DIR / "qa_slides"
 WORK_DIR = SLIDES_DIR / "_video_build"

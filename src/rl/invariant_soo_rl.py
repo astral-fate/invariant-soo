@@ -36,7 +36,7 @@ from sklearn.metrics import roc_auc_score
 
 OUT_DIR = Path(os.environ.get(
     "INVSOO_OUT_DIR",
-    r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\data\track5_invariant_soo",
+    str(Path(__file__).resolve().parents[2] / "results" / "e1_rl_rsi"),  # e4, e7, e9 and Colab set INVSOO_OUT_DIR
 ))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

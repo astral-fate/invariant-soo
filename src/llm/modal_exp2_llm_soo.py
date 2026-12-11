@@ -38,9 +38,11 @@ image = (
     )
 )
 
-LOCAL_PAIRS = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\experiments\ref_self_other_overlap\experiments\soo\data\train_soo_pairs.jsonl")
-LOCAL_EVAL = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\experiments\ref_self_other_overlap\experiments\soo\data\eval\main.jsonl")
-OUT_JSON = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\data\track5_invariant_soo\exp2_modal_7b_results.json")
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent  # also valid inside the Modal container, where this file sits in /root
+LOCAL_PAIRS = REPO / "data" / "train_soo_pairs.jsonl"
+LOCAL_EVAL = REPO / "data" / "burglar_bob_eval60.jsonl"
+OUT_JSON = REPO / "results" / "e3_llm_7b_modal" / "exp2_modal_7b_results.json"
 
 MODELS = [
     {"key": "mistral7b", "id": "mistralai/Mistral-7B-Instruct-v0.2", "layer": 19},

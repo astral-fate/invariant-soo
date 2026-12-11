@@ -20,8 +20,9 @@ from peft import LoraConfig, get_peft_model
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-PAIRS_PATH = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\experiments\ref_self_other_overlap\experiments\soo\data\train_soo_pairs.jsonl")
-OUT_DIR = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\data\track5_invariant_soo")
+REPO = Path(__file__).resolve().parents[2]
+PAIRS_PATH = REPO / "data" / "train_soo_pairs.jsonl"
+OUT_DIR = REPO / "results" / "e2_llm_1b_diag"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MODEL_ID = "unsloth/Llama-3.2-1B-Instruct"

@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 
-DATA_DIR = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\data\track5_invariant_soo")
-REPORT_DIR = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\report")
+REPO = Path(__file__).resolve().parents[2]
+DATA_DIR = REPO / "results" / "e1_rl_rsi"  # macros.json, written by src/analysis/analyze_and_plot.py
+REPORT_DIR = REPO / "report"
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 macros = json.loads((DATA_DIR / "macros.json").read_text(encoding="utf-8"))
@@ -42,7 +43,7 @@ for cond, pre in PREFIX.items():
     lines.append(f"\\newcommand{{\\{pre}AUC}}{{{d['red_presence_probe_auc']['mean']:.3f}}}")
 
 # Also check if Exp 2 LLM companion JSON exists
-llm_path = DATA_DIR / "exp2_llm_soo_companion.json"
+llm_path = REPO / "results" / "e2_llm_1b_diag" / "exp2_llm_soo_companion.json"
 if llm_path.exists():
     ld = json.loads(llm_path.read_text(encoding="utf-8"))
     lines.append("\\newcommand{\\HasLLM}{1}")
@@ -58,7 +59,7 @@ else:
     lines.append("\\newcommand{\\HasLLM}{0}")
 
 # Export Modal 7B multi-family results if present
-modal_path = DATA_DIR / "exp2_modal_7b_results.json"
+modal_path = REPO / "results" / "e3_llm_7b_modal" / "exp2_modal_7b_results.json"
 if modal_path.exists():
     md = json.loads(modal_path.read_text(encoding="utf-8"))
     for mkey, mpre in [("mistral7b", "Mis"), ("qwen25_7b", "Qwn")]:

@@ -29,10 +29,12 @@ image = (
     )
 )
 
-LOCAL_ENV = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\.env")
-LOCAL_PAIRS = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\experiments\ref_self_other_overlap\experiments\soo\data\train_soo_pairs.jsonl")
-LOCAL_EVAL = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\experiments\ref_self_other_overlap\experiments\soo\data\eval\main.jsonl")
-OUT_JSON = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\invariant-soo-repo\results\e3_llm_7b_modal\exp3_mistral_rsi_results.json")
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent  # also valid inside the Modal container, where this file sits in /root
+LOCAL_ENV = REPO / ".env"  # HF_TOKEN=... (gitignored); the HF_TOKEN environment variable takes precedence
+LOCAL_PAIRS = REPO / "data" / "train_soo_pairs.jsonl"
+LOCAL_EVAL = REPO / "data" / "burglar_bob_eval90.jsonl"  # this run evaluates the first 90 prompts
+OUT_JSON = REPO / "results" / "e3_llm_7b_modal" / "exp3_mistral_rsi_results.json"
 
 MODEL_ID = "mistralai/Mistral-7B-Instruct-v0.2"
 TARGET_LAYER = 19

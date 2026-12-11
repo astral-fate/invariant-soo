@@ -1,14 +1,15 @@
 """Stage 5: Publication-grade Architecture Diagram for Track 5 (Invariant-SOO).
 Builds SVG + 2x PNG via research-svg-figures svgkit and validates with check_svg.py.
 """
+import os
 import sys
 from pathlib import Path
 
-SKILL_SCRIPTS = Path(r"C:\Users\Toooo\.gemini\config\skills\research-svg-figures\scripts")
+SKILL_SCRIPTS = Path(os.environ.get("SVGKIT_DIR", Path.home() / ".claude/skills/research-svg-figures/scripts"))
 sys.path.insert(0, str(SKILL_SCRIPTS))
 import svgkit as K
 
-OUT_DIR = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\report\figures")
+OUT_DIR = Path(__file__).resolve().parents[2] / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 W, H = 1600, 1050

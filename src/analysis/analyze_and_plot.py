@@ -2,8 +2,6 @@
 Wilcoxon + Holm-Bonferroni tests, export macros.json claims ledger, and render publication figures.
 """
 import json
-import math
-import random
 from pathlib import Path
 
 import numpy as np
@@ -12,8 +10,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 
-DATA_DIR = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\data\track5_invariant_soo")
-FIG_DIR = Path(r"d:\ins respinse\AI Alignment Hackathon in Brazil\06_Our_Project\report\figures")
+REPO = Path(__file__).resolve().parents[2]
+DATA_DIR = REPO / "results" / "e1_rl_rsi"
+FIG_DIR = REPO / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 COND_ORDER = [
